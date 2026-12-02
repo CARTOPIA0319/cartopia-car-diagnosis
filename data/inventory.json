@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-02T16:18:10.061Z",
+  "updatedAt": "2026-12-02T16:18:24.341Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261202161744790-9khiu9fh",
+    "runId": "20261202161818518-eeqh1t1d",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-02T16:17:46.969Z",
-    "finishedAt": "2026-12-02T16:18:10.061Z",
-    "durationSeconds": 23,
+    "startedAt": "2026-12-02T16:18:21.014Z",
+    "finishedAt": "2026-12-02T16:18:24.341Z",
+    "durationSeconds": 3,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261202161514435-towtmogb",
       "phase": "details",
       "total": 57,
-      "completed": 50,
-      "remaining": 7,
+      "completed": 52,
+      "remaining": 5,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3492,7 +3492,7 @@
     },
     {
       "stockId": "0902332A30261029W001",
-      "title": "エルグランド",
+      "title": "エルグランド ２５０ハイウェイスタープレミアムアーバンクロム",
       "description": "エルグランド",
       "carName": "エルグランド",
       "gradeName": "２５０ハイウェイスタープレミアムアーバンクロム",
@@ -3502,12 +3502,12 @@
       "seatCapacity": 1,
       "year": "2020年",
       "mileage": "346.7万K",
-      "color": "2020年",
+      "color": "パールホワイト",
       "inspection": "2027",
       "displacement": "2020cc",
       "bodyPrice": "346.7万円",
       "totalPrice": "352.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900100.jpg?1796228124",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900100.jpg?1796228302",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -3547,7 +3547,7 @@
           "346.7万円"
         ]
       },
-      "updatedAt": "2026-12-01T20:01:43.523Z",
+      "updatedAt": "2026-12-02T16:18:24.341Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3567,12 +3567,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-02T16:15:24.567Z"
+      }
     },
     {
       "stockId": "0902332A30261022W001",
-      "title": "プリウス",
+      "title": "プリウス Ａ",
       "description": "プリウス",
       "carName": "プリウス",
       "gradeName": "Ａ",
@@ -3582,12 +3581,12 @@
       "seatCapacity": 1,
       "year": "2016年",
       "mileage": "8.5万K",
-      "color": "2016年",
+      "color": "アティチュードブラックマイカ",
       "inspection": "2027",
       "displacement": "2016cc",
       "bodyPrice": "162.8万円",
       "totalPrice": "167.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796228124",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796228302",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -3631,7 +3630,7 @@
           "162.8万円"
         ]
       },
-      "updatedAt": "2026-12-01T20:01:57.762Z",
+      "updatedAt": "2026-12-02T16:18:24.341Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3651,8 +3650,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-02T16:15:24.567Z"
+      }
     },
     {
       "stockId": "0902332A30261018W004",
@@ -4085,104 +4083,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261029W001",
-          "title": "エルグランド",
-          "description": "エルグランド",
-          "carName": "エルグランド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "346.7万K",
-          "color": "2020年",
-          "inspection": "",
-          "displacement": "2020cc",
-          "bodyPrice": "346.7万円",
-          "totalPrice": "352.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900100.jpg?1796228124",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261029W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261029W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261029W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "352.2万円",
-              "346.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261022W001",
-          "title": "プリウス",
-          "description": "プリウス",
-          "carName": "プリウス",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2016年",
-          "mileage": "8.5万K",
-          "color": "2016年",
-          "inspection": "",
-          "displacement": "2016cc",
-          "bodyPrice": "162.8万円",
-          "totalPrice": "167.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796228124",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "167.3万円",
-              "162.8万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261018W004",
           "title": "ワゴンＲ",
           "description": "ワゴンＲ",
@@ -4427,7 +4327,7 @@
         "attempts": 0
       }
     ],
-    "completed": 50,
+    "completed": 52,
     "total": 57,
     "failed": []
   }
