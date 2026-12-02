@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-02T16:17:52.043Z",
+  "updatedAt": "2026-12-02T16:17:56.949Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261202161744790-9khiu9fh",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-02T16:17:46.969Z",
-    "finishedAt": "2026-12-02T16:17:52.043Z",
-    "durationSeconds": 5,
+    "finishedAt": "2026-12-02T16:17:56.949Z",
+    "durationSeconds": 10,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261202161514435-towtmogb",
       "phase": "details",
       "total": 57,
-      "completed": 42,
-      "remaining": 15,
+      "completed": 44,
+      "remaining": 13,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -2886,7 +2886,7 @@
       "displacement": "1.8L",
       "bodyPrice": "443.8万円",
       "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg?1796228274",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261109W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261109001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2911,7 +2911,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-01T20:01:30.276Z",
+      "updatedAt": "2026-12-02T16:17:56.949Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2931,12 +2931,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-02T16:15:24.567Z"
+      }
     },
     {
       "stockId": "0902332A30261127W002",
-      "title": "ＬＳ",
+      "title": "ＬＳ ＬＳ６００ｈ バージョンＬ",
       "description": "ＬＳ",
       "carName": "ＬＳ",
       "gradeName": "ＬＳ６００ｈ バージョンＬ",
@@ -2944,14 +2943,14 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "レクサス",
       "seatCapacity": 5,
-      "year": "2014年",
+      "year": "2026年",
       "mileage": "5.6万K",
-      "color": "2014年",
+      "color": "ブラック２１２",
       "inspection": "2027",
       "displacement": "2014cc",
       "bodyPrice": "282.7万円",
       "totalPrice": "288.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700200.jpg?1796228124",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700200.jpg?1796228274",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W002&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -2993,7 +2992,7 @@
           "282.7万円"
         ]
       },
-      "updatedAt": "2026-12-01T20:01:30.276Z",
+      "updatedAt": "2026-12-02T16:17:56.949Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3013,8 +3012,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-02T16:15:24.567Z"
+      }
     },
     {
       "stockId": "0902332A30261116W001",
@@ -4093,91 +4091,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261109W001",
-          "title": "ヴォクシー ハイブリッドＳ－Ｚ",
-          "description": "ヴォクシー ハイブリッドＳ－Ｚ ４ＷＤ 最上級グレード Ｐバックドア 両側パワースライドドア スペアキー有 パノラミックビューモニター ステアリングヒーター シートヒーター Ｆワイパーデアイサー ＡＣ１００Ｖ電源 オートハイビーム",
-          "carName": "ヴォクシー",
-          "gradeName": "ハイブリッドＳ－Ｚ",
-          "gradeExtraInfo": "",
-          "classificationName": "ZWR95W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2026年",
-          "mileage": "0.4万K",
-          "color": "ＯＰプラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "1.8L",
-          "bodyPrice": "443.8万円",
-          "totalPrice": "451.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261109W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261109001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261127W002",
-          "title": "ＬＳ",
-          "description": "ＬＳ",
-          "carName": "ＬＳ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.6万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "282.7万円",
-          "totalPrice": "288.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700200.jpg?1796228124",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W002&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261127W002&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261127W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261127W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "288.2万円",
-              "282.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261116W001",
           "title": "タント",
           "description": "タント",
@@ -4814,7 +4727,7 @@
         "attempts": 0
       }
     ],
-    "completed": 42,
+    "completed": 44,
     "total": 57,
     "failed": []
   }
