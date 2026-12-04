@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-04T09:51:54.707Z",
+  "updatedAt": "2026-12-04T09:52:00.474Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,22 +9,22 @@
     "runId": "20261204095147888-ko21qj70",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-04T09:51:49.910Z",
-    "finishedAt": "2026-12-04T09:51:54.707Z",
-    "durationSeconds": 5,
+    "finishedAt": "2026-12-04T09:52:00.474Z",
+    "durationSeconds": 11,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261204094953154-6ohw50ya",
       "phase": "details",
       "total": 58,
-      "completed": 32,
-      "remaining": 26,
+      "completed": 34,
+      "remaining": 24,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
       "finishedAt": ""
     },
-    "typeFailed": 1,
+    "typeFailed": 0,
     "typeTimeout": 0
   },
   "counts": {
@@ -49,13 +49,13 @@
       }
     ],
     "typeResults": {
-      "success": 57,
-      "failed": 1,
+      "success": 58,
+      "failed": 0,
       "timeout": 0
     },
     "gradeExtraInfo": {
-      "found": 57,
-      "missing": 1
+      "found": 58,
+      "missing": 0
     },
     "savedListFields": {
       "total": 13,
@@ -2224,7 +2224,7 @@
       "displacement": "660cc",
       "bodyPrice": "140.5万円",
       "totalPrice": "144.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260907/H/70009023323026090700100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260907/H/70009023323026090700100.jpg?1796377917",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260907W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260907001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2249,7 +2249,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-03T18:21:07.082Z",
+      "updatedAt": "2026-12-04T09:52:00.474Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2269,8 +2269,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-04T09:50:03.491Z"
+      }
     },
     {
       "stockId": "0902332A30261204W001",
@@ -2278,10 +2277,10 @@
       "description": "ムーヴ ＲＳ ４ＷＤ ターボ スマートアシスト 両側予約機能付電動スライドドア 純正ディスプレイオーディオ フルセグＴＶ バックカメラ ＨＤＭＩ ＬＥＤヘッドライト／フォグ クルーズコントロール パーキングソナー",
       "carName": "ムーヴ",
       "gradeName": "ＲＳ",
-      "gradeExtraInfo": "",
+      "gradeExtraInfo": "1",
       "classificationName": "LA860S",
-      "makerName": "",
-      "seatCapacity": null,
+      "makerName": "ダイハツ",
+      "seatCapacity": 4,
       "year": "2025年",
       "mileage": "0.3万K",
       "color": "シャイニングホワイトパール",
@@ -2291,6 +2290,9 @@
       "totalPrice": "203.2万円",
       "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261204W001",
+      "gooUrl": "",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
       "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
       "editUrls": [
         "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
@@ -2298,16 +2300,44 @@
         "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
         "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR"
       ],
-      "gooUrl": "",
-      "sourceStatus": "掲載在庫",
-      "sourcePageUrl": "",
-      "types": [],
-      "typeKeys": [],
+      "types": [
+        "軽自…",
+        "軽自動車",
+        "スライドドア",
+        "スタンダード",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
+      "typeKeys": [
+        "軽自…",
+        "軽自動車",
+        "スライドドア",
+        "スタンダード",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
       "listResult": null,
-      "updatedAt": null,
-      "detailResult": null,
-      "typeResult": null,
-      "listUpdatedAt": "2026-12-04T09:50:03.491Z"
+      "updatedAt": "2026-12-04T09:52:00.474Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
     },
     {
       "stockId": "0902332A30260820W001",
@@ -4127,78 +4157,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260907W001",
-          "title": "ミニキャブトラック ダンプ",
-          "description": "ミニキャブトラック ダンプ 切替式４ＷＤ 電動式ダンプ 走行距離７０００キロ台 下廻り防錆処理施工済 社外１２インチアルミホイール フォグ エアコン パワーウィンドウ パワステ",
-          "carName": "ミニキャブトラック",
-          "gradeName": "ダンプ",
-          "gradeExtraInfo": "",
-          "classificationName": "DS16T",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2016年",
-          "mileage": "0.8万K",
-          "color": "スペリアホワイト",
-          "inspection": "車検整備付",
-          "displacement": "660cc",
-          "bodyPrice": "140.5万円",
-          "totalPrice": "144.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260907/H/70009023323026090700100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260907W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260907W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260907W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260907W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260907W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260907W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260907001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261204W001",
-          "title": "ムーヴ ＲＳ",
-          "description": "ムーヴ ＲＳ ４ＷＤ ターボ スマートアシスト 両側予約機能付電動スライドドア 純正ディスプレイオーディオ フルセグＴＶ バックカメラ ＨＤＭＩ ＬＥＤヘッドライト／フォグ クルーズコントロール パーキングソナー",
-          "carName": "ムーヴ",
-          "gradeName": "ＲＳ",
-          "gradeExtraInfo": "",
-          "classificationName": "LA860S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2025年",
-          "mileage": "0.3万K",
-          "color": "シャイニングホワイトパール",
-          "inspection": "検2028年06月",
-          "displacement": "660cc",
-          "bodyPrice": "200.3万円",
-          "totalPrice": "203.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261204W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260820W001",
           "title": "ヤリス ハイブリッドＺ",
           "description": "ヤリス ハイブリッドＺ ４ＷＤ モデリスタアルミホイール 新品サマータイヤ組替済み スタットレスアルミ組付属 純正コネクトナビ ＴＶ バックカメラ ＬＥＤヘッドライト／フォグ 前席シートヒーター クルーズコントロール ＨＵＤ",
@@ -5231,7 +5189,7 @@
         "attempts": 0
       }
     ],
-    "completed": 32,
+    "completed": 34,
     "total": 58,
     "failed": []
   }
