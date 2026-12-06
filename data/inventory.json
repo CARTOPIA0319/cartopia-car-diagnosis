@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-06T09:01:57.353Z",
+  "updatedAt": "2026-12-06T09:02:10.539Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261206090129421-gyeqfqo6",
+    "runId": "20261206090205735-5nxunc76",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-06T09:01:31.243Z",
-    "finishedAt": "2026-12-06T09:01:57.353Z",
-    "durationSeconds": 26,
+    "startedAt": "2026-12-06T09:02:07.396Z",
+    "finishedAt": "2026-12-06T09:02:10.539Z",
+    "durationSeconds": 3,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261206085851930-5stecolh",
       "phase": "details",
       "total": 59,
-      "completed": 50,
-      "remaining": 9,
+      "completed": 52,
+      "remaining": 7,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3441,7 +3441,7 @@
     },
     {
       "stockId": "0902332A30261112W003",
-      "title": "フィットハイブリッド",
+      "title": "フィットハイブリッド Ｆパッケージ",
       "description": "フィットハイブリッド",
       "carName": "フィットハイブリッド",
       "gradeName": "Ｆパッケージ",
@@ -3451,7 +3451,7 @@
       "seatCapacity": 1,
       "year": "2014年",
       "mileage": "5.6万K",
-      "color": "2014年",
+      "color": "アラバスターシルバーメタリック",
       "inspection": "2027",
       "displacement": "2014cc",
       "bodyPrice": "73.6万円",
@@ -3496,7 +3496,7 @@
           "73.6万円"
         ]
       },
-      "updatedAt": "2026-12-06T01:19:15.903Z",
+      "updatedAt": "2026-12-06T09:02:10.539Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3516,12 +3516,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T08:59:02.155Z"
+      }
     },
     {
       "stockId": "0902332A30261117W001",
-      "title": "Ｎ－ＢＯＸスラッシュ",
+      "title": "Ｎ－ＢＯＸスラッシュ Ｇ・ターボＬインテリアカラーパッケージ",
       "description": "Ｎ－ＢＯＸスラッシュ",
       "carName": "Ｎ－ＢＯＸスラッシュ",
       "gradeName": "Ｇ・ターボＬインテリアカラーパッケージ",
@@ -3531,7 +3530,7 @@
       "seatCapacity": 1,
       "year": "2016年",
       "mileage": "7.2万K",
-      "color": "2016年",
+      "color": "ＯＰプレミアムホワイトパール",
       "inspection": "2027",
       "displacement": "2016cc",
       "bodyPrice": "99.6万円",
@@ -3576,7 +3575,7 @@
           "99.6万円"
         ]
       },
-      "updatedAt": "2026-12-06T01:19:29.521Z",
+      "updatedAt": "2026-12-06T09:02:10.539Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3596,8 +3595,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T08:59:02.155Z"
+      }
     },
     {
       "stockId": "0902332A30261112W004",
@@ -4196,104 +4194,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261112W003",
-          "title": "フィットハイブリッド",
-          "description": "フィットハイブリッド",
-          "carName": "フィットハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.6万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "73.6万円",
-          "totalPrice": "77.7万円",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111200300.jpg?1796547542",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W003&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "77.7万円",
-              "73.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261117W001",
-          "title": "Ｎ－ＢＯＸスラッシュ",
-          "description": "Ｎ－ＢＯＸスラッシュ",
-          "carName": "Ｎ－ＢＯＸスラッシュ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2016年",
-          "mileage": "7.2万K",
-          "color": "2016年",
-          "inspection": "",
-          "displacement": "2016cc",
-          "bodyPrice": "99.6万円",
-          "totalPrice": "102.1万円",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111700100.jpg?1796547542",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261117W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "102.1万円",
-              "99.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261112W004",
           "title": "アルファードハイブリッド",
           "description": "アルファードハイブリッド",
@@ -4636,7 +4536,7 @@
         "attempts": 0
       }
     ],
-    "completed": 50,
+    "completed": 52,
     "total": 59,
     "failed": []
   }
