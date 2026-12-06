@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-06T08:59:45.973Z",
+  "updatedAt": "2026-12-06T08:59:51.033Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261206085939470-5cbyytrj",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-06T08:59:41.331Z",
-    "finishedAt": "2026-12-06T08:59:45.973Z",
-    "durationSeconds": 5,
+    "finishedAt": "2026-12-06T08:59:51.033Z",
+    "durationSeconds": 10,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261206085851930-5stecolh",
       "phase": "details",
       "total": 59,
-      "completed": 12,
-      "remaining": 47,
+      "completed": 14,
+      "remaining": 45,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -882,7 +882,7 @@
       "displacement": "2.0L",
       "bodyPrice": "157万円",
       "totalPrice": "162.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900300.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900300.jpg?1796547588",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -907,7 +907,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-06T01:17:08.830Z",
+      "updatedAt": "2026-12-06T08:59:51.032Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -927,8 +927,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T08:59:02.155Z"
+      }
     },
     {
       "stockId": "0902332A30261029W002",
@@ -947,7 +946,7 @@
       "displacement": "660cc",
       "bodyPrice": "200.6万円",
       "totalPrice": "203.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900200.jpg?1796547588",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -976,7 +975,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-06T01:17:13.913Z",
+      "updatedAt": "2026-12-06T08:59:51.032Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -996,8 +995,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T08:59:02.155Z"
+      }
     },
     {
       "stockId": "0902332A30261105W001",
@@ -4234,78 +4232,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261029W003",
-          "title": "エクストレイル ２０Ｘ",
-          "description": "エクストレイル ２０Ｘ 切替式４ＷＤ 夏タイヤ新品組換え済み プロパイロット メーカーＯＰナビ パーキングアシスト デジタルインナーミラー 純正ドラレコ ＴＶキット パワーバックドア 純正１８インチ切削ＡＷ アラウンドビュー",
-          "carName": "エクストレイル",
-          "gradeName": "２０Ｘ",
-          "gradeExtraInfo": "",
-          "classificationName": "NT32",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2017年",
-          "mileage": "6.9万K",
-          "color": "パールホワイト",
-          "inspection": "検2028年09月",
-          "displacement": "2.0L",
-          "bodyPrice": "157万円",
-          "totalPrice": "162.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900300.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W003",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W003&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029003&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261029W002",
-          "title": "エブリイ Ｊリミテッド",
-          "description": "エブリイ Ｊリミテッド ４ＷＤ ターボ 専用サイドデカール 前後ブラックバンパー 両側パワースライドドア ＬＥＤヘッドライト 純正ディスプレイオーディオ バックカメラ クリアランスソナー 衝突被害軽減ブレーキ ＵＳＢポート",
-          "carName": "エブリイ",
-          "gradeName": "Ｊリミテッド",
-          "gradeExtraInfo": "",
-          "classificationName": "DA17V",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2025年",
-          "mileage": "0.5万K",
-          "color": "モスグレーメタリック／ブラック",
-          "inspection": "検2027年10月",
-          "displacement": "660cc",
-          "bodyPrice": "200.6万円",
-          "totalPrice": "203.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261029W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261105W001",
           "title": "オーラ Ｇ ＦＯＵＲ",
           "description": "オーラ Ｇ ＦＯＵＲ ４ＷＤ オプションツートンカラー 純正ナビ アラウンドビューモニター ハーフレザーシート 前席シートヒーター ハンドルヒーター ＥＴＣ エマージェンシーブレーキ パーキングソナー ブレーキホールド",
@@ -6094,7 +6020,7 @@
         "attempts": 0
       }
     ],
-    "completed": 12,
+    "completed": 14,
     "total": 59,
     "failed": []
   }
