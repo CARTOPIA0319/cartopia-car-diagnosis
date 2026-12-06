@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-06T18:01:05.825Z",
+  "updatedAt": "2026-12-06T18:01:11.176Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261206180053738-6nmqex8f",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-06T18:00:55.645Z",
-    "finishedAt": "2026-12-06T18:01:05.825Z",
-    "durationSeconds": 10,
+    "finishedAt": "2026-12-06T18:01:11.176Z",
+    "durationSeconds": 16,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261206175854076-swp4u1wt",
       "phase": "details",
       "total": 60,
-      "completed": 34,
-      "remaining": 26,
+      "completed": 36,
+      "remaining": 24,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -2342,7 +2342,7 @@
       "displacement": "660cc",
       "bodyPrice": "200.3万円",
       "totalPrice": "203.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg?1796580068",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261204W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261204001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2371,7 +2371,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-06T09:01:11.400Z",
+      "updatedAt": "2026-12-06T18:01:11.176Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2391,8 +2391,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T17:59:04.350Z"
+      }
     },
     {
       "stockId": "0902332A30260820W001",
@@ -2411,7 +2410,7 @@
       "displacement": "1.5L",
       "bodyPrice": "207.8万円",
       "totalPrice": "212.6万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg?1796580068",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260820W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260820001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2440,7 +2439,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-06T09:01:11.400Z",
+      "updatedAt": "2026-12-06T18:01:11.176Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2460,8 +2459,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-06T17:59:04.350Z"
+      }
     },
     {
       "stockId": "0902332A30260902W001",
@@ -4262,78 +4260,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261204W001",
-          "title": "ムーヴ ＲＳ",
-          "description": "ムーヴ ＲＳ ４ＷＤ ターボ スマートアシスト 両側予約機能付電動スライドドア 純正ディスプレイオーディオ フルセグＴＶ バックカメラ ＨＤＭＩ ＬＥＤヘッドライト／フォグ クルーズコントロール パーキングソナー",
-          "carName": "ムーヴ",
-          "gradeName": "ＲＳ",
-          "gradeExtraInfo": "",
-          "classificationName": "LA860S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2025年",
-          "mileage": "0.3万K",
-          "color": "シャイニングホワイトパール",
-          "inspection": "検2028年06月",
-          "displacement": "660cc",
-          "bodyPrice": "200.3万円",
-          "totalPrice": "203.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261204W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261204W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261204001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260820W001",
-          "title": "ヤリス ハイブリッドＺ",
-          "description": "ヤリス ハイブリッドＺ ４ＷＤ モデリスタアルミホイール 新品サマータイヤ組替済み スタットレスアルミ組付属 純正コネクトナビ ＴＶ バックカメラ ＬＥＤヘッドライト／フォグ 前席シートヒーター クルーズコントロール ＨＵＤ",
-          "carName": "ヤリス",
-          "gradeName": "ハイブリッドＺ",
-          "gradeExtraInfo": "",
-          "classificationName": "MXPH15",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "2.7万K",
-          "color": "ブラック",
-          "inspection": "検2027年10月",
-          "displacement": "1.5L",
-          "bodyPrice": "207.8万円",
-          "totalPrice": "212.6万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260820W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260820001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260902W001",
           "title": "ヤリスクロス ハイブリッドＺ",
           "description": "ヤリスクロス ハイブリッドＺ ４ＷＤ 中古スタットレス純正アルミ組付属 純正コネクトナビ フルセグＴＶ スマホ連携 パノラミックビューモニター 純正エンジンスターター ＥＴＣ２．０ ＬＥＤヘッドライト／フォグ ハーフレザーシート",
@@ -5379,7 +5305,7 @@
         "attempts": 0
       }
     ],
-    "completed": 34,
+    "completed": 36,
     "total": 60,
     "failed": []
   }
