@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-07T23:00:23.687Z",
+  "updatedAt": "2026-12-07T23:00:29.149Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261207230000005-lph2attp",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-07T23:00:02.329Z",
-    "finishedAt": "2026-12-07T23:00:23.687Z",
-    "durationSeconds": 21,
+    "finishedAt": "2026-12-07T23:00:29.149Z",
+    "durationSeconds": 27,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261207230000005-lph2attp",
       "phase": "details",
       "total": 62,
-      "completed": 4,
-      "remaining": 58,
+      "completed": 6,
+      "remaining": 56,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -368,7 +368,7 @@
       "displacement": "660cc",
       "bodyPrice": "177万円",
       "totalPrice": "179.6万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261016/H/70009023323026101600200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261016/H/70009023323026101600200.jpg?1796684426",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261016W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261016002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -393,7 +393,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-07T09:03:44.215Z",
+      "updatedAt": "2026-12-07T23:00:29.149Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -413,8 +413,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-07T23:00:11.419Z"
+      }
     },
     {
       "stockId": "0902332A30260824W005",
@@ -433,7 +432,7 @@
       "displacement": "660cc",
       "bodyPrice": "68.2万円",
       "totalPrice": "72.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400500.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400500.jpg?1796684426",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260824W005",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260824005&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -458,7 +457,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-07T09:03:44.215Z",
+      "updatedAt": "2026-12-07T23:00:29.149Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -478,8 +477,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-07T23:00:11.419Z"
+      }
     },
     {
       "stockId": "0902332A30260731W002",
@@ -4451,78 +4449,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261016W002",
-          "title": "Ｎ－ＢＯＸカスタム Ｌ",
-          "description": "Ｎ－ＢＯＸカスタム Ｌ ４ＷＤ アダプティブクルーズコントロール 調整機能付き前席シートヒーター パーキングソナー 純正切削アルミホイール 純正ナビ バックカメラ ＵＳＢポート シートバックテーブル 後席ロールサンシェード",
-          "carName": "Ｎ－ＢＯＸカスタム",
-          "gradeName": "Ｌ",
-          "gradeExtraInfo": "",
-          "classificationName": "JF4",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "1.9万K",
-          "color": "クリスタルブラックパール",
-          "inspection": "検2027年10月",
-          "displacement": "660cc",
-          "bodyPrice": "177万円",
-          "totalPrice": "179.6万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261016/H/70009023323026101600200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261016W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261016W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261016W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261016W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261016W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261016W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261016002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260824W005",
-          "title": "Ｎ－ＢＯＸカスタム Ｇ・Ｌパッケージ",
-          "description": "Ｎ－ＢＯＸカスタム Ｇ・Ｌパッケージ ４ＷＤ 純正１４インチアルミホイール 電動スライドドア バックカメラ 社外フルセグナビ Ｂｌｕｅｔｏｏｔｈ 横滑り防止 オートライト ＨＩＤヘッドライト フォグ ミラーヒーター ドアバイザー",
-          "carName": "Ｎ－ＢＯＸカスタム",
-          "gradeName": "Ｇ・Ｌパッケージ",
-          "gradeExtraInfo": "",
-          "classificationName": "JF2",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2013年",
-          "mileage": "5.7万K",
-          "color": "クリスタルブラックパール",
-          "inspection": "車検整備付",
-          "displacement": "660cc",
-          "bodyPrice": "68.2万円",
-          "totalPrice": "72.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400500.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260824W005",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260824W005&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260824W005&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260824W005&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260824W005&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260824W005&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260824005&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260731W002",
           "title": "Ｎ－ＢＯＸジョイ ターボ",
           "description": "Ｎ－ＢＯＸジョイ ターボ ４ＷＤ ターボ パドルシフト ２トーンカラー 両側Ｐスライド 純正ナビ アップルカープレイ アンドロイドオート Ｂカメラ 専用クラシックホイールカバー ドライブレコーダー ＥＴＣ 電動パーキングＢ",
@@ -6707,7 +6633,7 @@
         "attempts": 0
       }
     ],
-    "completed": 4,
+    "completed": 6,
     "total": 62,
     "failed": []
   }
