@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-08T20:59:26.133Z",
+  "updatedAt": "2026-12-08T20:59:31.197Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261208205901872-npgi8jhy",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-08T20:59:03.904Z",
-    "finishedAt": "2026-12-08T20:59:26.133Z",
-    "durationSeconds": 22,
+    "finishedAt": "2026-12-08T20:59:31.197Z",
+    "durationSeconds": 27,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261208205612873-8udjlx3n",
       "phase": "details",
       "total": 63,
-      "completed": 48,
-      "remaining": 15,
+      "completed": 50,
+      "remaining": 13,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3280,7 +3280,7 @@
       "displacement": "2.5L",
       "bodyPrice": "606.7万円",
       "totalPrice": "615.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg?1796763568",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3309,7 +3309,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-08T08:21:19.538Z",
+      "updatedAt": "2026-12-08T20:59:31.197Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3329,8 +3329,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-08T20:56:25.055Z"
+      }
     },
     {
       "stockId": "0902332A30261109W001",
@@ -3349,7 +3348,7 @@
       "displacement": "1.8L",
       "bodyPrice": "443.8万円",
       "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg?1796763568",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261109W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261109001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3374,7 +3373,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-08T08:21:33.502Z",
+      "updatedAt": "2026-12-08T20:59:31.197Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3394,8 +3393,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-08T20:56:25.055Z"
+      }
     },
     {
       "stockId": "0902332A30261127W002",
@@ -4476,78 +4474,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261206W002",
-          "title": "ヴェルファイアハイブリッド Ｚ プレミア",
-          "description": "ヴェルファイアハイブリッド Ｚ プレミア ４ＷＤ ＧＲパフォーマンスダンパー ＧＲメンバーブレース Ａｐｐｌｅカープレイ パノラミックビュー ＥＴＣ パワーシート シートメモリー パワーバックドア １・２列目シートヒーター＋ベンチレーション",
-          "carName": "ヴェルファイアハイブリッド",
-          "gradeName": "Ｚ プレミア",
-          "gradeExtraInfo": "",
-          "classificationName": "AAHH45W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2023年",
-          "mileage": "4.9万K",
-          "color": "プラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "2.5L",
-          "bodyPrice": "606.7万円",
-          "totalPrice": "615.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261109W001",
-          "title": "ヴォクシー ハイブリッドＳ－Ｚ",
-          "description": "ヴォクシー ハイブリッドＳ－Ｚ ４ＷＤ 最上級グレード Ｐバックドア 両側パワースライドドア スペアキー有 パノラミックビューモニター ステアリングヒーター シートヒーター Ｆワイパーデアイサー ＡＣ１００Ｖ電源 オートハイビーム",
-          "carName": "ヴォクシー",
-          "gradeName": "ハイブリッドＳ－Ｚ",
-          "gradeExtraInfo": "",
-          "classificationName": "ZWR95W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2026年",
-          "mileage": "0.4万K",
-          "color": "ＯＰプラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "1.8L",
-          "bodyPrice": "443.8万円",
-          "totalPrice": "451.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261109W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261109W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261109001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261127W002",
           "title": "ＬＳ",
           "description": "ＬＳ",
@@ -5184,7 +5110,7 @@
         "attempts": 0
       }
     ],
-    "completed": 48,
+    "completed": 50,
     "total": 63,
     "failed": []
   }
