@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-09T21:23:55.235Z",
+  "updatedAt": "2026-12-09T21:24:01.277Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261209212335704-vu5q2gju",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-09T21:23:37.749Z",
-    "finishedAt": "2026-12-09T21:23:55.235Z",
-    "durationSeconds": 17,
+    "finishedAt": "2026-12-09T21:24:01.277Z",
+    "durationSeconds": 24,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261209212013908-twzl7gh7",
       "phase": "details",
       "total": 63,
-      "completed": 58,
-      "remaining": 5,
+      "completed": 60,
+      "remaining": 3,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -4035,7 +4035,7 @@
     },
     {
       "stockId": "0902332A30261022W001",
-      "title": "プリウス",
+      "title": "プリウス Ａ",
       "description": "プリウス",
       "carName": "プリウス",
       "gradeName": "Ａ",
@@ -4045,12 +4045,12 @@
       "seatCapacity": 1,
       "year": "2016年",
       "mileage": "8.5万K",
-      "color": "2016年",
+      "color": "アティチュードブラックマイカ",
       "inspection": "2027",
       "displacement": "2016cc",
       "bodyPrice": "162.8万円",
       "totalPrice": "167.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796851225",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796851438",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4094,7 +4094,7 @@
           "162.8万円"
         ]
       },
-      "updatedAt": "2026-12-09T05:58:52.195Z",
+      "updatedAt": "2026-12-09T21:24:01.276Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4114,12 +4114,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-09T21:20:25.260Z"
+      }
     },
     {
       "stockId": "0902332A30261018W004",
-      "title": "ワゴンＲ",
+      "title": "ワゴンＲ ＦＸ－Ｅ",
       "description": "ワゴンＲ",
       "carName": "ワゴンＲ",
       "gradeName": "ＦＸ－Ｅ",
@@ -4129,12 +4128,12 @@
       "seatCapacity": 1,
       "year": "2014年",
       "mileage": "5.4万K",
-      "color": "2014年",
+      "color": "シルキーシルバーメタリック",
       "inspection": "00330002",
       "displacement": "2014cc",
       "bodyPrice": "48.3万円",
       "totalPrice": "52.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1796851225",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1796851437",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4172,7 +4171,7 @@
           "48.3万円"
         ]
       },
-      "updatedAt": "2026-12-09T05:58:52.195Z",
+      "updatedAt": "2026-12-09T21:24:01.276Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4192,8 +4191,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-09T21:20:25.260Z"
+      }
     },
     {
       "stockId": "0902332A30260930W001",
@@ -4468,104 +4466,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261022W001",
-          "title": "プリウス",
-          "description": "プリウス",
-          "carName": "プリウス",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2016年",
-          "mileage": "8.5万K",
-          "color": "2016年",
-          "inspection": "",
-          "displacement": "2016cc",
-          "bodyPrice": "162.8万円",
-          "totalPrice": "167.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1796851225",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261022W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "167.3万円",
-              "162.8万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261018W004",
-          "title": "ワゴンＲ",
-          "description": "ワゴンＲ",
-          "carName": "ワゴンＲ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.4万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "48.3万円",
-          "totalPrice": "52.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1796851225",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261018W004&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "52.3万円",
-              "48.3万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260930W001",
           "title": "ハイエースバン",
           "description": "ハイエースバン",
@@ -4712,7 +4612,7 @@
         "attempts": 0
       }
     ],
-    "completed": 58,
+    "completed": 60,
     "total": 63,
     "failed": []
   }
