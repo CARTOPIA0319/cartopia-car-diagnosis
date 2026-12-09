@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-09T05:57:05.450Z",
+  "updatedAt": "2026-12-09T05:57:11.036Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261209055657784-4rdxs2pk",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-09T05:56:59.576Z",
-    "finishedAt": "2026-12-09T05:57:05.450Z",
-    "durationSeconds": 6,
+    "finishedAt": "2026-12-09T05:57:11.036Z",
+    "durationSeconds": 11,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261209055437945-l5ukl6z3",
       "phase": "details",
       "total": 63,
-      "completed": 32,
-      "remaining": 31,
+      "completed": 34,
+      "remaining": 29,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -2214,7 +2214,7 @@
       "displacement": "2.5L",
       "bodyPrice": "401万円",
       "totalPrice": "408.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261208/H/70009023323026120800100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261208/H/70009023323026120800100.jpg?1796795828",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261208W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261208001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2243,7 +2243,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-08T20:58:36.645Z",
+      "updatedAt": "2026-12-09T05:57:11.036Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2263,8 +2263,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-09T05:54:48.870Z"
+      }
     },
     {
       "stockId": "0902332A30261127W001",
@@ -2283,7 +2282,7 @@
       "displacement": "2.5L",
       "bodyPrice": "427.4万円",
       "totalPrice": "432万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700100.jpg?1796795828",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261127001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2312,7 +2311,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-08T20:58:36.645Z",
+      "updatedAt": "2026-12-09T05:57:11.036Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2332,8 +2331,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-09T05:54:48.870Z"
+      }
     },
     {
       "stockId": "0902332A30260731W001",
@@ -4464,78 +4462,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261208W001",
-          "title": "ハリアーＰＨＥＶ Ｚ",
-          "description": "ハリアーＰＨＥＶ Ｚ ４ＷＤ ＪＢＬサウンド ワイヤレス充電 本革シート ４席シートヒーター シートクーラー 純正ディスプレイオーディオ パノラミックビューモニター ＥＴＣ トヨタセーフティセンス 追従クルーズコントロール",
-          "carName": "ハリアーＰＨＥＶ",
-          "gradeName": "Ｚ",
-          "gradeExtraInfo": "",
-          "classificationName": "AXUP85",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2023年",
-          "mileage": "4.5万K",
-          "color": "プラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "2.5L",
-          "bodyPrice": "401万円",
-          "totalPrice": "408.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261208/H/70009023323026120800100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261208W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261208001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261127W001",
-          "title": "ハリアーハイブリッド Ｇ",
-          "description": "ハリアーハイブリッド Ｇ ４ＷＤ ＴＥＩＮ車高調 モデリスタフルエアロ 新車外し純正サス積込 純正１２インチディスプレイオーディオ コネクティッドナビ 録画機能付インナーミラー 電動バックドア リアフォグ アダプティブクルコン",
-          "carName": "ハリアーハイブリッド",
-          "gradeName": "Ｇ",
-          "gradeExtraInfo": "",
-          "classificationName": "AXUH85",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2025年",
-          "mileage": "0.7万K",
-          "color": "プラチナホワイトパールマイカ",
-          "inspection": "検2028年04月",
-          "displacement": "2.5L",
-          "bodyPrice": "427.4万円",
-          "totalPrice": "432万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261127001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260731W001",
           "title": "パッソ モーダ",
           "description": "パッソ モーダ ４ＷＤ スマートアシスト ＬＥＤヘッドライト／フォグ 純正ナビ バックカメラ クリアランスソナー オートハイビーム ＥＴＣ ステアリングスイッチ オプションカラー アイドリングストップ 横滑り防止",
@@ -5748,7 +5674,7 @@
         "attempts": 0
       }
     ],
-    "completed": 32,
+    "completed": 34,
     "total": 63,
     "failed": []
   }
