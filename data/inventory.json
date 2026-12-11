@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-11T03:40:16.475Z",
+  "updatedAt": "2026-12-11T03:40:30.103Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261211033948165-t158wjoq",
+    "runId": "20261211034024593-h6lt7q9o",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-11T03:39:50.092Z",
-    "finishedAt": "2026-12-11T03:40:16.475Z",
-    "durationSeconds": 26,
+    "startedAt": "2026-12-11T03:40:26.400Z",
+    "finishedAt": "2026-12-11T03:40:30.103Z",
+    "durationSeconds": 4,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261211033652535-2o98ibqj",
       "phase": "details",
       "total": 64,
-      "completed": 40,
-      "remaining": 24,
+      "completed": 42,
+      "remaining": 22,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -2748,7 +2748,7 @@
       "displacement": "1.5L",
       "bodyPrice": "272万円",
       "totalPrice": "278.7万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg?1796960427",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260902W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260902001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2779,7 +2779,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-10T10:02:01.243Z",
+      "updatedAt": "2026-12-11T03:40:30.102Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2799,8 +2799,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-11T03:37:54.183Z"
+      }
     },
     {
       "stockId": "0902332A30260723W003",
@@ -2819,7 +2818,7 @@
       "displacement": "660cc",
       "bodyPrice": "166.5万円",
       "totalPrice": "169.5万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260723/H/70009023323026072300300.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260723/H/70009023323026072300300.jpg?1796960427",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260723W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260723003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2846,7 +2845,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-10T10:02:18.156Z",
+      "updatedAt": "2026-12-11T03:40:30.102Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2866,8 +2865,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-11T03:37:54.183Z"
+      }
     },
     {
       "stockId": "0902332A30260515W003",
@@ -4553,78 +4551,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260902W001",
-          "title": "ヤリスクロス ハイブリッドＺ",
-          "description": "ヤリスクロス ハイブリッドＺ ４ＷＤ 中古スタットレス純正アルミ組付属 純正コネクトナビ フルセグＴＶ スマホ連携 パノラミックビューモニター 純正エンジンスターター ＥＴＣ２．０ ＬＥＤヘッドライト／フォグ ハーフレザーシート",
-          "carName": "ヤリスクロス",
-          "gradeName": "ハイブリッドＺ",
-          "gradeExtraInfo": "",
-          "classificationName": "MXPJ15",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "5.4万K",
-          "color": "ホワイトパールクリスタルシャイン",
-          "inspection": "車検整備付",
-          "displacement": "1.5L",
-          "bodyPrice": "272万円",
-          "totalPrice": "278.7万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260902W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260902001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260723W003",
-          "title": "ルークス ハイウェイスター Ｇターボ",
-          "description": "ルークス ハイウェイスター Ｇターボ ４ＷＤ ハイブリッド オプションツートンカラー エマージェンシーブレーキ ナビ Ｂｌｕｅｔｏｏｔｈ アラウンドビューモニター 純正エンジンスターター ＬＥＤヘッドライト／フォグ 前席シートヒーター",
-          "carName": "ルークス",
-          "gradeName": "ハイウェイスター Ｇターボ",
-          "gradeExtraInfo": "",
-          "classificationName": "B48A",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2021年",
-          "mileage": "2万K",
-          "color": "ホワイトパール／チタニウムグレー",
-          "inspection": "検2028年06月",
-          "displacement": "660cc",
-          "bodyPrice": "166.5万円",
-          "totalPrice": "169.5万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260723/H/70009023323026072300300.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260723W003",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260723W003&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260723W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260723W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260723W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260723W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260723003&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260515W003",
           "title": "ルークス ハイウェイスター Ｘ",
           "description": "ルークス ハイウェイスター Ｘ ４ＷＤ Ｓハイブリッド 純正９インチＯＰナビ アラウンドビューモニター Ｂｌｕｅｔｏｏｔｈ フルセグＴＶ ハンズフリー左パワースライドドア アイドリングストップ セーフティシールド ＬＥＤヘッドライト",
@@ -5585,7 +5511,7 @@
         "attempts": 0
       }
     ],
-    "completed": 40,
+    "completed": 42,
     "total": 64,
     "failed": []
   }
