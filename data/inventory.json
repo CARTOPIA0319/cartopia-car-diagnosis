@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-11T03:40:40.162Z",
+  "updatedAt": "2026-12-11T03:40:45.003Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261211034024593-h6lt7q9o",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-11T03:40:26.400Z",
-    "finishedAt": "2026-12-11T03:40:40.162Z",
-    "durationSeconds": 14,
+    "finishedAt": "2026-12-11T03:40:45.003Z",
+    "durationSeconds": 19,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261211033652535-2o98ibqj",
       "phase": "details",
       "total": 64,
-      "completed": 46,
-      "remaining": 18,
+      "completed": 48,
+      "remaining": 16,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3148,7 +3148,7 @@
       "displacement": "1.8L",
       "bodyPrice": "239万円",
       "totalPrice": "248.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260818/H/70009023323026081800100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260818/H/70009023323026081800100.jpg?1796960442",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260818W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260818001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3177,7 +3177,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-10T10:02:29.207Z",
+      "updatedAt": "2026-12-11T03:40:45.003Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3197,8 +3197,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-11T03:37:54.183Z"
+      }
     },
     {
       "stockId": "0902332A30260926W001",
@@ -3217,7 +3216,7 @@
       "displacement": "660cc",
       "bodyPrice": "92.7万円",
       "totalPrice": "96.7万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260926/H/70009023323026092600100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260926/H/70009023323026092600100.jpg?1796960442",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260926W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260926001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3242,7 +3241,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-10T10:02:34.036Z",
+      "updatedAt": "2026-12-11T03:40:45.003Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3262,8 +3261,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-11T03:37:54.183Z"
+      }
     },
     {
       "stockId": "0902332A30261207W001",
@@ -4547,78 +4545,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260818W001",
-          "title": "レヴォーグ ＳＴＩスポーツ ＥＸ",
-          "description": "レヴォーグ ＳＴＩスポーツ ＥＸ ４ＷＤ アイサイト ＳＴＩ本革シート スバルスターリンクナビ パワーバックドア メモリーパワーシート エンジンスターター ＥＴＣ ４席シートヒーター ＬＥＤヘッドライト／フォグ／デイライト リアフォグ",
-          "carName": "レヴォーグ",
-          "gradeName": "ＳＴＩスポーツ ＥＸ",
-          "gradeExtraInfo": "",
-          "classificationName": "VN5",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2021年",
-          "mileage": "7.5万K",
-          "color": "クリスタルホワイトパール",
-          "inspection": "車検整備付",
-          "displacement": "1.8L",
-          "bodyPrice": "239万円",
-          "totalPrice": "248.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260818/H/70009023323026081800100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260818W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260818W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260818W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260818W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260818W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260818W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260818001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260926W001",
-          "title": "ワゴンＲ ハイブリッドＦＺ",
-          "description": "ワゴンＲ ハイブリッドＦＺ ハイブリッド ４ＷＤ フルセグＴＶ Ｂｌｕｅｔｏｏｔｈ オプションカラー 前２席シートヒーター ヘッドアップディスプレイ ミラーヒーター 衝突軽減装置 アイドリンストップ 車線逸脱防止警報",
-          "carName": "ワゴンＲ",
-          "gradeName": "ハイブリッドＦＺ",
-          "gradeExtraInfo": "",
-          "classificationName": "MH55S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2017年",
-          "mileage": "6.9万K",
-          "color": "ＯＰスチールシルバーメタリック",
-          "inspection": "車検整備付",
-          "displacement": "660cc",
-          "bodyPrice": "92.7万円",
-          "totalPrice": "96.7万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260926/H/70009023323026092600100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260926W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260926W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260926W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260926W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260926W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260926W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260926001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261207W001",
           "title": "ヴェルファイア Ｚ プレミア",
           "description": "ヴェルファイア Ｚ プレミア １３．２型後席フリップダウンモニター ムーンルーフ パワーバックドア パドルシフト ガソリンターボ コーティング施工済み パノラミックビュー ＥＴＣ 両側パワースライドドア ＯＰスペアタイア＋工具",
@@ -5363,7 +5289,7 @@
         "attempts": 0
       }
     ],
-    "completed": 46,
+    "completed": 48,
     "total": 64,
     "failed": []
   }
