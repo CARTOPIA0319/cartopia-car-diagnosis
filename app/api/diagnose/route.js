@@ -135,6 +135,45 @@ function sourceUrl(value) {
   }
 }
 
+// 比較専用。結果のリンクには検索で取得した実URLを使用する。
+function catalogKey(value) {
+  const url = sourceUrl(str(value).replace(/&amp;/gi, "&"));
+  if (!url) return "";
+  const parsed = new URL(url);
+  for (const key of [...parsed.searchParams.keys()]) {
+    if (/^utm_|^(gclid|fbclid)$/i.test(key)) parsed.searchParams.delete(key);
+  }
+  parsed.searchParams.sort();
+  return parsed.origin + parsed.pathname.replace(/\/$/, "") + parsed.search;
+}
+
+function modelKey(maker, model) {
+  const brand = makerName(maker);
+  let name = norm(model);
+  for (const prefix of [brand, ...(Object.hasOwn(MAKERS, brand) ? MAKERS[brand] : [])]) {
+    if (norm(prefix) && name.startsWith(norm(prefix)) && name !== norm(prefix)) {
+      name = name.slice(norm(prefix).length);
+      break;
+    }
+  }
+  if (brand === "スバル" && /^(レガシィ|レガシー|LEGACY)?(アウトバック|OUTBACK)$/.test(name)) {
+    return "アウトバック";
+  }
+  return name;
+}
+
+function quoteKey(value) {
+  return norm(value).replace(/[‐‑‒–—−:：*​﻿]/g, "");
+}
+
+function typeKeyOf(value, types) {
+  const key = norm(value);
+  const exact = types.find((type) => norm(type) === key);
+  if (exact) return exact;
+  const matches = types.filter((type) => norm(type.split(" ")[1]) === key);
+  return matches.length === 1 ? matches[0] : "";
+}
+
 function outputText(data) {
   if (data?.status !== "completed") {
     throw new Error("RESPONSE_INCOMPLETE");
@@ -183,7 +222,7 @@ async function callAI(
 
   if (search) {
     body.tools = [{ type: "web_search" }];
-    body.tool_choice = "auto";
+    body.tool_choice = "required";
     body.include = ["web_search_call.action.sources"];
   } else {
     body.text = {
@@ -456,6 +495,9 @@ rules.seatsは最低人数。4人なら5人乗りも適合。定員不足は除�
 rules.fourWDがtrueなら、この人数を満たす国内4WD/AWD仕様が
 存在する車種・世代だけを選ぶ。BRZ等の2WD専用車や設定不明は除く。
 SUVとミニバン等の希望タイプはOR条件。
+typeKeyはrules.typesの文字列を省略せずそのまま一つコピーする。
+makerとmodelは分け、generationには国内世代または型式を必ず記載。
+優先メーカーに限定せず、条件を満たす他社・旧型も検討する。
 
 高級感・かっこよさ・静かさ等は順位の評価軸であり、
 全条件一致を必須にしない。
@@ -500,7 +542,10 @@ require4WDがtrueなら指定世代で必要人数以上の国内4WD/AWD仕様�
 条件に合わせて数字を書き換えない。
 
 検索を実行したあと、調査結果の文章まで必ず返す。
-参照URLの引用と、実際の仕様記載を短く添える。
+各仕様ごとに出典リンクを付け、車名・世代・年式・グレード、
+乗車定員（数字と人または名）、駆動方式の原文を項目別に短く引用する。
+グーネット、カーセンサー、GAZOO等のグレード別諸元ページも探す。
+再調査時はpreviousSources以外の資料を検索し、前回の不足項目を確認する。
 検索しただけで終わらず、確認できたこと・不明なことを区別。
 記憶からの補完は禁止。
 
@@ -521,7 +566,12 @@ mismatch: 必要条件に不適合と確認
 unverified: 不足・矛盾
 
 未確認をmismatchとしない。
-sourcesに与えられたURLのみ使う。
+sourcesのURLを正確にコピーする。代わりに先頭を1とする番号も使用可。
+quoteはmaterial内に連続して存在する原文を短く抜き出す。要約や複数箇所の連結は禁止。
+identityは車名または型式を含む短い原文。seatsは「5名」のように単位を含める。
+modelにメーカーやグレードを加えない。typeKeyは候補と同じ表記にする。
+別仕様しか見つからない場合や必須条件の根拠が足りない場合はunverified。
+mismatchは必要条件を満たさないと資料から確定できる場合だけ。
 
 verifiedの場合、車名・世代・年式・グレード・定員を資料で確認。
 4WDが必要なら同一仕様の4WDも確認。
@@ -604,13 +654,15 @@ function checkCar(
   candidate,
   rules,
   urls,
-  material
+  material,
+  pagesByUrl
 ) {
   if (
     !car ||
     makerName(car.maker) !==
       makerName(candidate.maker) ||
-    norm(car.model) !== norm(candidate.model)
+    !norm(car.model) ||
+    modelKey(car.maker, car.model) !== modelKey(candidate.maker, candidate.model)
   ) {
     return "車種不一致";
   }
@@ -623,16 +675,17 @@ function checkCar(
     return "仕様未特定";
   }
 
-  if (!rules.types.includes(car.typeKey)) {
+  car.typeKey = typeKeyOf(car.typeKey, rules.types);
+  if (!car.typeKey) {
     return "対象タイプ外";
   }
 
   if (
     !Number.isInteger(car.seats) ||
-    car.seats < rules.seats ||
+    car.seats < 1 ||
     car.seats > 10
   ) {
-    return "定員不適合";
+    return "定員未確認";
   }
 
   if (
@@ -690,12 +743,30 @@ function checkCar(
     return "定員矛盾";
   }
 
-  const evidence = list(car.evidence).filter(
-    (item) =>
-      urls.has(sourceUrl(item.url)) &&
-      str(item.quote).length >= 2 &&
-      norm(material).includes(norm(item.quote))
-  );
+  const sources = [...urls];
+  const byKey = new Map(sources.map((url) => [catalogKey(url), url]));
+
+  const evidence = [];
+  const failures = new Map();
+  for (const item of list(car.evidence)) {
+    if (!item) continue;
+    const url = /^\d+$/.test(String(item.url))
+      ? sources[Number(item.url) - 1]
+      : byKey.get(catalogKey(item.url));
+    const quote = quoteKey(item.quote);
+    const source = pagesByUrl.get(url) || material;
+    if (!url || !byKey.has(catalogKey(url))) {
+      failures.set(item.field, "URL不一致");
+    } else if (
+      quote.length < 2 ||
+      !quoteKey(source).includes(quote)
+    ) {
+      failures.set(item.field, "引用不一致");
+    } else {
+      evidence.push({ ...item, url });
+    }
+  }
+  car.evidence = evidence;
 
   const requiredFields = [
     "identity",
@@ -709,7 +780,7 @@ function checkCar(
         (item) => item.field === field
       )
     ) {
-      return `根拠不足:${field}`;
+      return `${failures.get(field) || "根拠不足"}:${field}`;
     }
   }
 
@@ -724,22 +795,23 @@ function checkCar(
   }
 
   const seatPattern = new RegExp(
-    `${car.seats}\\s*(人|名)`
+    `(?:^|[^0-9])${car.seats}\\s*(人|名)`
   );
 
   if (
     !evidence.some(
       (item) =>
         item.field === "seats" &&
+        seatPattern.test(str(item.quote).normalize("NFKC")) &&
         seatPattern.test(
-          str(item.quote).normalize("NFKC")
+          (pagesByUrl.get(item.url) || material).normalize("NFKC")
         )
     )
   ) {
     return "定員根拠不一致";
   }
 
-  return "";
+  return car.seats < rules.seats ? "定員不足" : "";
 }
 
 async function verify(
@@ -754,88 +826,104 @@ async function verify(
     AbortSignal.timeout(55000),
   ]);
 
-  let material = "";
-  let urls = new Set();
+  const started = Date.now();
+  const previous = new Set();
+  let result;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    if (signal.aborted || (attempt && Date.now() - started > 41000)) break;
+    try {
+      result = await investigate(attempt, result?.reason);
+    } catch (error) {
+      return {
+        status: "unverified",
+        reason: signal.aborted ? "VERIFY_TIMEOUT" : cut(error.message, 100),
+      };
+    }
+    if (result.status !== "unverified") return result;
+    log("DIAGNOSE_EVIDENCE", { id, attempt: attempt + 1, reason: result.reason });
+  }
+  return result || { status: "unverified", reason: "VERIFY_TIMEOUT" };
 
-  try {
-    for (
-      let attempt = 0;
-      attempt < 2 && urls.size === 0;
-      attempt++
-    ) {
-      const response = await callAI(
-        RESEARCH,
-        {
-          candidate,
-          requiredSeats: rules.seats,
-          require4WD: rules.fourWD,
-          attempt,
-          queryHint:
-            `${candidate.maker} ` +
-            `${candidate.model} ` +
-            `${candidate.generation} ` +
-            "乗車定員 カタログ",
-        },
-        signal,
-        true
+  async function investigate(attempt, missing) {
+    const response = await callAI(
+      RESEARCH,
+      {
+        candidate,
+        requiredSeats: rules.seats,
+        require4WD: rules.fourWD,
+        attempt,
+        previousSources: [...previous],
+        missing,
+        queryHint:
+          `${candidate.maker} ` +
+          `${candidate.model} ` +
+          `${candidate.generation} ` +
+          "乗車定員 カタログ",
+      },
+      signal,
+      true
+    );
+
+    let material = outputText(response);
+
+    const found = sourcesOf(response);
+    let urls = found.urls;
+    const pagesByUrl = new Map();
+
+    if (!urls.size && material) {
+      const raw = [
+        ...new Set(
+          (
+            material.match(
+              /https:\/\/[^\s<>"\])）]+/g
+            ) || []
+          )
+            .map(sourceUrl)
+            .filter(Boolean)
+        ),
+      ].slice(0, 3);
+
+      const pages = await Promise.all(
+        raw.map((url) =>
+          readCatalog(url, signal).catch(
+            () => null
+          )
+        )
       );
 
-      material = outputText(response);
+      const fetched = pages.filter(Boolean);
 
-      const found = sourcesOf(response);
-      urls = found.urls;
-
-      if (!urls.size && material) {
-        const raw = [
-          ...new Set(
-            (
-              material.match(
-                /https:\/\/[^\s<>"\])）]+/g
-              ) || []
-            )
-              .map(sourceUrl)
-              .filter(Boolean)
-          ),
-        ].slice(0, 3);
-
-        const pages = await Promise.all(
-          raw.map((url) =>
-            readCatalog(url, signal).catch(
-              () => null
-            )
+      if (fetched.length) {
+        for (const page of fetched) pagesByUrl.set(page.url, page.text);
+        material = fetched
+          .map(
+            (page) =>
+              `資料URL: ${page.url}\n${page.text}`
           )
+          .join("\n\n");
+
+        urls = new Set(
+          fetched.map((page) => page.url)
         );
-
-        const fetched = pages.filter(Boolean);
-
-        if (fetched.length) {
-          material = fetched
-            .map(
-              (page) =>
-                `資料URL: ${page.url}\n${page.text}`
-            )
-            .join("\n\n");
-
-          urls = new Set(
-            fetched.map((page) => page.url)
-          );
-        }
       }
-
-      log("DIAGNOSE_SEARCH_RESULT", {
-        id,
-        model: candidate.model,
-        attempt: attempt + 1,
-        searchCalls: found.calls,
-        receivedSourceCount: found.received,
-        catalogSourceCount: urls.size,
-        responseId: response.id,
-        outputTypes: list(response.output).map(
-          (item) => item.type
-        ),
-        textLength: material.length,
-      });
     }
+
+    urls = new Set([...urls].filter((url) => !previous.has(catalogKey(url))));
+    for (const url of urls) previous.add(catalogKey(url));
+
+    log("DIAGNOSE_SEARCH_RESULT", {
+      id,
+      model: candidate.model,
+      attempt: attempt + 1,
+      searchCalls: found.calls,
+      receivedSourceCount: found.received,
+      catalogSourceCount: urls.size,
+      responseId: response.id,
+      outputTypes: list(response.output).map(
+        (item) => item.type
+      ),
+      textLength: material.length,
+    });
 
     if (!urls.size || !material) {
       return {
@@ -879,12 +967,14 @@ async function verify(
       candidate,
       rules,
       urls,
-      material
+      material,
+      pagesByUrl
     );
 
     if (rejection) {
       return {
-        status: "unverified",
+        status: ["定員不足", "回避対象"].includes(rejection)
+          ? "mismatch" : "unverified",
         reason: rejection,
       };
     }
@@ -892,13 +982,6 @@ async function verify(
     return {
       status: "verified",
       car: extracted.car,
-    };
-  } catch (error) {
-    return {
-      status: "unverified",
-      reason: signal.aborted
-        ? "VERIFY_TIMEOUT"
-        : cut(error.message, 100),
     };
   }
 }
@@ -1147,10 +1230,15 @@ export async function POST(request) {
 
       const seen = new Set();
       const previous = new Set(
-        excluded.map(({ maker, model }) => norm(maker + model))
+        excluded.map(({ maker, model }) => norm(maker) + modelKey(maker, model))
       );
 
-      const batch = list(planned.candidates)
+      const proposed = list(planned.candidates);
+      const batch = proposed
+        .map((item) => ({
+          ...item,
+          typeKey: typeKeyOf(item?.typeKey, rules.types),
+        }))
         .filter((candidate) => {
           if (
             !candidate ||
@@ -1165,11 +1253,12 @@ export async function POST(request) {
 
           const maker = makerName(candidate.maker);
           const model = cut(candidate.model, 100);
-          const key = norm(maker + model + candidate.generation);
+          const name = norm(maker) + modelKey(maker, model);
+          const key = name + norm(candidate.generation);
 
           if (
             seen.has(key) ||
-            previous.has(norm(maker + model)) ||
+            previous.has(name) ||
             (rules.fourWD &&
               (!str(candidate.generation) ||
                 norm(model).includes("BRZ"))) ||
@@ -1194,6 +1283,17 @@ export async function POST(request) {
           typeKey: candidate.typeKey,
         }));
 
+      log("DIAGNOSE_PLAN", {
+        proposed: proposed.length,
+        accepted: batch.length,
+        normalizedType: proposed.filter((item) =>
+          !rules.types.includes(item?.typeKey) && typeKeyOf(item?.typeKey, rules.types)
+        ).length,
+        invalidName: proposed.filter((item) => !str(item?.maker) || !str(item?.model)).length,
+        excludedBRZ: rules.fourWD && proposed.filter((item) => norm(item?.model).includes("BRZ")).length,
+        invalidType: proposed.filter((item) => !typeKeyOf(item?.typeKey, rules.types)).length,
+        missingGeneration: proposed.filter((item) => !str(item?.generation)).length,
+      });
       stage = "catalog";
 
       const results = await pool(
@@ -1224,7 +1324,10 @@ export async function POST(request) {
       outcomes.push(...results);
     }
 
-    await runBatch(10, controller.signal);
+    await runBatch(10, AbortSignal.any([
+      controller.signal,
+      AbortSignal.timeout(190000),
+    ]));
 
     // 追加は並列処理1組まで。最終回答用に20秒残す。
     const remaining = deadline - Date.now() - 20000;
@@ -1253,6 +1356,7 @@ export async function POST(request) {
       log("DIAGNOSE_SUMMARY", {
         candidates: candidates.length,
         verified: 0,
+        mismatch: outcomes.filter((item) => item.status === "mismatch").length,
         unverified: outcomes.filter(
           (item) =>
             item.status === "unverified"
