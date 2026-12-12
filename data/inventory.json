@@ -1,28 +1,28 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-12T10:39:33.971Z",
+  "updatedAt": "2026-12-12T10:39:39.536Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
-    "success": false,
-    "statusText": "分割更新中",
+    "success": true,
+    "statusText": "全件更新完了",
     "runId": "20261212103926725-ecx12bp7",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-12T10:39:28.548Z",
-    "finishedAt": "2026-12-12T10:39:33.971Z",
-    "durationSeconds": 5,
+    "finishedAt": "2026-12-12T10:39:39.536Z",
+    "durationSeconds": 11,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261212103539739-v34bc21j",
-      "phase": "details",
+      "phase": "complete",
       "total": 63,
-      "completed": 62,
-      "remaining": 1,
+      "completed": 63,
+      "remaining": 0,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
-      "finishedAt": ""
+      "finishedAt": "2026-12-12T10:39:39.536Z"
     },
     "typeFailed": 0,
     "typeTimeout": 0
@@ -4332,7 +4332,7 @@
     },
     {
       "stockId": "0902332A30260819W003",
-      "title": "デイズ",
+      "title": "デイズ Ｓ エマージェンシーブレーキ・レス",
       "description": "デイズ",
       "carName": "デイズ",
       "gradeName": "Ｓ エマージェンシーブレーキ・レス",
@@ -4342,12 +4342,12 @@
       "seatCapacity": 1,
       "year": "2018年",
       "mileage": "9.6万K",
-      "color": "2018年",
+      "color": "ブラックＰ",
       "inspection": "2027",
       "displacement": "2018cc",
       "bodyPrice": "40.7万円",
       "totalPrice": "43.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260819/H/70009023323026081900300.jpg?1797071748",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260819/H/70009023323026081900300.jpg?1797071977",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260819W003&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4385,7 +4385,7 @@
           "40.7万円"
         ]
       },
-      "updatedAt": "2026-12-11T20:15:43.134Z",
+      "updatedAt": "2026-12-12T10:39:39.536Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4405,8 +4405,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     }
   ],
   "lastFailedAt": "2026-12-11T03:37:28.945Z",
@@ -4415,7 +4414,7 @@
     "version": 2,
     "cycleId": "20261212103539739-v34bc21j",
     "startedAt": "2026-12-12T10:35:41.619Z",
-    "phase": "details",
+    "phase": "complete",
     "publicLoaded": true,
     "publicCount": 53,
     "nextSavedPage": 2,
@@ -4434,59 +4433,10 @@
       }
     ],
     "listed": [],
-    "queue": [
-      {
-        "vehicle": {
-          "stockId": "0902332A30260819W003",
-          "title": "デイズ",
-          "description": "デイズ",
-          "carName": "デイズ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2018年",
-          "mileage": "9.6万K",
-          "color": "2018年",
-          "inspection": "",
-          "displacement": "2018cc",
-          "bodyPrice": "40.7万円",
-          "totalPrice": "43.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260819/H/70009023323026081900300.jpg?1797071748",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260819W003&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260819W003&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260819W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260819W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260819W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "43.2万円",
-              "40.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      }
-    ],
-    "completed": 62,
+    "queue": [],
+    "completed": 63,
     "total": 63,
-    "failed": []
+    "failed": [],
+    "finishedAt": "2026-12-12T10:39:39.536Z"
   }
 }
