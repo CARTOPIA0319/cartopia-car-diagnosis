@@ -978,7 +978,8 @@ async function verify(
         EXTRACT,
         {
           candidate,
-          rules,
+          // 希望メーカーは選出・順位付け専用。回避条件と明示的な必須条件は維持する。
+          rules: { ...rules, makers: undefined },
           explicitRequest: request,
           sources: [...urls].map((url, index) => ({
             number: index + 1,
