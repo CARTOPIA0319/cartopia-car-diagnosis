@@ -355,9 +355,8 @@ async function readCatalog(value, signal) {
     const reader = response.body?.getReader();
     if (!reader) return null;
 
-    const decoder = new TextDecoder();
+    const chunks = [];
     let size = 0;
-    let html = "";
 
     try {
       while (true) {
@@ -368,16 +367,20 @@ async function readCatalog(value, signal) {
 
         if (size > 1200000) return null;
 
-        html += decoder.decode(next.value, {
-          stream: true,
-        });
+        chunks.push(next.value);
       }
-
-      html += decoder.decode();
     } finally {
       await reader.cancel().catch(() => {});
     }
 
+    // 日本語カタログではHTTPヘッダーに指定がなく、metaのみの場合もある。
+    const bytes = Buffer.concat(chunks, size);
+    const charset = /charset\s*=\s*["']?([\w-]+)/i;
+    const encoding =
+      response.headers.get("content-type")?.match(charset)?.[1] ||
+      bytes.subarray(0, 4096).toString("latin1").match(charset)?.[1] ||
+      "utf-8";
+    const html = new TextDecoder(encoding, { fatal: true }).decode(bytes);
     const text = html
       .replace(
         /<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi,
@@ -544,6 +547,8 @@ require4WDがtrueなら指定世代で必要人数以上の国内4WD/AWD仕様�
 検索を実行したあと、調査結果の文章まで必ず返す。
 仮候補の世代は検索の手がかり。資料にない型式は転記しない。
 国内仕様で条件を満たす実在の1グレードだけに絞り、個別の諸元表を優先。
+諸元表の該当する駆動方式の列にある正式な車両型式をそのまま記載。
+型式から通称の世代名を推測しない。世代の発売年をグレードの発売年に流用しない。
 出典リンクを付け、車名・型式・発売年・グレード名、
 乗車定員（数字と人または名）、駆動方式の原文を項目別に短く引用する。
 グーネット、カーセンサー、GAZOO等のグレード別諸元ページも探す。
