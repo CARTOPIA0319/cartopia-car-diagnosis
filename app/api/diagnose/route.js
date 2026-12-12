@@ -570,7 +570,10 @@ unverified: 不足・矛盾
 未確認をmismatchとしない。
 sourcesは資料番号とURLの対応表。evidenceのurlは該当する資料番号（整数）を返す。
 一つの発売年・型式・グレードのみを選ぶ。generationは資料に明記された型式または世代、
-gradeは当該グレード名を原文どおり、yearは発売年月または年。複数仕様の列挙や「等」は不可。
+gradeは型式コードでなく当該グレード名を原文どおり、yearは資料にある西暦4桁だけ。
+複数仕様の列挙や「等」は不可。世代全体の発売年と個別仕様の年式を混ぜない。
+比較表の場合は同じ行のグレード・型式・定員・駆動方式を使い、他の行と混ぜない。
+引用は最短の連続文字列。車名や型式を引用する際に他の項目を付け足さない。
 候補のgenerationを鵜呑みにせず資料の型式を使う。車種が異なる場合はunverified。
 quoteはmaterial内に連続して存在する原文を短く抜き出す。要約や複数箇所の連結は禁止。
 identityは車名または型式を含む短い原文。seatsは「5名」のように単位を含める。
@@ -686,8 +689,10 @@ function checkCar(
     [car.grade, car.year, car.generation].some((value) =>
       /不明|複数|全グレード|など|等$/.test(value) || !quoteKey(value)
     ) ||
+    !/(?:^|[^0-9])(?:19|20)[0-9]{2}(?![0-9])/.test(str(car.year).normalize("NFKC")) ||
     !spec.includes(quoteKey(car.grade)) ||
-    !generation || !spec.includes(generation) ||
+    !generation ||
+    !spec.includes(generation) ||
     !spec.includes(quoteKey(car.year))
   ) {
     return "仕様根拠不一致";
