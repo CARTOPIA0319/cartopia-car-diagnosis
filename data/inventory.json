@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-12T10:38:42.038Z",
+  "updatedAt": "2026-12-12T10:38:56.556Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261212103814418-ns55mtdd",
+    "runId": "20261212103850406-kwnif08d",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-12T10:38:16.280Z",
-    "finishedAt": "2026-12-12T10:38:42.038Z",
-    "durationSeconds": 26,
+    "startedAt": "2026-12-12T10:38:52.232Z",
+    "finishedAt": "2026-12-12T10:38:56.556Z",
+    "durationSeconds": 4,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261212103539739-v34bc21j",
       "phase": "details",
       "total": 63,
-      "completed": 50,
-      "remaining": 13,
+      "completed": 52,
+      "remaining": 11,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3430,7 +3430,7 @@
       "displacement": "2.4L",
       "bodyPrice": "718.5万円",
       "totalPrice": "722.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700100.jpg?1797071934",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261207W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261207001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3459,7 +3459,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:15:03.755Z",
+      "updatedAt": "2026-12-12T10:38:56.556Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3479,8 +3479,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30261206W002",
@@ -3499,7 +3498,7 @@
       "displacement": "2.5L",
       "bodyPrice": "606.7万円",
       "totalPrice": "615.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg?1797071934",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3528,7 +3527,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:15:09.326Z",
+      "updatedAt": "2026-12-12T10:38:56.556Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3548,8 +3547,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30261109W001",
@@ -4449,78 +4447,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261207W001",
-          "title": "ヴェルファイア Ｚ プレミア",
-          "description": "ヴェルファイア Ｚ プレミア １３．２型後席フリップダウンモニター ムーンルーフ パワーバックドア パドルシフト ガソリンターボ コーティング施工済み パノラミックビュー ＥＴＣ 両側パワースライドドア ＯＰスペアタイア＋工具",
-          "carName": "ヴェルファイア",
-          "gradeName": "Ｚ プレミア",
-          "gradeExtraInfo": "",
-          "classificationName": "TAHA40W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2026年",
-          "mileage": "0.3万K",
-          "color": "ブラック２０２",
-          "inspection": "検2029年04月",
-          "displacement": "2.4L",
-          "bodyPrice": "718.5万円",
-          "totalPrice": "722.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261207W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261207001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261206W002",
-          "title": "ヴェルファイアハイブリッド Ｚ プレミア",
-          "description": "ヴェルファイアハイブリッド Ｚ プレミア ４ＷＤ ＧＲパフォーマンスダンパー ＧＲメンバーブレース Ａｐｐｌｅカープレイ パノラミックビュー ＥＴＣ パワーシート シートメモリー パワーバックドア １・２列目シートヒーター＋ベンチレーション",
-          "carName": "ヴェルファイアハイブリッド",
-          "gradeName": "Ｚ プレミア",
-          "gradeExtraInfo": "",
-          "classificationName": "AAHH45W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2023年",
-          "mileage": "4.9万K",
-          "color": "プラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "2.5L",
-          "bodyPrice": "606.7万円",
-          "totalPrice": "615.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261109W001",
           "title": "ヴォクシー ハイブリッドＳ－Ｚ",
           "description": "ヴォクシー ハイブリッドＳ－Ｚ ４ＷＤ 最上級グレード Ｐバックドア 両側パワースライドドア スペアキー有 パノラミックビューモニター ステアリングヒーター シートヒーター Ｆワイパーデアイサー ＡＣ１００Ｖ電源 オートハイビーム",
@@ -5046,7 +4972,7 @@
         "attempts": 0
       }
     ],
-    "completed": 50,
+    "completed": 52,
     "total": 63,
     "failed": []
   }
