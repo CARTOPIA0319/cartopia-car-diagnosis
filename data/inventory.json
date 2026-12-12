@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-12T10:39:12.117Z",
+  "updatedAt": "2026-12-12T10:39:18.590Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261212103850406-kwnif08d",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-12T10:38:52.232Z",
-    "finishedAt": "2026-12-12T10:39:12.117Z",
-    "durationSeconds": 20,
+    "finishedAt": "2026-12-12T10:39:18.590Z",
+    "durationSeconds": 26,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261212103539739-v34bc21j",
       "phase": "details",
       "total": 63,
-      "completed": 58,
-      "remaining": 5,
+      "completed": 60,
+      "remaining": 3,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -4010,7 +4010,7 @@
     },
     {
       "stockId": "0902332A30261112W004",
-      "title": "アルファードハイブリッド",
+      "title": "アルファードハイブリッド ＳＲ",
       "description": "アルファードハイブリッド",
       "carName": "アルファードハイブリッド",
       "gradeName": "ＳＲ",
@@ -4020,12 +4020,12 @@
       "seatCapacity": 1,
       "year": "2019年",
       "mileage": "2.9万K",
-      "color": "2019年",
+      "color": "ＯＰホワイトパールクリスタルシャイン",
       "inspection": "00330002",
       "displacement": "2019cc",
       "bodyPrice": "442.9万円",
       "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1797071748",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1797071955",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4067,7 +4067,7 @@
           "442.9万円"
         ]
       },
-      "updatedAt": "2026-12-11T20:15:23.527Z",
+      "updatedAt": "2026-12-12T10:39:18.590Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4087,12 +4087,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30261018W004",
-      "title": "ワゴンＲ",
+      "title": "ワゴンＲ ＦＸ－Ｅ",
       "description": "ワゴンＲ",
       "carName": "ワゴンＲ",
       "gradeName": "ＦＸ－Ｅ",
@@ -4102,12 +4101,12 @@
       "seatCapacity": 1,
       "year": "2014年",
       "mileage": "5.4万K",
-      "color": "2014年",
+      "color": "シルキーシルバーメタリック",
       "inspection": "00330002",
       "displacement": "2014cc",
       "bodyPrice": "48.3万円",
       "totalPrice": "52.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797071748",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797071955",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4145,7 +4144,7 @@
           "48.3万円"
         ]
       },
-      "updatedAt": "2026-12-11T20:15:38.639Z",
+      "updatedAt": "2026-12-12T10:39:18.590Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4165,8 +4164,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30260930W001",
@@ -4441,104 +4439,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261112W004",
-          "title": "アルファードハイブリッド",
-          "description": "アルファードハイブリッド",
-          "carName": "アルファードハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2019年",
-          "mileage": "2.9万K",
-          "color": "2019年",
-          "inspection": "",
-          "displacement": "2019cc",
-          "bodyPrice": "442.9万円",
-          "totalPrice": "451.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1797071748",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "451.2万円",
-              "442.9万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261018W004",
-          "title": "ワゴンＲ",
-          "description": "ワゴンＲ",
-          "carName": "ワゴンＲ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.4万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "48.3万円",
-          "totalPrice": "52.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797071748",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261018W004&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "52.3万円",
-              "48.3万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260930W001",
           "title": "ハイエースバン",
           "description": "ハイエースバン",
@@ -4685,7 +4585,7 @@
         "attempts": 0
       }
     ],
-    "completed": 58,
+    "completed": 60,
     "total": 63,
     "failed": []
   }
