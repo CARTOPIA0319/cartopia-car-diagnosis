@@ -392,7 +392,7 @@ async function readCatalog(value, signal) {
     if (text.length < 200) return null;
 
     const position = text.search(
-      /乗車定員|乗員定員|乗車人数/
+      /乗車定員|乗員定員|乗車人数|[0-9０-９]\s*名/
     );
 
     if (position < 0) return null;
@@ -542,7 +542,9 @@ require4WDがtrueなら指定世代で必要人数以上の国内4WD/AWD仕様�
 条件に合わせて数字を書き換えない。
 
 検索を実行したあと、調査結果の文章まで必ず返す。
-各仕様ごとに出典リンクを付け、車名・世代・年式・グレード、
+仮候補の世代は検索の手がかり。資料にない型式は転記しない。
+国内仕様で条件を満たす実在の1グレードだけに絞り、個別の諸元表を優先。
+出典リンクを付け、車名・型式・発売年・グレード名、
 乗車定員（数字と人または名）、駆動方式の原文を項目別に短く引用する。
 グーネット、カーセンサー、GAZOO等のグレード別諸元ページも探す。
 再調査時はpreviousSources以外の資料を検索し、前回の不足項目を確認する。
@@ -566,7 +568,10 @@ mismatch: 必要条件に不適合と確認
 unverified: 不足・矛盾
 
 未確認をmismatchとしない。
-sourcesのURLを正確にコピーする。代わりに先頭を1とする番号も使用可。
+sourcesは資料番号とURLの対応表。evidenceのurlは該当する資料番号（整数）を返す。
+一つの発売年・型式・グレードのみを選ぶ。generationは資料に明記された型式または世代、
+gradeは当該グレード名を原文どおり、yearは発売年月または年。複数仕様の列挙や「等」は不可。
+候補のgenerationを鵜呑みにせず資料の型式を使う。車種が異なる場合はunverified。
 quoteはmaterial内に連続して存在する原文を短く抜き出す。要約や複数箇所の連結は禁止。
 identityは車名または型式を含む短い原文。seatsは「5名」のように単位を含める。
 modelにメーカーやグレードを加えない。typeKeyは候補と同じ表記にする。
@@ -607,17 +612,17 @@ rules.fourWDがtrueなら指定世代の該当グレードの駆動表記をdriv
     "evidence": [
       {
         "field": "identity",
-        "url": "URL",
+        "url": 1,
         "quote": "車種と仕様の記載"
       },
       {
         "field": "seats",
-        "url": "URL",
+        "url": 1,
         "quote": "定員の記載"
       },
       {
         "field": "drive",
-        "url": "URL",
+        "url": 1,
         "quote": "駆動方式の記載"
       }
     ]
@@ -673,6 +678,19 @@ function checkCar(
     )
   ) {
     return "仕様未特定";
+  }
+
+  const generation = quoteKey(car.generation).replace(/[型系]$/, "");
+  const spec = quoteKey(material);
+  if (
+    [car.grade, car.year, car.generation].some((value) =>
+      /不明|複数|全グレード|など|等$/.test(value) || !quoteKey(value)
+    ) ||
+    !spec.includes(quoteKey(car.grade)) ||
+    !generation || !spec.includes(generation) ||
+    !spec.includes(quoteKey(car.year))
+  ) {
+    return "仕様根拠不一致";
   }
 
   car.typeKey = typeKeyOf(car.typeKey, rules.types);
@@ -784,6 +802,15 @@ function checkCar(
     }
   }
 
+  if (pagesByUrl.size && !evidence.some(({ field, url }) => {
+    const page = quoteKey(pagesByUrl.get(url));
+    return field === "identity" && page.includes(quoteKey(car.grade)) &&
+      page.includes(generation) &&
+      page.includes(quoteKey(car.year));
+  })) {
+    return "仕様根拠不一致";
+  }
+
   if (rules.fourWD) {
     const drive = evidence
       .filter((item) => item.field === "drive")
@@ -870,8 +897,12 @@ async function verify(
     let urls = found.urls;
     const pagesByUrl = new Map();
 
-    if (!urls.size && material) {
-      const raw = [
+    // 諸元表が直接取得できれば検索要約より優先し、引用をページ単位で検証する。
+    const catalogUrls = [...urls].filter((url) =>
+      !previous.has(catalogKey(url)) && /\/catalog\//i.test(new URL(url).pathname)
+    );
+    if (catalogUrls.length || (!urls.size && material)) {
+      const raw = catalogUrls.length ? catalogUrls.slice(0, 3) : [
         ...new Set(
           (
             material.match(
@@ -883,15 +914,19 @@ async function verify(
         ),
       ].slice(0, 3);
 
+      const pageSignal = AbortSignal.any([signal, AbortSignal.timeout(4000)]);
       const pages = await Promise.all(
         raw.map((url) =>
-          readCatalog(url, signal).catch(
+          readCatalog(url, pageSignal).catch(
             () => null
           )
         )
       );
 
-      const fetched = pages.filter(Boolean);
+      const fetched = pages.filter((page) =>
+        page && !previous.has(catalogKey(page.url)) &&
+        /[0-9]\s*(人|名)/.test(page.text.normalize("NFKC"))
+      );
 
       if (fetched.length) {
         for (const page of fetched) pagesByUrl.set(page.url, page.text);
@@ -918,6 +953,7 @@ async function verify(
       searchCalls: found.calls,
       receivedSourceCount: found.received,
       catalogSourceCount: urls.size,
+      fetchedPages: pagesByUrl.size,
       responseId: response.id,
       outputTypes: list(response.output).map(
         (item) => item.type
@@ -939,7 +975,10 @@ async function verify(
           candidate,
           rules,
           explicitRequest: request,
-          sources: [...urls],
+          sources: [...urls].map((url, index) => ({
+            number: index + 1,
+            url,
+          })),
           material,
         },
         signal
