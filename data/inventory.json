@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-12T10:36:51.835Z",
+  "updatedAt": "2026-12-12T10:37:05.695Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261212103625641-ydb3l90z",
+    "runId": "20261212103659956-b0jvj5lq",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-12T10:36:27.491Z",
-    "finishedAt": "2026-12-12T10:36:51.835Z",
-    "durationSeconds": 24,
+    "startedAt": "2026-12-12T10:37:01.809Z",
+    "finishedAt": "2026-12-12T10:37:05.695Z",
+    "durationSeconds": 4,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261212103539739-v34bc21j",
       "phase": "details",
       "total": 63,
-      "completed": 20,
-      "remaining": 43,
+      "completed": 22,
+      "remaining": 41,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -1436,7 +1436,7 @@
       "displacement": "660cc",
       "bodyPrice": "216.3万円",
       "totalPrice": "219.1万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261001/H/70009023323026100100100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261001/H/70009023323026100100100.jpg?1797071823",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261001W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261001001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1465,7 +1465,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:13:14.247Z",
+      "updatedAt": "2026-12-12T10:37:05.695Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1485,8 +1485,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30260809W003",
@@ -1505,7 +1504,7 @@
       "displacement": "1.5L",
       "bodyPrice": "85.7万円",
       "totalPrice": "92.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900300.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900300.jpg?1797071823",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260809W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260809003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1532,7 +1531,7 @@
         "ステーションワゴン"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:13:20.587Z",
+      "updatedAt": "2026-12-12T10:37:05.695Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1552,8 +1551,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.961Z"
+      }
     },
     {
       "stockId": "0902332A30261013W003",
@@ -4479,78 +4477,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261001W001",
-          "title": "スペーシアギア ハイブリッドＸＺ ターボ",
-          "description": "スペーシアギア ハイブリッドＸＺ ターボ ４ＷＤ ターボ ハイブリッド 全方位カメラ 純正９インチフルセグナビ デジタルインナーミラー型ドラレコ ハンドルヒーター パドルシフト 両側パワスラ 前列シートヒーター マルチユースフラップ ＥＴＣ",
-          "carName": "スペーシアギア",
-          "gradeName": "ハイブリッドＸＺ ターボ",
-          "gradeExtraInfo": "",
-          "classificationName": "MK54S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2024年",
-          "mileage": "1.1万K",
-          "color": "モスグレーメタリック",
-          "inspection": "検2027年12月",
-          "displacement": "660cc",
-          "bodyPrice": "216.3万円",
-          "totalPrice": "219.1万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261001/H/70009023323026100100100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261001W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261001W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261001W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261001W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261001W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261001W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261001001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260809W003",
-          "title": "スペイド Ｘ",
-          "description": "スペイド Ｘ 切替式４ＷＤ 走行距離２万キロ台 サイドリフトアップシート 大開口スライドドア 前後ドラレコ 純正ナビ Ｂｌｕｅｔｏｏｔｈ 電動ポール ＥＴＣ フォグ オートライト キーレスキー 純正ラゲッジマット",
-          "carName": "スペイド",
-          "gradeName": "Ｘ",
-          "gradeExtraInfo": "",
-          "classificationName": "NCP145",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "2.1万K",
-          "color": "ダークバイオレットマイカメタリック",
-          "inspection": "車検整備付",
-          "displacement": "1.5L",
-          "bodyPrice": "85.7万円",
-          "totalPrice": "92.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900300.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260809W003",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260809W003&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260809W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260809W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260809W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260809W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260809003&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261013W003",
           "title": "セレナ ハイウェイスター Ｖセレクション",
           "description": "セレナ ハイウェイスター Ｖセレクション ４ＷＤ アラウンドビューモニター 純正ナビ フルセグＴＶ Ｂｌｕｅｔｏｏｔｈ クルーズコントロール パーキングソナー 両側パワースライドドア エマージェンシーブレーキ ステアリングスイッチ ＥＴＣ",
@@ -6156,7 +6082,7 @@
         "attempts": 0
       }
     ],
-    "completed": 20,
+    "completed": 22,
     "total": 63,
     "failed": []
   }
