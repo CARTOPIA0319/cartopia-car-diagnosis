@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-12T10:36:41.983Z",
+  "updatedAt": "2026-12-12T10:36:46.631Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261212103625641-ydb3l90z",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-12T10:36:27.491Z",
-    "finishedAt": "2026-12-12T10:36:41.983Z",
-    "durationSeconds": 14,
+    "finishedAt": "2026-12-12T10:36:46.631Z",
+    "durationSeconds": 19,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261212103539739-v34bc21j",
       "phase": "details",
       "total": 63,
-      "completed": 16,
-      "remaining": 47,
+      "completed": 18,
+      "remaining": 45,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -1164,7 +1164,7 @@
       "displacement": "1.2L",
       "bodyPrice": "205.9万円",
       "totalPrice": "212.1万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261105/H/70009023323026110500100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261105/H/70009023323026110500100.jpg?1797071804",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261105W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261105001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1193,7 +1193,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:12:53.794Z",
+      "updatedAt": "2026-12-12T10:36:46.631Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1213,8 +1213,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.960Z"
+      }
     },
     {
       "stockId": "0902332A30261112W001",
@@ -1233,7 +1232,7 @@
       "displacement": "1.2L",
       "bodyPrice": "188万円",
       "totalPrice": "194.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200100.jpg?1797071804",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1262,7 +1261,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-11T20:12:58.738Z",
+      "updatedAt": "2026-12-12T10:36:46.631Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1282,8 +1281,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-12T10:35:48.960Z"
+      }
     },
     {
       "stockId": "0902332A30261211W001",
@@ -4483,78 +4481,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261105W001",
-          "title": "オーラ Ｇ ＦＯＵＲ",
-          "description": "オーラ Ｇ ＦＯＵＲ ４ＷＤ オプションツートンカラー 純正ナビ アラウンドビューモニター ハーフレザーシート 前席シートヒーター ハンドルヒーター ＥＴＣ エマージェンシーブレーキ パーキングソナー ブレーキホールド",
-          "carName": "オーラ",
-          "gradeName": "Ｇ ＦＯＵＲ",
-          "gradeExtraInfo": "",
-          "classificationName": "FSNE13",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "5.7万K",
-          "color": "オペラモーブＭ／スーパーブラック",
-          "inspection": "車検整備付",
-          "displacement": "1.2L",
-          "bodyPrice": "205.9万円",
-          "totalPrice": "212.1万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261105/H/70009023323026110500100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261105W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261105W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261105W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261105W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261105W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261105W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261105001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261112W001",
-          "title": "オーラ Ｇ ＦＯＵＲ レザーエディション",
-          "description": "オーラ Ｇ ＦＯＵＲ レザーエディション ハイブリッド ４ＷＤ ツートンカラー 本革シート ＢＯＳＥサウンド 純正ナビ 全方位カメラ 純正エンジンスターター ＬＥＤヘッドライト／フォグ エマージェンシーブレーキ パーキングソナー ＥＴＣ２．０",
-          "carName": "オーラ",
-          "gradeName": "Ｇ ＦＯＵＲ レザーエディション",
-          "gradeExtraInfo": "",
-          "classificationName": "FSNE13",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2021年",
-          "mileage": "7.6万K",
-          "color": "ピュアホワイトパール／スーパーブラック",
-          "inspection": "車検整備付",
-          "displacement": "1.2L",
-          "bodyPrice": "188万円",
-          "totalPrice": "194.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261211W001",
           "title": "オデッセイ ＭＸ・エアロパッケージ",
           "description": "オデッセイ ＭＸ・エアロパッケージ ２ＷＤ ＦＦ 買取車 純正ナビ バックカメラ ＴＶ Ｂｌｕｅｔｏｏｔｈ パドルシフト ステアリングスイッチ ホワイトオーキッド・パール ７人乗り 純正夏タイヤ用ＡＷ４本積込 無限ＡＷ冬タイヤ装着",
@@ -6304,7 +6230,7 @@
         "attempts": 0
       }
     ],
-    "completed": 16,
+    "completed": 18,
     "total": 63,
     "failed": []
   }
