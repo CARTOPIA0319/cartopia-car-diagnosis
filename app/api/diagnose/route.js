@@ -529,7 +529,8 @@ car.seatsは資料の実定員を整数で記録。rules.seatsは最低人数。
 実定員 >= rules.seatsなら人数条件は適合（4人に5人乗りも適合）。
 余席を理由にmismatchやconstraintsMet=falseにしない。
 rules.fourWDがtrueなら指定世代の該当グレードの駆動表記をdriveに引用。
-2WDとの比較や別仕様の記載を4WDの根拠にしない。
+メーカー独自の四輪駆動名も対象。該当仕様の駆動方式欄をそのまま引用する。
+2WDとの比較や別仕様の記載、オプション設定だけを4WDの根拠にしない。
 
 回避条件と自由記入の明確な必須条件も確認。
 主観的な好みを全項目必須にしない。
@@ -573,6 +574,30 @@ rules.fourWDがtrueなら指定世代の該当グレードの駆動表記をdriv
   }
 }
 `;
+
+function fourWDEvidence(quote) {
+  const text = str(quote).normalize("NFKC").toUpperCase();
+  const drive = norm(text).replace(/[‐‑‒–—−]/g, "");
+
+  // 比較表・否定表現・選択可能な装備だけでは当該仕様を確定できない。
+  if (
+    /2WD|[二2]輪駆動|[二2]駆|[前後]輪駆動|(?:TWO|2)WHEELDRIVE|FWD|RWD|4[X×]2|SDRIVE/.test(drive) ||
+    /\b(?:FF|FR|MR|RR)\b/.test(text) ||
+    /なし|無し|ではない|ではありません|非対応|非搭載|非装備|設定無|未設定|別グレード|オプション|選択可|設定あり|設定有|設定可能|設定されていない|設定されません|非(?:4WD|AWD|四輪駆動)/.test(drive) ||
+    /\b(?:NOT|NO|OPTIONAL|UNAVAILABLE)\b/.test(text)
+  ) {
+    return false;
+  }
+
+  if (
+    /4WD|AWD|[四4全]輪駆動|[四4]駆|4[X×]4|(?:ALL|FOUR|4)WHEELDRIVE/.test(drive) ||
+    /EFOUR|E4ORCE|4MATIC|QUATTRO(?!PORTE)|XDRIVE|ALL4|4MOTION|ALLGRIP/.test(drive)
+  ) {
+    return true;
+  }
+
+  return null;
+}
 
 function checkCar(
   car,
@@ -688,17 +713,14 @@ function checkCar(
     }
   }
 
-  if (
-    rules.fourWD &&
-    !evidence.some(
-      (item) =>
-        item.field === "drive" &&
-        /4WD|AWD|四輪駆動|4輪駆動|EFOUR|4MATIC|QUATTRO|XDRIVE|ALL4|4MOTION|4駆/.test(
-          norm(item.quote)
-        )
-    )
-  ) {
-    return "4WD根拠不一致";
+  if (rules.fourWD) {
+    const drive = evidence
+      .filter((item) => item.field === "drive")
+      .map((item) => fourWDEvidence(item.quote));
+
+    if (!drive.includes(true) || drive.includes(false)) {
+      return "4WD根拠不一致";
+    }
   }
 
   const seatPattern = new RegExp(
@@ -1108,9 +1130,11 @@ export async function POST(request) {
     const candidates = [];
     const outcomes = [];
 
-    const excluded = [];
-
     async function runBatch(limit, signal) {
+      const excluded = candidates.map(({ maker, model }) => ({
+        maker: makerName(maker),
+        model,
+      }));
       stage = "candidates";
 
       const planned = parseObject(
@@ -1142,9 +1166,6 @@ export async function POST(request) {
           const maker = makerName(candidate.maker);
           const model = cut(candidate.model, 100);
           const key = norm(maker + model + candidate.generation);
-          if (!previous.has(norm(maker + model))) {
-            excluded.push({ maker, model });
-          }
 
           if (
             seen.has(key) ||
