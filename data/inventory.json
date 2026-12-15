@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-15T03:52:01.378Z",
+  "updatedAt": "2026-12-15T03:52:14.731Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,22 +9,22 @@
     "runId": "20261215035148714-kutnxdka",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-15T03:51:50.525Z",
-    "finishedAt": "2026-12-15T03:52:01.378Z",
-    "durationSeconds": 11,
+    "finishedAt": "2026-12-15T03:52:14.731Z",
+    "durationSeconds": 24,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261215034840982-tbs87m0q",
       "phase": "details",
       "total": 66,
-      "completed": 54,
-      "remaining": 12,
+      "completed": 56,
+      "remaining": 10,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
       "finishedAt": ""
     },
-    "typeFailed": 2,
+    "typeFailed": 1,
     "typeTimeout": 0
   },
   "counts": {
@@ -49,13 +49,13 @@
       }
     ],
     "typeResults": {
-      "success": 64,
-      "failed": 2,
+      "success": 65,
+      "failed": 1,
       "timeout": 0
     },
     "gradeExtraInfo": {
-      "found": 64,
-      "missing": 2
+      "found": 66,
+      "missing": 0
     },
     "savedListFields": {
       "total": 12,
@@ -71,17 +71,17 @@
     },
     "savedDetailFields": {
       "total": 12,
-      "gradeNameFound": 10,
-      "gradeNameMissing": 2,
+      "gradeNameFound": 12,
+      "gradeNameMissing": 0,
       "yearFound": 12,
       "yearMissing": 0,
       "colorFound": 12,
       "colorMissing": 0,
-      "mileageFound": 11,
-      "mileageMissing": 1,
+      "mileageFound": 12,
+      "mileageMissing": 0,
       "imageFound": 12,
       "imageMissing": 0,
-      "bodyPriceFound": 11,
+      "bodyPriceFound": 12,
       "totalPriceFound": 11,
       "detailFetchFailed": 0
     }
@@ -3679,32 +3679,32 @@
     },
     {
       "stockId": "0902332A30261215W002",
-      "title": "ハスラー",
+      "title": "ハスラー ＪスタイルＩＩターボ",
       "description": "ハスラー",
       "carName": "ハスラー",
-      "gradeName": "",
-      "gradeExtraInfo": "",
-      "classificationName": "",
-      "makerName": "",
-      "seatCapacity": null,
-      "year": "2023年",
-      "mileage": "",
-      "color": "2023年",
-      "inspection": "",
+      "gradeName": "ＪスタイルＩＩターボ",
+      "gradeExtraInfo": "1",
+      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
+      "makerName": "スズキ",
+      "seatCapacity": 4,
+      "year": "2026年",
+      "mileage": "32.0万K",
+      "color": "カタログカラー ピュアホワイトパール｜10 ピュアホワイトパール｜10 ピュアホワイトパールⅡ｜10 ピュアホワイトパールⅡ｜10 バーミリオンオレンジⅡ｜15 バーミリオンオレンジⅡ｜15 フェニッ",
+      "inspection": "2026(令和8)",
       "displacement": "2023cc",
-      "bodyPrice": "",
+      "bodyPrice": "1万円",
       "totalPrice": "",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500200.jpg?1797306533",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500200.jpg?1797306727",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W002&ScreenId=SIH_001",
+      "gooUrl": "",
+      "sourceStatus": "一時保存",
+      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
       "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
       "editUrls": [
         "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
         "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
         "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W002&StockStatus=00180002&ScreenId=CB101GR"
       ],
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
       "types": [],
       "typeKeys": [],
       "listResult": {
@@ -3719,41 +3719,70 @@
         "imageUrl": true,
         "priceCandidates": []
       },
-      "updatedAt": null,
-      "detailResult": null,
-      "typeResult": null,
-      "listUpdatedAt": "2026-12-15T03:48:53.217Z"
+      "updatedAt": "2026-12-15T03:52:14.731Z",
+      "typeResult": {
+        "status": 200,
+        "success": false,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": false,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+        "attempts": 4,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
     },
     {
       "stockId": "0902332A30261215W001",
-      "title": "アウトランダーＰＨＥＶ",
+      "title": "アウトランダーＰＨＥＶ Ｐ",
       "description": "アウトランダーＰＨＥＶ",
       "carName": "アウトランダーＰＨＥＶ",
-      "gradeName": "",
-      "gradeExtraInfo": "",
-      "classificationName": "",
-      "makerName": "",
-      "seatCapacity": null,
-      "year": "2022年",
+      "gradeName": "Ｐ",
+      "gradeExtraInfo": "1",
+      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
+      "makerName": "三菱",
+      "seatCapacity": 7,
+      "year": "2026年",
       "mileage": "4.1万K",
-      "color": "2022年",
-      "inspection": "",
+      "color": "ブラックマイカ",
+      "inspection": "00330002",
       "displacement": "2022cc",
       "bodyPrice": "351.7万円",
       "totalPrice": "359.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797306533",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797306727",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
+      "gooUrl": "",
+      "sourceStatus": "一時保存",
+      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
       "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
       "editUrls": [
         "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
         "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
         "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W001&StockStatus=00180002&ScreenId=CB101GR"
       ],
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "types": [],
-      "typeKeys": [],
+      "types": [
+        "普通…",
+        "普通車",
+        "SUV",
+        "ステーションワゴン",
+        "EV・HV"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "SUV",
+        "ステーションワゴン",
+        "EV・HV"
+      ],
       "listResult": {
         "carName": true,
         "gradeName": false,
@@ -3769,10 +3798,27 @@
           "351.7万円"
         ]
       },
-      "updatedAt": null,
-      "detailResult": null,
-      "typeResult": null,
-      "listUpdatedAt": "2026-12-15T03:48:53.217Z"
+      "updatedAt": "2026-12-15T03:52:14.731Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
     },
     {
       "stockId": "0902332A30261116W001",
@@ -4607,101 +4653,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261215W002",
-          "title": "ハスラー",
-          "description": "ハスラー",
-          "carName": "ハスラー",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2023年",
-          "mileage": "",
-          "color": "2023年",
-          "inspection": "",
-          "displacement": "2023cc",
-          "bodyPrice": "",
-          "totalPrice": "",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500200.jpg?1797306533",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W002&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": false,
-            "bodyPrice": false,
-            "totalPrice": false,
-            "imageUrl": true,
-            "priceCandidates": []
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261215W001",
-          "title": "アウトランダーＰＨＥＶ",
-          "description": "アウトランダーＰＨＥＶ",
-          "carName": "アウトランダーＰＨＥＶ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "4.1万K",
-          "color": "2022年",
-          "inspection": "",
-          "displacement": "2022cc",
-          "bodyPrice": "351.7万円",
-          "totalPrice": "359.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797306533",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "359.2万円",
-              "351.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261116W001",
           "title": "タント",
           "description": "タント",
@@ -5191,7 +5142,7 @@
         "attempts": 0
       }
     ],
-    "completed": 54,
+    "completed": 56,
     "total": 66,
     "failed": []
   }
