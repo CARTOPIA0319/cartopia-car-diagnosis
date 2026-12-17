@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-17T08:36:56.463Z",
+  "updatedAt": "2026-12-17T08:37:01.499Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261217083642920-w5s4r1i5",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-17T08:36:44.914Z",
-    "finishedAt": "2026-12-17T08:36:56.463Z",
-    "durationSeconds": 12,
+    "finishedAt": "2026-12-17T08:37:01.499Z",
+    "durationSeconds": 17,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261217083518522-mz1z2u9f",
       "phase": "details",
       "total": 66,
-      "completed": 24,
-      "remaining": 42,
+      "completed": 26,
+      "remaining": 40,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -1689,7 +1689,7 @@
       "description": "セレナ ハイウェイスター Ｖセレクション ４ＷＤ アラウンドビューモニター 純正ナビ フルセグＴＶ Ｂｌｕｅｔｏｏｔｈ クルーズコントロール パーキングソナー 両側パワースライドドア エマージェンシーブレーキ ステアリングスイッチ ＥＴＣ",
       "carName": "セレナ",
       "gradeName": "ハイウェイスター Ｖセレクション",
-      "gradeExtraInfo": "ハイウェイスター Ｖセレクション",
+      "gradeExtraInfo": "1",
       "classificationName": "GFNC27",
       "makerName": "日産",
       "seatCapacity": 1,
@@ -1700,7 +1700,7 @@
       "displacement": "2.0L",
       "bodyPrice": "169.6万円",
       "totalPrice": "178.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261013/H/70009023323026101300300.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261013/H/70009023323026101300300.jpg?1797496619",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261013W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261013003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1727,28 +1727,27 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-17T01:51:29.861Z",
+      "updatedAt": "2026-12-17T08:37:01.499Z",
       "typeResult": {
         "status": 200,
         "success": true,
         "containsFatalError": false,
         "timeout": false,
-        "error": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR: motorgate.jp/car/edit/new: timeout"
+        "error": ""
       },
       "detailResult": {
         "success": true,
-        "freshTypes": false,
-        "url": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261013W003",
-        "attempts": 2,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
         "makerName": true,
-        "seatCapacity": false,
+        "seatCapacity": true,
         "gradeName": true,
-        "year": true,
+        "year": false,
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-17T08:35:28.747Z"
+      }
     },
     {
       "stockId": "0902332A30260403W001",
@@ -1767,7 +1766,7 @@
       "displacement": "1.0L",
       "bodyPrice": "150.6万円",
       "totalPrice": "158.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg?1797496618",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260403W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260403001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1790,7 +1789,7 @@
         "コンパクトカー"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-17T01:51:29.861Z",
+      "updatedAt": "2026-12-17T08:37:01.499Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1810,8 +1809,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-17T08:35:28.747Z"
+      }
     },
     {
       "stockId": "0902332A30260319W002",
@@ -4672,78 +4670,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261013W003",
-          "title": "セレナ ハイウェイスター Ｖセレクション",
-          "description": "セレナ ハイウェイスター Ｖセレクション ４ＷＤ アラウンドビューモニター 純正ナビ フルセグＴＶ Ｂｌｕｅｔｏｏｔｈ クルーズコントロール パーキングソナー 両側パワースライドドア エマージェンシーブレーキ ステアリングスイッチ ＥＴＣ",
-          "carName": "セレナ",
-          "gradeName": "ハイウェイスター Ｖセレクション",
-          "gradeExtraInfo": "",
-          "classificationName": "GFNC27",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2017年",
-          "mileage": "8.3万K",
-          "color": "ＯＰカシミヤグレージュ（ＴＰＭ）／インペリアルアンバー（Ｐ）",
-          "inspection": "車検整備付",
-          "displacement": "2.0L",
-          "bodyPrice": "169.6万円",
-          "totalPrice": "178.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261013/H/70009023323026101300300.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261013W003",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261013W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261013003&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260403W001",
-          "title": "タンク カスタムＧ",
-          "description": "タンク カスタムＧ ４ＷＤ オプションツートンカラー 両側電動スライドドア ＬＥＤヘッドライト／フォグ 純正フルセグナビ Ｂｌｕｅｔｏｏｔｈ パノラミックビューモニター プリクラッシュセースティ シートヒーター ＥＴＣ",
-          "carName": "タンク",
-          "gradeName": "カスタムＧ",
-          "gradeExtraInfo": "",
-          "classificationName": "M910A",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "6.7万K",
-          "color": "パールホワイトＩＩＩ ／ブラックマイカメタリック",
-          "inspection": "車検整備付",
-          "displacement": "1.0L",
-          "bodyPrice": "150.6万円",
-          "totalPrice": "158.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260403W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260403001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260319W002",
           "title": "デリカＤ：５ アーバンギア Ｇ パワーパッケージ",
           "description": "デリカＤ：５ アーバンギア Ｇ パワーパッケージ 切替式４ＷＤ ワンオーナー ７人乗り 冬タイヤ＋ＡＷセット アルパイン製１１．５インチリアモニター 純正１０．１型ナビ 純正ＥＧスターター 前後ドラレコ パワーバックドア パドルシフト 両側パワスラ",
@@ -6323,7 +6249,7 @@
         "attempts": 0
       }
     ],
-    "completed": 24,
+    "completed": 26,
     "total": 66,
     "failed": []
   }
