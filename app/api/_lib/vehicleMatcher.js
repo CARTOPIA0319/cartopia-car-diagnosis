@@ -1,3 +1,5 @@
+import inventory from "../../../data/inventory.json" with { type: "json" };
+import modelDoors from "../../../data/model-doors.json" with { type: "json" };
 import db from "../../../data/vehicle-specs.json" with { type: "json" };
 import { DOMESTIC_MODEL_DICTIONARY as dictionary } from "./domesticModelDictionary.js";
 import { getMakerByKey, resolveMakerName } from "./makerDictionary.js";
@@ -39,23 +41,26 @@ for (const entry of dictionary) {
 const extraModels = new Map();
 for (const [maker, groups] of Object.entries({
   トヨタ: {
-    suv: "C-HR bZ4Xツーリング クラウンエステート",
-    compact: "bB iQ イスト オーリス カローラルミオン",
+    suv: "ヴァンガード C-HR bZ4Xツーリング クラウンエステート",
+    compact:
+      "ブレイド ラウム ラクティス bB iQ イスト オーリス カローラルミオン",
     sporty: "GRヤリス GRカローラ コペン",
-    sedan: "SAI カローラアクシオ クラウンセダン コンフォート",
-    minivan: "アイシス ウィッシュ グランエース パッソセッテ",
+    sedan: "ベルタ JPN_TAXI SAI カローラアクシオ クラウンセダン コンフォート",
+    minivan: "マークXジオ アイシス ウィッシュ グランエース パッソセッテ",
     "van-truck": "プロボックス",
     truck: "ピクシストラック",
-    standard: "ピクシスエポック",
+    standard: "ピクシスエポック ピクシスジョイ ピクシススペース",
+    "slide-door": "ピクシスメガ",
   },
   ホンダ: {
+    compact: "Honda_e",
     sedan: "レジェンド インスパイア アコード",
-    minivan: "ジェイド エディックス エリシオン ストリーム",
+    minivan: "フリードスパイク ジェイド エディックス エリシオン ストリーム",
     suv: "WR-V クロスロード",
     sporty: "CR-Z プレリュード",
     standard: "N-ONE_e:",
     "slide-door": "N-VAN_e: N-BOX＋",
-    "station-wagon": "アコードツアラー エアウェイブ",
+    "station-wagon": "フィットシャトル アコードツアラー エアウェイブ",
   },
   日産: {
     suv: "アリア",
@@ -71,7 +76,7 @@ for (const [maker, groups] of Object.entries({
     compact: "スプラッシュ バレーノ",
     sedan: "キザシ",
   },
-  スバル: { compact: "トレジア", standard: "ルクラ", suv: "レックス" },
+  スバル: { compact: "トレジア", standard: "ルクラ", suv: "レックス ソルテラ" },
   ダイハツ: {
     standard:
       "エッセ ソニカ タントエグゼ テリオスキッド ミラトコット ムーヴコンテ",
@@ -88,8 +93,9 @@ for (const [maker, groups] of Object.entries({
     compact: "ベリーサ",
   },
   三菱: {
-    standard: "アイ トッポ eKスポーツ",
+    standard: "アイ トッポ eKスポーツ eKクロスEV",
     "slide-door": "タウンボックス",
+    sporty: "ランサーエボリューション",
     sedan: "ギャラン ディグニティ プラウディア",
     compact: "コルト",
     minivan: "デリカD:3",
@@ -164,6 +170,10 @@ function classify(maker, name, code, kei) {
 
   const localized = {
     ホンダ: {
+      インサイトエクスクルーシブ: "インサイト",
+      エリシオンプレステージ: "エリシオン",
+      シビックハイブリット: "シビック",
+      VAMOSHOBIO: "バモス",
       FREED: "フリード",
       ACCORD: "アコード",
       ODYSSEY: "オデッセイ",
@@ -184,6 +194,8 @@ function classify(maker, name, code, kei) {
     },
     日産: { DAYZ: "デイズ", ROOX: "ルークス" },
     三菱: {
+      ランサーエボ: "ランサーエボリューション",
+      EKSPORT: "eKスポーツ",
       DELICAMINI: "デリカミニ",
       EKSPACE: "eKスペース",
       EKWAGON: "eKワゴン",
@@ -210,6 +222,77 @@ function classify(maker, name, code, kei) {
       entry.aliases,
     ];
   if (maker === "トヨタ" && label === "bZ4X") return [label, ["suv"]];
+  if (maker === "BMW") {
+    const b = label.replace(/^BMW /, "");
+    const tour = b.match(/^2\d\d[id] (Active|Gran) Tourer/i);
+    if (tour)
+      return [
+        "2シリーズ" +
+          (tour[1].toLowerCase() === "gran" ? "グラン" : "アクティブ") +
+          "ツアラー",
+        ["minivan"],
+      ];
+    if (/^Z4\b/.test(b)) return ["Z4", ["sporty"]];
+    if (/^[35]\d\d[id].*(ツーリン[グク]|Touring)/i.test(b))
+      return [b[0] + "シリーズ", ["station-wagon"]];
+    if (/^[468]\d\d[id]/.test(b) && !/Turismo/.test(b))
+      return [
+        b[0] + "シリーズ",
+        [/Gran Coupe|グラン *クーペ/i.test(b) ? "sedan" : "sporty"],
+      ];
+  }
+  if (maker === "アウディ") {
+    if (/^A[578](?:L)?\b/.test(label) && !label.includes("/"))
+      return [
+        label.slice(0, 2),
+        [
+          /Avant/.test(label)
+            ? "station-wagon"
+            : /^A5/.test(label) && !/Sportback/.test(label)
+              ? "sporty"
+              : "sedan",
+        ],
+      ];
+    if (/^TT(?:S|RS)?\b/.test(label)) return ["TT", ["sporty"]];
+  }
+  if (maker === "メルセデス・ベンツ") {
+    const b = label.replace(/^メルセデス *AMG */, "");
+    const family = b.match(/^(CLA|CLS|SLK|SL|GL[ABCE]|[RACES])\s*\d{2,3}/)?.[1];
+    if (family && !label.includes("/")) {
+      const type = family.startsWith("GL")
+        ? "suv"
+        : family === "R"
+          ? "minivan"
+          : /ワゴン|シューティング|\b(SB|SW)\b/.test(b)
+            ? "station-wagon"
+            : /^SL/.test(b) || /クーペ|カブリオレ/.test(b)
+              ? "sporty"
+              : family === "A" && !/セダン/.test(b)
+                ? "compact"
+                : "sedan";
+      return [family + (family.length === 1 ? "クラス" : ""), [type]];
+    }
+  }
+  if (maker === "フォルクスワーゲン") {
+    const vw = label.replace(/^New /, "");
+    if (/^Golf .*Variant/.test(vw))
+      return ["ゴルフヴァリアント", ["station-wagon"]];
+    if (/^Golf (eTSI|TSI|GTI|R\b|[12]\.)/.test(vw))
+      return ["ゴルフ", ["compact"]];
+    for (const [prefix, n, t] of [
+      ["Touareg", "トゥアレグ", "suv"],
+      ["T-Roc", "T-Roc", "suv"],
+      ["T-Cross", "T-Cross", "suv"],
+      ["Sharan", "シャラン", "minivan"],
+      ["Arteon", "アルテオン", "sedan"],
+      ["up!", "up!", "compact"],
+      ["The Beetle", "ザ・ビートル", "compact"],
+      ["Scirocco", "シロッコ", "sporty"],
+    ])
+      if (vw.startsWith(prefix + " ")) return [n, [t]];
+  }
+  if (maker === "ボルボ" && norm(label) === "ボルボV40")
+    return ["V40", ["compact"]];
   const extra = extraModels.get(norm(maker + label));
   if (extra) return extra;
   if (maker === "MINI" && /^MINI /i.test(label)) {
@@ -371,7 +454,14 @@ function register(maker, model, slug, slide, rules) {
       data: {
         generation,
         slide,
-        doorSource: { url, title: model + " " + generation + " メーカー資料" },
+        doorSource: {
+          url,
+          title:
+            model +
+            " " +
+            generation +
+            (url.includes("carsensor.net") ? " カタログ" : " メーカー資料"),
+        },
         ...(period
           ? maker === "ホンダ"
             ? { salesPeriod: period }
@@ -429,7 +519,7 @@ toyota("クラウン", "crown", false, [
 ]);
 toyota("プリウス", "prius", false, [
   ["30系", "ZVW30", "2009.05〜2015.11"],
-  ["50系", "ZVW5[015]", "2015.12〜2022.12"],
+  ["50系", "ZVW5[0125]", "2015.12〜2022.12"],
   ["60系", "ZVW6[05]|MXWH6[015]", "2023.01〜"],
 ]);
 toyota("アクア", "aqua", false, [
@@ -438,10 +528,10 @@ toyota("アクア", "aqua", false, [
 ]);
 toyota("ハリアー", "harrier", false, [
   ["60系", "(?:ASU|AVU|ZSU)6[05]W", "2013.11〜2020.05"],
-  ["80系", "(?:AXUH|MXUA)8[05]", "2020.06〜"],
+  ["80系", "(?:AXUH|AXUP|MXUA)8[05]", "2020.06〜"],
 ]);
 toyota("RAV4", "rav4", false, [
-  ["50系", "(?:AXAH|MXAA)5[24]"],
+  ["50系", "(?:AXAH|AXAP|MXAA)5[24]"],
   ["60系", "AXA[NP]64"],
 ]);
 for (const [name, slug, gen, re] of [
@@ -495,7 +585,7 @@ honda("ヴェゼル", "vezel", false, [
 honda("フィット", "fit", false, [
   ["GE/GP系", "GE[6789]|GP[14]", "2007.10〜2013.08"],
   ["GK/GP系", "GK[3456]|GP[56]", "2013.09〜2020.01"],
-  ["GR系", "GR[1-8]", "2020.02〜"],
+  ["GR系", "GR[1-8]|GS[4-7]", "2020.02〜"],
 ]);
 honda("オデッセイ", "odyssey", true, [
   ["RC系", "RC[124]", "2013.10〜2022.09"],
@@ -530,20 +620,105 @@ register(
   true,
   [["C28系", "[SFGN]*C28"]],
 );
-register(
-  "スズキ",
-  "ソリオ",
-  "https://www.suzuki.co.jp/car/solio/detail/pdf/detail.pdf",
-  true,
-  [["MA27系", "MA27S|MAD7S"]],
-);
+// Exceptions with mixed doors in a single chassis family stay unknown.
+honda("オデッセイ", "odyssey", false, [
+  ["RB3/4", "RB[34]", "2008.10〜2013.09"],
+]);
+for (const [name, slug, rules] of [
+  [
+    "CR-V",
+    "cr-v",
+    [
+      ["RE系", "RE[34]", "2006.10〜2011.10"],
+      ["RM系", "RM[14]", "2011.11〜2016.08"],
+      ["RW/RT系", "R[WT][1256]", "2018.08〜2022.12"],
+    ],
+  ],
+  ["アコード", "accord", [["CU系", "CU[12]", "2008.12〜2013.03"]]],
+  ["グレイス", "grace", [["GM系", "GM[4569]", "2014.12〜2020.07"]]],
+  [
+    "インサイト",
+    "insight",
+    [
+      ["ZE2", "ZE2", "2009.02〜2014.03"],
+      ["ZE4", "ZE4", "2018.12〜2022.12"],
+    ],
+  ],
+  ["ジェイド", "jade", [["FR系", "FR[45]", "2015.02〜2020.07"]]],
+  ["シャトル", "shuttle", [["GK/GP系", "GK[89]|GP[78]", "2015.05〜2022.11"]]],
+  ["Honda e", "honda-e", [["ZC7", "ZC7", "2020.08〜2024.07"]]],
+  ["ストリーム", "stream", [["RN6〜9", "RN[6-9]", "2006.07〜2014.05"]]],
+  ["エディックス", "edix", [["BE系", "BE[1-4]", "2004.07〜2009.08"]]],
+  ["エアウェイブ", "airwave", [["GJ系", "GJ[12]", "2005.04〜2010.08"]]],
+  ["クロスロード", "crossroad", [["RT系", "RT[1-4]", "2007.02〜2010.08"]]],
+  ["CR-Z", "cr-z", [["ZF系", "ZF[12]", "2010.02〜2017.01"]]],
+  ["S660", "s660", [["JW5", "JW5", "2015.03〜2022.03"]]],
+  ["ゼスト", "zest", [["JE系", "JE[12]", "2006.03〜2012.11"]]],
+])
+  honda(name, slug, false, rules);
+const catalogURL = (path) =>
+  "https://www.carsensor.net/catalog/" + path + "/list.html";
+for (const [maker, model, slug, variants] of [
+  [
+    "ダイハツ",
+    "ムーヴ",
+    "daihatsu/move",
+    [
+      ["LA850系", "LA8[56]0S", true, "F007M002"],
+      ["L175系", "L175S", false, "F004M004"],
+      ["LA100系", "LA1[01]0S", false, "F005M004"],
+      ["LA150系", "LA1[56]0S", false, "F006M007"],
+    ],
+  ],
+  [
+    "スバル",
+    "ステラ",
+    "subaru/stella",
+    [
+      ["LA850系", "LA8[56]0F", true, "F004M002"],
+      ["LA100系", "LA1[01]0F", false, "F002M004"],
+      ["LA150系", "LA1[56]0F", false, "F003M008"],
+    ],
+  ],
+  [
+    "スズキ",
+    "ソリオ",
+    "suzuki/sorio",
+    [
+      ["MA34系", "MA34S", false, "F001M001"],
+      ["MA15系", "MA15S", true, "F002M001"],
+      ["MA26系", "MA[234]6S", true, "F003M001"],
+      ["MA27系", "MA[234]7S|MAD7S", true, "F004M004"],
+    ],
+  ],
+])
+  for (const [generation, re, slide, ref] of variants)
+    register(maker, model, catalogURL(slug + "/" + ref), slide, [
+      [generation, re],
+    ]);
 function doors(maker, model, code, body) {
   const chassis = code.split("-").at(-1);
-  return (
-    series.find(
-      (r) => r.maker === maker && r.model === model && r.re.test(chassis),
-    )?.data ?? { slide: body.includes("slide-door") ? true : null }
-  );
+  if (
+    (maker === "三菱" && model === "eKワゴン" && chassis === "H82W") ||
+    (maker === "日産" && model === "オッティ")
+  )
+    return { slide: null };
+  // A representative list is a model-level classification, not a grade guarantee.
+  const common = modelDoors[maker]?.[model];
+  const specific = series.find(
+    (r) => r.maker === maker && r.model === model && r.re.test(chassis),
+  )?.data;
+  if (specific) return specific;
+  if (common)
+    return {
+      slide: common[0],
+      doorScope: "model",
+      doorSource: {
+        title: model + " 代表カタログ・スライドドア欄",
+        url: catalogURL(common[1]),
+      },
+    };
+  return { slide: body.includes("slide-door") ? true : null };
 }
 // Only split known joint MLIT labels. Keep the source tuple intact.
 function namesOf(maker, name, code) {
@@ -572,11 +747,15 @@ for (const [maker, raw, code, seats, drive, kei, power, refs] of db.specs)
     }
     const [model, body, key, aliases = []] = family;
     const other =
-      key === "honda:n-box"
-        ? [...aliases, "N-BOXジョイ"]
-        : key === "honda:n-van"
-          ? [...aliases, "N-VAN＋スタイル"]
-          : aliases;
+      code === "DAA-AWS211" && model === "クラウン"
+        ? [...aliases, "クラウンアスリート"]
+        : model === "ハリアー" && power === "PHEV"
+          ? [...aliases, "ハリアーPHEV"]
+          : key === "honda:n-box"
+            ? [...aliases, "N-BOXジョイ"]
+            : key === "honda:n-van"
+              ? [...aliases, "N-VAN＋スタイル"]
+              : aliases;
     const tags = body.map((t) => (kei ? "軽自動車 " : "普通車 ") + types[t]);
     if (!kei && ["EV", "HV系", "PHEV"].includes(power))
       tags.push("普通車 EV・HV");
@@ -584,7 +763,9 @@ for (const [maker, raw, code, seats, drive, kei, power, refs] of db.specs)
     const { year, url, imported } = db.sources[index];
     const title = row
       ? `国土交通省 自動車燃費一覧（${year}年公表）加工・${sheet} ${row}${sheet === "PDFページ" ? "" : "行"}`
-      : maker + " 主要諸元表";
+      : sheet === "カタログ"
+        ? maker + " " + name + " カーセンサー諸元"
+        : maker + " 主要諸元表";
     cars.push({
       maker,
       name,
@@ -605,8 +786,47 @@ for (const [maker, raw, code, seats, drive, kei, power, refs] of db.specs)
     });
   }
 
+// Review queue only. A series or grade hint alone never creates a recommendation.
+export function reviewKind(label) {
+  const [make, ...rest] = label.split(" "),
+    n = rest.join(" ");
+  if (
+    /[/、,]|プレミオ|クラウンコンフォート|アルファード ヴェルファイア/.test(n)
+  )
+    return "複数名・併記";
+  if (
+    /^(TMUK|ホンダオブ|クライスラー ジープ|BMW (?:mini|clubman|ペースマン|クロスオーバー|クーパー))/i.test(
+      label,
+    )
+  )
+    return "ブランド・輸入元差";
+  if (
+    /^(DEFENDER|レンジローバー|ラングラー|ディアス|New Golf|Golf |ボルボ ?V[469]0|XK |F-TYPE|レガシィ|スクラム)/i.test(
+      n,
+    )
+  )
+    return "既存系列・別表記候補";
+  if (
+    (make === "BMW" &&
+      /^(BMW )?(M?[1345678]\d\d|ActiveHybrid|X[1-7])/.test(n)) ||
+    /^(A[346] |Mercedes-AMG A|メルセデス.*GLS|GL63|XFR)/.test(n)
+  )
+    return "既存系列のグレード・派生候補";
+  if (
+    /^(RS|SQ|S[1-8]|CL|GLK|ML|V ?\d|G ?\d|SLC|718|Cayman|Boxster|ボクスター|ケイマン|BMW M[2-8]\b|メルセデス.*(?:GT|SLC|CLE|G63)|ボルボ[CX]|DS[45]|207|308|408|SX4|AZ-|Abarth|ジュニア|Volkswagen CC)/.test(
+      n,
+    )
+  )
+    return "独立車種・未収録候補";
+  return "要追加確認";
+}
 export function coverage(inventory) {
   const known = new Set(cars.map((c) => c.key));
+  // https://www.carsensor.net/catalog/toyota/crown_athlete/F004/M005G004/
+  // Athlete is a Crown trim (DAA-AWS211), not a second recommendation.
+  const athlete = aliases.get(norm("トヨタクラウンアスリート"));
+  if (athlete && cars.some((c) => c.other.includes(athlete.modelName)))
+    known.add(athlete.key);
   const inventoryLabels = inventory.map((v) => v.makerName + " " + v.carName);
   const names = new Set(
     cars.flatMap((c) =>
@@ -615,7 +835,7 @@ export function coverage(inventory) {
   );
   const unmatched = inventoryLabels.filter((n) => !names.has(norm(n)));
   return {
-    years: [...new Set(db.sources.map((x) => x.year))].sort(),
+    years: [...new Set(db.sources.map((x) => x.year).filter(Boolean))].sort(),
     groups: db.specs.length,
     conflicts: db.conflicts.length,
     unparsed: db.sources.filter((x) => !x.groups).map((x) => x.url),
@@ -631,6 +851,13 @@ export function coverage(inventory) {
       0,
     ),
     eligibleRows: cars.length,
+    unknownDoors: [
+      ...new Set(
+        cars
+          .filter((c) => c.slide === null)
+          .map((c) => c.maker + " " + c.model),
+      ),
+    ],
     missingDictionary: dictionary
       .filter((x) => !known.has(x.key))
       .map((x) => x.key),
@@ -643,8 +870,15 @@ export function coverage(inventory) {
       ),
     ).size,
     generationRows: cars.filter((c) => c.generation).length,
-    slideWithSeriesSource: cars.filter((c) => c.doorSource).length,
+    slideByModelReference: cars.filter((c) => c.doorScope === "model").length,
+    slideWithSeriesSource: cars.filter((c) => c.doorSource && !c.doorScope)
+      .length,
     unresolved: [...missing],
+    reviewCounts: [...missing].reduce((counts, n) => {
+      const k = reviewKind(n);
+      counts[k] = (counts[k] || 0) + 1;
+      return counts;
+    }, {}),
     unavailable: {
       grade: "未確認",
       salesPeriodUnknown: cars.filter((c) => !c.salesPeriod).length,
@@ -669,6 +903,56 @@ export function coverage(inventory) {
 
 const strings = (a) =>
   Array.isArray(a) ? a.filter((x) => typeof x === "string" && norm(x)) : [];
+// Only explicit, unambiguous purchase ceilings. Stock is a dated observation,
+// never evidence of a model's market price or the availability of a variant.
+export function budgetFor(input, stock = inventory.vehicles) {
+  const text = String(input.otherRequest ?? "")
+    .normalize("NFKC")
+    .replace(/\s/g, "");
+  if (
+    /月々|月額|下取り|維持費|年収|修理|値引|買取|前後|程度|くらい|ぐらい|未満|超え|超過|万[kK][mM]|万キロ|万㎞|万ドル|万ポイント|万[〜~～]|頭金|ローン|以上|最低|〜|～|~|\d,\d/.test(
+      text,
+    ) ||
+    text.split("万").length !== 2
+  )
+    return null;
+  const amount =
+    text.match(
+      /(?:予算|総額|上限)(?:は|が|で|:)?(\d{1,4}(?:\.\d+)?)万円?(?![a-zA-Z])/u,
+    )?.[1] ??
+    text.match(/(?<![\d.])(\d{1,4}(?:\.\d+)?)万円?(?:以内|以下|まで)/)?.[1];
+  if (!amount || !(Number(amount) > 0)) return null;
+  const examples = new Map();
+  for (const v of stock) {
+    const price = String(v.totalPrice)
+      .normalize("NFKC")
+      .match(/^([0-9]+(?:\.\d+)?)万円$/);
+    const year = String(v.year).match(/^(\d{4})年$/);
+    if (!price || !year || !(Number(price[1]) > 0)) continue;
+    const key = norm(v.makerName + v.carName);
+    if (!examples.has(key)) examples.set(key, []);
+    examples.get(key).push([Number(year[1]), Number(price[1])]);
+  }
+  return { ceiling: Number(amount), examples };
+}
+function stockHint(c, budget) {
+  if (!budget) return null;
+  const period = c.salesPeriod || c.productionPeriod;
+  // A transition year alone cannot identify a generation.
+  const [start, end] = (period || "")
+    .split("〜")
+    .map((x) => Number(x.slice(0, 4)));
+  const observations = [c.model, ...c.other].flatMap(
+    (n) => budget.examples.get(norm(c.maker + n)) || [],
+  );
+  const compatible = observations.filter(
+    ([year]) => !period || (year > start && (!end || year < end)),
+  );
+  if (!compatible.length) return null;
+  if (!compatible.some(([, price]) => price <= budget.ceiling))
+    return "例は予算超";
+  return period ? "期間内の予算例" : "同名の予算例";
+}
 export function match(input, profile = {}, rows = cars) {
   const avoid = input.avoid?.none ? {} : input.avoid || {};
   const wanted = input.desired || {};
@@ -688,6 +972,8 @@ export function match(input, profile = {}, rows = cars) {
   const preferred = strings(wanted.manufacturers).map(makerOf).map(norm);
   const reasons = {};
   const grouped = new Map();
+  const budget = budgetFor(input);
+  const hints = new Map();
   function reject(c) {
     if (!Number.isInteger(c.seats) || !["A", "F", "R"].includes(c.drive))
       return "根拠不足";
@@ -727,17 +1013,40 @@ export function match(input, profile = {}, rows = cars) {
     const typeKey = c.tags.find((t) => want.includes(t)) || c.tags[0];
     const k = c.maker + c.model;
     const options = grouped.get(k) || [];
-    options.push({ ...c, typeKey });
+    const key = [
+      k,
+      c.salesPeriod,
+      c.productionPeriod,
+      c.power,
+      c.other.join(","),
+    ].join("|");
+    if (!hints.has(key)) hints.set(key, stockHint(c, budget));
+    options.push({ ...c, typeKey, stockHint: hints.get(key) });
     grouped.set(k, options);
   }
   // All eligible families reach ranking. Choose a real variant within each family.
   const request = norm(input.otherRequest);
+  const focus = (
+    Array.isArray(profile?.focus) ? profile.focus : [profile?.focus]
+  ).slice(0, 4);
   const priority = (c) => [
     request.includes(norm(c.code.split("-")[1])),
     !!c.generation && request.includes(norm(c.generation)),
     request.includes(norm(c.name)),
-    profile.focus === "room" && c.seats > input.requiredSeats,
-    profile.focus === "electric" && ["EV", "PHEV", "HV系"].includes(c.power),
+
+    ...focus.map((f) =>
+      f === "room"
+        ? c.seats > input.requiredSeats
+        : f === "slide"
+          ? c.slide === true
+          : f === "awd"
+            ? c.drive === "A"
+            : f === "electric"
+              ? ["EV", "PHEV", "HV系"].includes(c.power)
+              : false,
+    ),
+    c.stockHint === "期間内の予算例",
+    c.stockHint === "同名の予算例",
     prefs.includes("スライドドア") && c.slide === true,
     preferred.includes(norm(c.maker)),
     request.includes(norm(c.model)),
@@ -766,5 +1075,5 @@ export function match(input, profile = {}, rows = cars) {
     }
     return { ...g[0], options: [...variants.values()] };
   }).sort(compare);
-  return { candidates, reasons };
+  return { candidates, reasons, budget: budget?.ceiling ?? null };
 }

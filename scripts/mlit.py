@@ -279,7 +279,7 @@ def build(files):
             brochures[url] = len(sources)
             sources.append(
                 dict(
-                    year=2026,
+                    year=None if url.startswith(CATALOG) else 2026,
                     url=url,
                     groups=0,
                     skipped={},
@@ -288,9 +288,7 @@ def build(files):
             )
         index = brochures[url]
         sources[index]["groups"] += 1
-        specs[maker, model, code, num, drive, kei, power] = [
-            [index, "主要諸元表", 0, ""]
-        ]
+        specs.setdefault((maker, model, code, num, drive, kei, power), []).append([index, "カタログ" if url.startswith(CATALOG) else "主要諸元表", 0, ""])
 
     return dict(
         source="国土交通省 自動車燃費一覧を加工（年は公表年）",
@@ -571,6 +569,45 @@ for maker, model, seats, kei, power, pairs, brochure in [
     for pair in pairs.split():
         code, drive = pair.split(":")
         SUPPLEMENT.append((maker, model, code, seats, drive, kei, power, brochure))
+
+# Reviewed Japanese-market catalog examples; keep independent tuples and source links.
+CATALOG = "https://www.carsensor.net/catalog/"
+SUPPLEMENT.extend([
+    ("レクサス", "RZ", "ZAA-XEBM25", 5, "A", False, "EV", "https://lexus.jp/models/rz/pdf/specificationslist.pdf"),
+    ("レクサス", "RZ", "ZAA-XEBM20", 5, "F", False, "EV", "https://lexus.jp/models/rz/pdf/specificationslist.pdf"),
+    ("ホンダ", "Honda e", "ZAA-ZC7", 4, "R", False, "EV", CATALOG + "honda/honda_e/F001/M001G001/"),
+    ("ホンダ", "ゼスト", "CBA-JE2", 4, "A", True, "ガソリン", CATALOG + "honda/zest/F001/M005G002/"),
+    ("ホンダ", "ゼスト", "DBA-JE1", 4, "F", True, "ガソリン", CATALOG + "honda/zest/F001/M005G009/"),
+    ("マツダ", "スクラムワゴン", "3BA-DG18W", 4, "R", True, "ガソリン", CATALOG + "mazda/scrum_wagon/F003/M008G003/"),
+    ("マツダ", "スクラムワゴン", "3BA-DG18W", 4, "A", True, "ガソリン", CATALOG + "mazda/scrum_wagon/F003/M008G004/"),
+    ("三菱", "eKクロスEV", "ZAA-B5AW", 4, "F", True, "EV", CATALOG + "mitsubishi/ek_x_ev/F001/M004G001/"),
+    ("三菱", "ミニキャブバン", "3BD-DS18V", 4, "R", True, "ガソリン", CATALOG + "mitsubishi/minicab/F005/M009G001/"),
+    ("三菱", "ミニキャブバン", "3BD-DS18V", 4, "A", True, "ガソリン", CATALOG + "mitsubishi/minicab/F005/M009G005/"),
+    ("三菱", "ミニキャブトラック", "3BD-DS16T", 2, "R", True, "ガソリン", CATALOG + "mitsubishi/minicab_track/F004/M010G001/"),
+    ("三菱", "ミニキャブトラック", "3BD-DS16T", 2, "A", True, "ガソリン", CATALOG + "mitsubishi/minicab_track/F004/M010G003/"),
+    ("三菱", "アウトランダー", "5LA-GG3W", 5, "A", False, "PHEV", CATALOG + "mitsubishi/outlander_phev/F001/M008G003/"),
+    ("三菱", "アウトランダー", "5LA-GN0W", 5, "A", False, "PHEV", CATALOG + "mitsubishi/outlander/F003/M002G001/"),
+    ("日産", "キックス", "6AA-RP15", 5, "F", False, "HV系", CATALOG + "nissan/kix/F002/M002G001/"),
+    ("日産", "キックス", "6AA-SNP15", 5, "A", False, "HV系", CATALOG + "nissan/kix/F002/M002G010/"),
+    ("日産", "キックス", "6AA-P16", 5, "F", False, "HV系", CATALOG + "nissan/kix/F003/M001G002/"),
+    ("日産", "キックス", "6AA-SNP16", 5, "A", False, "HV系", CATALOG + "nissan/kix/F003/M001G005/"),
+    ("スバル", "ソルテラ", "ZAA-XEAM11X", 5, "F", False, "EV", CATALOG + "subaru/solterra/F001/M004G001/"),
+    ("スバル", "ソルテラ", "ZAA-XEAM15X", 5, "A", False, "EV", CATALOG + "subaru/solterra/F001/M004G003/"),
+    ("トヨタ", "ハリアー", "6LA-AXUP85", 5, "A", False, "PHEV", CATALOG + "toyota/harrier/F004/M002G001/"),
+    ("トヨタ", "ハイラックス", "QDF-GUN125", 5, "A", False, "ディーゼル", CATALOG + "toyota/hilux/F003/M003G001/"),
+    ("トヨタ", "ハイラックス", "3DF-GUN226", 5, "A", False, "ディーゼル", CATALOG + "toyota/hilux/F004/M001G001/"),
+    ("トヨタ", "レジアスエース", "QDF-GDH201V", 5, "R", False, "ディーゼル", CATALOG + "toyota/regius_ace/F002/M012G001/"),
+    ("トヨタ", "レジアスエース", "QDF-GDH206V", 5, "A", False, "ディーゼル", CATALOG + "toyota/regius_ace/F002/M012G003/"),
+    ("トヨタ", "サクシード", "DBA-NCP59G", 5, "A", False, "ガソリン", CATALOG + "toyota/succeed/F001/M005G003/"),
+    ("トヨタ", "サクシード", "DBA-NCP58G", 5, "F", False, "ガソリン", CATALOG + "toyota/succeed/F001/M005G005/"),
+    ("トヨタ", "タウンエースバン", "5BF-S403M", 5, "R", False, "ガソリン", CATALOG + "toyota/townace_van/F003/M010G001/"),
+    ("トヨタ", "タウンエースバン", "5BF-S413M", 5, "A", False, "ガソリン", CATALOG + "toyota/townace_van/F003/M010G004/"),
+    ("レクサス", "UX", "ZAA-KMA10", 5, "F", False, "EV", CATALOG + "lexus/lexus_ux300e/F001/M001G001/"),
+    ("マツダ", "MX-30", "ZAA-DRH3P", 5, "F", False, "EV", CATALOG + "mazda/mx_30_ev_model/F001/M001G002/"),
+    ("日産", "リーフ", "ZAA-ZE1", 5, "F", False, "EV", CATALOG + "nissan/leaf/F002/M001G002/"),
+    ("トヨタ", "プリウス", "6LA-ZVW52", 5, "F", False, "PHEV", CATALOG + "toyota/prius_phv/F002/M004G001/"),
+    ("トヨタ", "RAV4", "6LA-AXAP54", 5, "A", False, "PHEV", CATALOG + "toyota/rav4_phv/F001/M001G001/"),
+])
 
 if __name__ == "__main__":
     index = get(BASE + "jidosha_mn10_000002.html").read_text()

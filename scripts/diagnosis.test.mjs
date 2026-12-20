@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cars, match, coverage } from "../app/api/_lib/vehicleMatcher.js";
+import {
+  cars,
+  match,
+  coverage,
+  budgetFor,
+} from "../app/api/_lib/vehicleMatcher.js";
 import { POST } from "../app/api/diagnose/route.js";
 import {
   settings,
@@ -159,7 +164,44 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       reason: "静粛性は最高",
       seats: 99,
     }));
-    const value = data.options ? { picks } : { focus: "room", roles: "役割" };
+    const analyzing = scenario === "profile" || scenario === "electric";
+    const profile = analyzing
+      ? {
+          focus: [scenario === "profile" ? "slide" : "electric", "room"],
+          family: "小学生の送迎",
+          roles: "ノートは通勤用",
+          priorities: ["週末の送迎"],
+        }
+      : { focus: "room", roles: "役割" };
+    if (data.options && analyzing) {
+      const useSlide = data.profile.focus[0] === "slide";
+      const target = data.options.find(([, , , ids]) =>
+        useSlide
+          ? data.specs[ids[0]][4] === true
+          : data.specs[ids[0]][3] === "EV",
+      );
+      const peer = data.options.find(
+        ([, , , ids]) =>
+          data.specs[ids[0]][4] === false &&
+          data.specs[ids[0]][3] !== "EV" &&
+          ids !== target[3],
+      );
+      const ordered = [
+        target,
+        peer,
+        ...data.options.filter((c) => c !== target && c !== peer),
+      ];
+      for (const [i, p] of picks.entries()) p.id = ordered[i][0];
+      Object.assign(picks[0], {
+        context: 1,
+        against: peer[0],
+        scene: "週末に子供を送迎したい",
+      });
+      picks[1].scene = "架空の装備を使う";
+      picks[1].plan = "{0}には静粛性が最高です？";
+      picks[2].plan = "{0}と{1}を両立するには、どんな場面を優先しますか？";
+    }
+    const value = data.options ? { picks } : profile;
     return Response.json({
       usage: { prompt_tokens: 100, completion_tokens: 50 },
       choices: [{ message: { content: JSON.stringify(value) } }],
@@ -307,11 +349,11 @@ test("generation and door evidence never propagate to an unrelated generation", 
   const find = (model, code) =>
     cars.find((c) => c.model === model && c.code.endsWith("-" + code));
   assert.equal(find("オデッセイ", "RC1").slide, true);
-  assert.equal(find("オデッセイ", "RB3").slide, null);
+  assert.equal(find("オデッセイ", "RB3").slide, false);
   assert.equal(find("クラウン", "AZSH21").slide, false);
   assert.equal(find("クラウン", "AZSH21").salesPeriod, undefined);
   assert.ok(find("N-BOX", "JF3").salesPeriod);
-  assert.equal(find("N-BOXスラッシュ", "JF1").slide, null);
+  assert.equal(find("N-BOXスラッシュ", "JF1").slide, false);
   assert.ok(report.unavailable.slideUnknown / report.eligibleRows < 0.85);
 });
 test("coverage distinguishes inventory aliases and missing powertrains", () => {
@@ -368,3 +410,128 @@ for (const mode of [1, 2])
       assert.ok(rec.reason.includes(details[i]));
     assert.doesNotMatch(JSON.stringify(log), /キャンプ|フィット|ノート/);
   });
+
+test("mixed door options, generation changes and model evidence", () => {
+  const find = (n, ch) =>
+    cars.find((c) => c.model === n && c.code.endsWith("-" + ch));
+  assert.equal(find("ソリオ", "MA34S").slide, false);
+  assert.equal(find("ソリオ", "MA15S").slide, true);
+  assert.equal(find("ムーヴ", "LA850S").slide, true);
+  assert.equal(find("ムーヴ", "LA150S").slide, false);
+  assert.equal(find("eKワゴン", "H82W").slide, null);
+  assert.ok(
+    cars
+      .filter((c) => c.model === "IS")
+      .every((c) => c.slide === false && c.doorSource),
+  );
+  assert.ok(report.unknownDoors.length / report.models < 0.05);
+  assert.ok(report.unavailable.slideUnknown / report.eligibleRows < 0.05);
+  assert.equal(
+    Object.values(report.reviewCounts).reduce((a, b) => a + b, 0),
+    report.unresolved.length,
+  );
+});
+test("verified examples and power-specific stock aliases", () => {
+  for (const [model, code, seats] of [
+    ["ハリアー", "6LA-AXUP85", 5],
+    ["ミニキャブトラック", "3BD-DS16T", 2],
+    ["レジアスエース", "QDF-GDH206V", 5],
+  ])
+    assert.ok(
+      cars.some(
+        (c) =>
+          c.model === model &&
+          c.code === code &&
+          c.drive === "A" &&
+          c.seats === seats,
+      ),
+    );
+  assert.ok(
+    cars
+      .filter((c) => c.other.includes("ハリアーPHEV"))
+      .every((c) => c.power === "PHEV"),
+  );
+});
+test("purchase ceiling is soft, year boundaries and ambiguous amounts are not prices", () => {
+  for (const otherRequest of [
+    "月々3万円以内",
+    "頭金30万円、予算150万円",
+    "年収500万円",
+    "予算200万円以上",
+    "予算100〜150万円",
+    "予算150万円程度",
+  ])
+    assert.equal(budgetFor({ otherRequest }), null);
+  const input = { requiredSeats: 4, otherRequest: "予算は１５０万円以内" };
+  assert.equal(budgetFor(input).ceiling, 150);
+  const r = match(input);
+  assert.deepEqual(
+    new Set(r.candidates.map((c) => c.maker + c.model)),
+    new Set(
+      match({ requiredSeats: 4 }).candidates.map((c) => c.maker + c.model),
+    ),
+  );
+  assert.ok(r.candidates.some((c) => !c.generation));
+});
+for (const scenario of ["profile", "electric"])
+  test(
+    "profile drives ordering and grounded comparisons " + scenario,
+    async (t) => {
+      const input = {
+        requiredSeats: 4,
+        passengerAges: ["小学生"],
+        household: {
+          replacementReasons: ["乗降が不便"],
+          retainedCars: [{ model: "ノート" }],
+        },
+        otherRequest: "週末に子供を送迎したい。電気自動車も検討",
+      };
+      const { result, requests } = await simulate(t, 2, scenario, input);
+      assert.equal(result.mode, "ai");
+      assert.equal(requests.length, 2);
+      const [analysis, ranking] = requests.map((r) =>
+        JSON.parse(r.messages[1].content),
+      );
+      assert.deepEqual(analysis, ranking.answers);
+      assert.equal(ranking.profile.roles, "ノートは通勤用");
+      const baseline = match(input),
+        ranked = match(input, ranking.profile);
+      assert.equal(ranking.options.length, baseline.candidates.length);
+      assert.deepEqual(
+        ranking.options.map((c) => c[2]),
+        ranked.candidates.map((c) => c.model),
+      );
+      assert.notDeepEqual(
+        ranking.options.map((c) => c[2]),
+        baseline.candidates.map((c) => c.model),
+      );
+      const first = result.recommendations[0];
+      assert.match(first.reason, /週末に子供を送迎したい/);
+      if (scenario === "profile") assert.match(first.reason, /横に引いて/);
+      else assert.match(first.model, /EV/);
+      assert.match(
+        result.recommendations[2].reason,
+        /ノート.*乗降が不便.*両立/,
+      );
+      assert.doesNotMatch(JSON.stringify(result), /架空の装備|静粛性/);
+    },
+  );
+
+test("budget affects only ordering and sends no raw inventory", async (t) => {
+  const input = {
+    requiredSeats: 4,
+    otherRequest: "予算は150万円以内で週末の買い物",
+  };
+  const { result, requests } = await simulate(t, 2, "ok", input);
+  const sent = JSON.parse(requests.at(-1).messages[1].content);
+  assert.equal(sent.budget, 150);
+  assert.equal(
+    sent.options.length,
+    match({ requiredSeats: 4 }).candidates.length,
+  );
+  assert.doesNotMatch(
+    JSON.stringify(sent),
+    /stockId|editUrl|bodyPrice|sourcePageUrl/,
+  );
+  assert.match(result.overview, /価格や在庫は別途/);
+});
