@@ -273,11 +273,25 @@ def build(files):
     for group in conflicts.values():
         if len({k[3:5] for k in group}) > 1:
             bad.update(group)
+    brochures = {}
     for maker, model, code, num, drive, kei, power, url in SUPPLEMENT:
+        if url not in brochures:
+            brochures[url] = len(sources)
+            sources.append(
+                dict(
+                    year=2026,
+                    url=url,
+                    groups=0,
+                    skipped={},
+                    imported=model == "eビターラ",
+                )
+            )
+        index = brochures[url]
+        sources[index]["groups"] += 1
         specs[maker, model, code, num, drive, kei, power] = [
-            [len(sources), "主要諸元表", 0, ""]
+            [index, "主要諸元表", 0, ""]
         ]
-        sources.append(dict(year=2026, url=url, groups=1, skipped={}))
+
     return dict(
         source="国土交通省 自動車燃費一覧を加工（年は公表年）",
         sources=sources,
@@ -334,6 +348,230 @@ SUPPLEMENT = [
         for code, d in [("ZAA-XEAM11", "F"), ("ZAA-XEAM15", "A")]
     ],
 ]
+
+# Maximum occupancy. Each pair is an observed configuration, never a cross product.
+for maker, model, seats, kei, power, pairs, brochure in [
+    (
+        "ダイハツ",
+        "ハイゼットトラック",
+        2,
+        True,
+        "ガソリン",
+        "3BD-S500P:R 3BD-S510P:A",
+        "https://www.daihatsu.co.jp/lineup/truck/pdf/specifications.pdf",
+    ),
+    (
+        "トヨタ",
+        "ピクシストラック",
+        2,
+        True,
+        "ガソリン",
+        "3BD-S500U:R 3BD-S510U:A",
+        "https://toyota.jp/pages/contents/pixistruck/002_b_008/4.0/pdf/spec/pixistruck_spec_202603.pdf",
+    ),
+    (
+        "スズキ",
+        "キャリイ",
+        2,
+        True,
+        "ガソリン",
+        "3BD-DA16T:R 3BD-DA16T:A",
+        "https://www.suzuki.co.jp/car/carry/detail/pdf/detail.pdf",
+    ),
+    (
+        "日産",
+        "クリッパートラック",
+        2,
+        True,
+        "ガソリン",
+        "3BD-DR16T:R 3BD-DR16T:A",
+        "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/clippertruck/2601/pdf/clippertruck_specsheet_001.pdf",
+    ),
+    (
+        "日産",
+        "クリッパーバン",
+        4,
+        True,
+        "ガソリン",
+        "5BD-DR18V:R 5BD-DR18V:A",
+        "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/clippervan/2607/pdf/clippervan_2607_specsheet.pdf",
+    ),
+    (
+        "ダイハツ",
+        "ハイゼットカーゴ",
+        4,
+        True,
+        "ガソリン",
+        "5BD-S700V:R 5BD-S710V:A",
+        "https://www.daihatsu.co.jp/lineup/cargo/pdf/specifications.pdf",
+    ),
+    (
+        "スズキ",
+        "エブリイ",
+        4,
+        True,
+        "ガソリン",
+        "5BD-DA18V:R",
+        "https://www.suzuki.co.jp/car/every/detail/pdf/detail.pdf",
+    ),
+    (
+        "ホンダ",
+        "N-VAN",
+        4,
+        True,
+        "ガソリン",
+        "5BD-JJ1:F 5BD-JJ2:A",
+        "https://www.honda.co.jp/N-VAN/common/pdf/nvan_spec_list.pdf",
+    ),
+    (
+        "ホンダ",
+        "N-VAN e:",
+        4,
+        True,
+        "EV",
+        "ZAB-JJ3:F",
+        "https://www.honda.co.jp/N-VAN-e/common/pdf/nvan-e_spec_list.pdf",
+    ),
+    (
+        "ホンダ",
+        "N-ONE e:",
+        4,
+        True,
+        "EV",
+        "ZAA-JG5:F",
+        "https://www.honda.co.jp/N-ONE-e/common/pdf/none-e_spec_list.pdf",
+    ),
+    (
+        "トヨタ",
+        "ハイエースバン",
+        5,
+        False,
+        "ディーゼル",
+        "3DF-GDH201V:R 3DF-GDH206V:A",
+        "https://toyota.jp/pages/contents/hiacevan/005_b_023/4.0/pdf/spec/hiacevan_spec_202606.pdf",
+    ),
+    (
+        "トヨタ",
+        "プロボックス",
+        5,
+        False,
+        "HV系",
+        "6AE-NHP160V:F",
+        "https://toyota.jp/pages/contents/probox/001_b_003/4.0/pdf/spec/probox_spec_202609.pdf",
+    ),
+    (
+        "トヨタ",
+        "プロボックス",
+        5,
+        False,
+        "ガソリン",
+        "5BE-NCP160V:F 3BE-NCP165V:A",
+        "https://toyota.jp/pages/contents/probox/001_b_003/4.0/pdf/spec/probox_spec_202609.pdf",
+    ),
+    (
+        "マツダ",
+        "MX-30",
+        5,
+        False,
+        "PHEV",
+        "3LA-DR8V3R:F",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/mx-30/common/pdf/mx-30_specification_202607.pdf",
+    ),
+    (
+        "トヨタ",
+        "bZ4Xツーリング",
+        5,
+        False,
+        "EV",
+        "ZAA-XEAM12:F ZAA-XEAM17:A",
+        "https://toyota.jp/pages/contents/bz4xtouring/001_p_001/pdf/bz4xtouring_spec_202611.pdf",
+    ),
+    (
+        "日産",
+        "アリア",
+        5,
+        False,
+        "EV",
+        "ZAA-FE0:F ZAA-SNFE0:A",
+        "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/ariya/2612/pdf/ariya_specsheet.pdf",
+    ),
+    (
+        "トヨタ",
+        "アルファード",
+        6,
+        False,
+        "PHEV",
+        "6LA-AAHP45W:A",
+        "https://toyota.jp/pages/contents/alphard/004_p_001/pdf/alphard_spec_202611.pdf",
+    ),
+    (
+        "トヨタ",
+        "RAV4",
+        5,
+        False,
+        "PHEV",
+        "6LA-AXAP64:A",
+        "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202611.pdf",
+    ),
+    (
+        "トヨタ",
+        "RAV4",
+        5,
+        False,
+        "HV系",
+        "6AA-AXAN64:A",
+        "https://toyota.jp/pages/contents/rav4/003_p_001/pdf/rav4_spec_202611.pdf",
+    ),
+    (
+        "スバル",
+        "サンバートラック",
+        2,
+        True,
+        "ガソリン",
+        "3BD-S500J:R 3BD-S510J:A",
+        "https://www.subaru.jp/sambar-truck/specification/docs/specifications.pdf",
+    ),
+    (
+        "スバル",
+        "サンバーバン",
+        4,
+        True,
+        "ガソリン",
+        "5BD-S700B:R 5BD-S710B:A",
+        "https://www.subaru.jp/sambar-van/specification/docs/specifications.pdf",
+    ),
+    (
+        "マツダ",
+        "スクラムトラック",
+        2,
+        True,
+        "ガソリン",
+        "3BD-DG16T:R 3BD-DG16T:A",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/commercial/mazda-scrum-truck/pdf/scrum-truck_specification_20260212_02.pdf",
+    ),
+    (
+        "マツダ",
+        "スクラムバン",
+        4,
+        True,
+        "ガソリン",
+        "5BD-DG18V:R 5BD-DG18V:A",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/commercial/scrum-van/pdf/scrumvan_specification_202605.pdf",
+    ),
+    (
+        "スズキ",
+        "eビターラ",
+        5,
+        False,
+        "EV",
+        "ZAA-PA2AS:F ZAA-PB3AS:A",
+        "https://www.suzuki.co.jp/car/evitara/detail/pdf/detail.pdf",
+    ),
+]:
+    for pair in pairs.split():
+        code, drive = pair.split(":")
+        SUPPLEMENT.append((maker, model, code, seats, drive, kei, power, brochure))
+
 if __name__ == "__main__":
     index = get(BASE + "jidosha_mn10_000002.html").read_text()
     pages = sorted(set(re.findall(r"jidosha_(?:fr|tk)10_\d{6}\.html", index)))

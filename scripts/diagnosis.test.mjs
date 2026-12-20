@@ -106,7 +106,7 @@ test("costs default off and no fixed daily quota", () => {
   assert.equal(settings({}).month, 0);
   assert.equal(settings({}).userDay, 0);
 });
-async function simulate(t, mode, scenario = "ok") {
+async function simulate(t, mode, scenario = "ok", input = four) {
   const logs = [],
     requests = [],
     settled = [];
@@ -152,6 +152,7 @@ async function simulate(t, mode, scenario = "ok") {
       variant: 0,
       score: 90 - id,
       context: id,
+      detail: id,
       check: id,
       future: 0,
       model: "偽車種",
@@ -165,7 +166,7 @@ async function simulate(t, mode, scenario = "ok") {
     });
   });
   const response = await POST({
-    json: async () => ({ idToken: "dummy", diagnosisInput: four }),
+    json: async () => ({ idToken: "dummy", diagnosisInput: input }),
   });
   return {
     result: (await response.json()).result,
@@ -258,3 +259,112 @@ test("unconfigured billing cannot call the advisor", async (t) => {
   assert.equal((await response.json()).result.mode, "basic");
   assert.deepEqual(calls, ["https://api.line.me/oauth2/v2.1/verify"]);
 });
+
+test("series join retains every original drivetrain and occupancy tuple", () => {
+  const raw = new Set(
+    db.specs.map(([maker, , code, seats, drive, , power]) =>
+      [maker, code, seats, drive, power].join("|"),
+    ),
+  );
+  for (const c of cars)
+    assert.ok(raw.has([c.maker, c.code, c.seats, c.drive, c.power].join("|")));
+  const options = match({ requiredSeats: 1 }).candidates.flatMap(
+    (c) => c.options,
+  );
+  assert.ok(options.length < cars.length);
+  const series = new Set(
+    options.map((c) =>
+      [
+        c.maker,
+        c.model,
+        c.generation ?? c.code,
+        c.seats,
+        c.drive,
+        c.power,
+        c.slide,
+      ].join("|"),
+    ),
+  );
+  for (const c of cars)
+    assert.ok(
+      series.has(
+        [
+          c.maker,
+          c.model,
+          c.generation ?? c.code,
+          c.seats,
+          c.drive,
+          c.power,
+          c.slide,
+        ].join("|"),
+      ),
+    );
+  assert.ok(
+    !cars.some((c) => c.model === "ヴェルファイア" && /-AGH4/.test(c.code)),
+  );
+});
+test("generation and door evidence never propagate to an unrelated generation", () => {
+  const find = (model, code) =>
+    cars.find((c) => c.model === model && c.code.endsWith("-" + code));
+  assert.equal(find("オデッセイ", "RC1").slide, true);
+  assert.equal(find("オデッセイ", "RB3").slide, null);
+  assert.equal(find("クラウン", "AZSH21").slide, false);
+  assert.equal(find("クラウン", "AZSH21").salesPeriod, undefined);
+  assert.ok(find("N-BOX", "JF3").salesPeriod);
+  assert.equal(find("N-BOXスラッシュ", "JF1").slide, null);
+  assert.ok(report.unavailable.slideUnknown / report.eligibleRows < 0.85);
+});
+test("coverage distinguishes inventory aliases and missing powertrains", () => {
+  const fixture = coverage([
+    { makerName: "ホンダ", carName: "Ｎ－ＢＯＸジョイ" },
+    { makerName: "ホンダ", carName: "Ｎ－ＶＡＮ＋スタイル" },
+    { makerName: "トヨタ", carName: "未確認テスト車ＰＨＥＶ" },
+  ]);
+  assert.deepEqual(fixture.missingInventory, ["トヨタ 未確認テスト車ＰＨＥＶ"]);
+  assert.equal(fixture.inventoryMatched, 2);
+  assert.ok(report.generations >= 70);
+  assert.ok(report.byPower.EV >= 12 && report.byPower.PHEV >= 4);
+  const trucks = match({
+    requiredSeats: 2,
+    desired: { typeKeys: ["軽自動車 トラック"] },
+    otherRequest: "4WD必須",
+  }).candidates;
+  assert.ok(
+    trucks.length >= 6 &&
+      trucks.every((c) =>
+        c.options.every((v) => v.drive === "A" && v.seats === 2),
+      ),
+  );
+  assert.equal(match({ requiredSeats: 3 }, {}, trucks).candidates.length, 0);
+});
+for (const mode of [1, 2])
+  test("all families and personal context reach ranking " + mode, async (t) => {
+    const input = {
+      requiredSeats: 1,
+      passengerAges: ["小学生"],
+      household: {
+        replacementTarget: { model: "フィット" },
+        retainedCars: [{ model: "ノート" }],
+        replacementReasons: ["家族が増える"],
+      },
+      otherRequest: "週末はキャンプに行く",
+    };
+    const { result, requests, log } = await simulate(t, mode, "ok", input);
+    assert.equal(result.mode, "ai");
+    const { options, specs, details } = JSON.parse(
+      requests.at(-1).messages[1].content,
+    );
+    assert.equal(options.length, report.models);
+    assert.ok(
+      options.every(
+        ([, , , ids]) =>
+          ids.length &&
+          ids.every((id) => specs[id]) &&
+          new Set(ids).size === ids.length,
+      ),
+    );
+    assert.equal(details.length, 5);
+    for (const [i, rec] of result.recommendations.entries())
+      assert.ok(rec.reason.includes(details[i]));
+    assert.doesNotMatch(JSON.stringify(log), /キャンプ|フィット|ノート/);
+  });

@@ -45,8 +45,33 @@ const analysis =
   '分析を {"priorities":["重視する事情"],"lifestyle":"生活環境","replacement":"買替理由","roles":"役割分担","focus":"room"} に整理。focusは定員余裕room、電動車electric、その他generalのいずれか。';
 const ranking =
   instructions +
-  `候補は[id,メーカー,車種,仕様一覧]。仕様は[タイプ,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア(nullは不明)]。仕様一覧から最適な1仕様の添字をvariantに指定。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。ユーザーごとに重要度を判断し、全候補から上位5台（不足時は全台）を比較。推薦理由を生活場面、確認ポイント、将来の使い方の組合せで個別に作る。各番号は0始まり。重複ID不可。scoreは0〜100の整数で降順。形式 {"picks":[{"id":0,"variant":0,"score":90,"context":0,"check":0,"future":0}]}。生活場面=${JSON.stringify(contexts)} 確認ポイント=${JSON.stringify(questions)} 将来=${JSON.stringify(future)}`;
+  `候補は[id,メーカー,車種,仕様番号一覧]。specs[仕様番号]は[タイプ,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア,世代,販売時期](nullは不明)。variantは各候補の一覧内の位置で、仕様番号ではない。車種を推薦し、仕様は一例とする。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。ユーザーごとに重要度を判断し、全候補から上位5台（不足時は全台）を比較。推薦理由を生活場面、確認ポイント、将来の使い方の組合せで個別に作る。本人が重視する事情を各車の確認済み仕様と結び、候補ごとの比較点を変える。背景にはdetailsから関連する項目の番号detailを選択。無関係ならnull。各番号は0始まり。重複ID不可。scoreは0〜100の整数で降順。形式 {"picks":[{"id":0,"variant":0,"detail":0,"score":90,"context":0,"check":0,"future":0}]}。生活場面=${JSON.stringify(contexts)} 確認ポイント=${JSON.stringify(questions)} 将来=${JSON.stringify(future)}`;
 
+// Only quote the original answer, never model-authored assertions or scores as facts.
+function detailsFor(input) {
+  const h = input.household || {};
+  const details = [];
+  function add(label, value) {
+    if (typeof value !== "string") return;
+    const text = value.trim().replace(/[\r\n]+/g, " ");
+    if (text && text.length <= 70 && !/[<>「」]|https?:|@|\d{7}/i.test(text))
+      details.push(label + "「" + text + "」");
+  }
+  add("乗り換え前のお車", h.replacementTarget?.model);
+  for (const car of Array.isArray(h.retainedCars) ? h.retainedCars : [])
+    add("引き続き使うお車", car?.model);
+  for (const reason of Array.isArray(h.replacementReasons)
+    ? h.replacementReasons
+    : [])
+    add("買い替え理由", reason);
+  add("買い替えのご事情", h.replacementReasonMemo);
+  if (Array.isArray(input.passengerAges))
+    add("同乗する方の年代", input.passengerAges.join("・"));
+  if (typeof input.otherRequest === "string")
+    for (const part of input.otherRequest.split(/[。！？\n]/).slice(0, 5))
+      add("ご要望", part);
+  return details;
+}
 function advisor(config, meter, signal) {
   return async function ask(prompt, payload, max) {
     const content = JSON.stringify(payload);
@@ -125,31 +150,65 @@ function checked(picks, candidates) {
 function render(candidates, picks, input) {
   const ai = !!picks;
   const list = picks || candidates.slice(0, 5).map((_, id) => ({ id }));
+  const details = ai ? detailsFor(input) : [];
   const recommendations = list.map((p, i) => {
     const c = candidates[p.id].options[p.variant ?? 0];
     const drive = { A: "4WD", F: "前輪駆動", R: "後輪駆動" }[c.drive];
     const power = ["EV", "PHEV", "HV系"].includes(c.power)
       ? "・" + c.power
       : "";
+    const detail = Number.isInteger(p.detail) ? details[p.detail] : null;
+    const lead = detail
+      ? [
+          detail + "を踏まえ、" + contexts[p.context] + "に注目しました。",
+          contexts[p.context] +
+            "を考えるときは、" +
+            detail +
+            "を比較の軸にしましょう。",
+          detail +
+            "について、" +
+            contexts[p.context] +
+            "の場面を想定してみてください。",
+        ][p.context % 3]
+      : contexts[p.context] + "を重視した候補です。";
+    const alternative =
+      ai &&
+      list.find(
+        (q) =>
+          q.id !== p.id && candidates[q.id].options[q.variant].seats < c.seats,
+      );
+    const comparison =
+      alternative && [1, 5, 9].includes(p.context)
+        ? candidates[alternative.id].model +
+          "の今回の候補より定員が" +
+          (c.seats -
+            candidates[alternative.id].options[alternative.variant].seats) +
+          "人多い仕様です。"
+        : "";
     const fit = [
       input.desired?.typeKeys?.includes(c.typeKey)
         ? "希望の「" + c.typeKey + "」に該当します。"
         : "",
       c.slide === true ? "スライドドアのある候補です。" : "",
-      input.household?.retainedCars?.length
-        ? "残すお車と使い分ける場面も比較しましょう。"
+      !comparison &&
+      detail &&
+      c.seats > input.requiredSeats &&
+      [5, 9].includes(p.context)
+        ? "ご希望の人数で乗ると、あと" +
+          (c.seats - input.requiredSeats) +
+          "人分の席があります。"
         : "",
     ].join("");
     const fact = `ご希望の${input.requiredSeats}人に対し、定員${c.seats}人の${drive}仕様です。`;
     return {
       rank: i + 1,
       maker: c.maker,
-      model: `${c.model}（${c.code}・${drive}${power}）`,
+      model: `${c.model}（${c.generation ? c.generation + "・" : ""}${c.code}・${drive}${power}）`,
       typeKey: c.typeKey,
       maxSeats: c.seats,
       score: p.score ?? null,
       reason: ai
-        ? `${contexts[p.context]}を重視した候補です。${fact}${fit}${questions[p.check]}`
+        ? `${lead}${fact}${comparison}${fit}${questions[p.check]}`
         : fact,
       futureFit: ai ? future[p.future] : "",
       caution:
@@ -262,16 +321,38 @@ export async function POST(request) {
           config.calls === 2
             ? await ask(analysis, answers, config.analysisCap)
             : null;
-        const { candidates } = profile ? match(answers, profile) : baseline;
-        const options = candidates.map((c, id) => [
-          id,
-          c.maker,
-          c.model,
-          c.options.map((v) => [v.typeKey, v.seats, v.drive, v.power, v.slide]),
-        ]);
+        const ranked = profile ? match(answers, profile) : baseline;
+        const candidates = ranked.candidates.map((c) => ({
+          ...c,
+          options: [],
+        }));
+
+        // Intern repeated tuples without dropping a family or mixing attributes.
+        const specs = [],
+          indices = new Map();
+        const options = ranked.candidates.map((c, id) => {
+          const numbers = new Set();
+          for (const v of c.options) {
+            const tuple = [
+              v.typeKey,
+              v.seats,
+              v.drive,
+              v.power,
+              v.slide,
+              v.generation,
+              v.salesPeriod,
+            ];
+            const key = JSON.stringify(tuple);
+            if (!indices.has(key)) indices.set(key, specs.push(tuple) - 1);
+            const number = indices.get(key);
+            if (!numbers.has(number)) candidates[id].options.push(v);
+            numbers.add(number);
+          }
+          return [id, c.maker, c.model, [...numbers]];
+        });
         const { picks } = await ask(
           ranking,
-          { answers, profile, options },
+          { answers, profile, options, specs, details: detailsFor(answers) },
           config.rankingCap,
         );
         if (checked(picks, candidates))
