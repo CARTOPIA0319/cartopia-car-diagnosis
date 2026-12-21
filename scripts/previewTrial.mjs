@@ -2,7 +2,7 @@
 import { verify } from "node:crypto";
 import { settings, quote } from "../app/api/_lib/diagnosisBudget.js";
 import { recommend, transport } from "../app/api/_lib/diagnosisEngine.js";
-import { cars, match } from "../app/api/_lib/vehicleMatcher.js";
+import { diagnosisRows, match } from "../app/api/_lib/vehicleMatcher.js";
 
 const scenarios = [
   [
@@ -201,41 +201,7 @@ export function answers(index) {
     ].map(([label, value]) => ({ label, value })),
   };
 }
-// Trial only. Keep factual manufacturer/MLIT tuples. Never transfer a
-// representative catalog door result or a door inferred from body class.
-export const trialRows = cars
-  .filter((c) => !c.source.url.includes("carsensor.net"))
-  .map((c) => {
-    // Both manufacturer specification PDFs include the chassis and rear sliding doors.
-    if (
-      (c.model === "エブリイ" &&
-        c.code === "5BD-DA18V" &&
-        c.source.url.startsWith("https://www.suzuki.co.jp/")) ||
-      (c.model === "クリッパーバン" &&
-        c.code === "5BD-DR18V" &&
-        c.source.url.startsWith("https://www-asia.nissan-cdn.net/"))
-    )
-      return { ...c, slide: true, doorSource: undefined };
-    if (
-      c.generation &&
-      c.doorSource &&
-      !c.doorSource.url.includes("carsensor.net")
-    )
-      return c;
-    const {
-      doorScope,
-      doorSource,
-      generation,
-      productionPeriod,
-      salesPeriod,
-      ...row
-    } = c;
-    return {
-      ...row,
-      slide: null,
-      tags: c.tags.map((t) => (t === "軽自動車 スライドドア" ? "軽自動車" : t)),
-    };
-  });
+export const trialRows = diagnosisRows;
 export const trialKey = "cartopia:preview:luna:100c6f5:7x2:v1";
 const limits = {
   yen: 100,

@@ -786,6 +786,303 @@ for (const [maker, raw, code, seats, drive, kei, power, refs] of db.specs)
     });
   }
 
+// The original snapshot stays available for coverage audits. Both live and
+// trial ranking use the same evidence rules. A match must include every field
+// below; a new year, drive or seat combination does not inherit approval.
+const confirmedSpecs = new Map();
+function confirm(maker, model, power, seats, tuples, url, extra) {
+  for (const tuple of tuples.split(" "))
+    confirmedSpecs.set([maker, model, power, seats, tuple].join("|"), {
+      url,
+      title: maker + " " + model + " 公式諸元",
+      ...(extra ? { support: extra } : {}),
+    });
+}
+confirm(
+  "スバル",
+  "ソルテラ",
+  "EV",
+  5,
+  "ZAA-XEAM11X:F ZAA-XEAM15X:A",
+  "https://www.subaru.jp/solterra/specification/docs/specifications.pdf",
+);
+confirm(
+  "トヨタ",
+  "サクシード",
+  "ガソリン",
+  5,
+  "DBA-NCP58G:F DBA-NCP59G:A",
+  "https://toyota.jp/ucar/catalog/brand-TOYOTA/car-SUCCEED_WAGON/",
+);
+confirm(
+  "トヨタ",
+  "タウンエース",
+  "ガソリン",
+  5,
+  "5BF-S403M:R 5BF-S413M:A",
+  "https://toyota.jp/pages/contents/townacevan/004_b_010/4.0/pdf/spec/townacevan_spec_202506.pdf",
+);
+confirm(
+  "トヨタ",
+  "ハイラックス",
+  "ディーゼル",
+  5,
+  "3DF-GUN226:A",
+  "https://toyota.jp/pages/contents/hilux/003_p_001/pdf/hilux_spec_202606.pdf",
+);
+confirm(
+  "マツダ",
+  "スクラムワゴン",
+  "ガソリン",
+  4,
+  "3BA-DG18W:A 3BA-DG18W:R",
+  "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/scrum-wagon/common/pdf/scrum-wagon_specification_202605.pdf",
+);
+confirm(
+  "三菱",
+  "eKクロスEV",
+  "EV",
+  4,
+  "ZAA-B5AW:F",
+  "https://www.mitsubishi-motors.co.jp/lineup/ek_x_ev/spec/pdf/ek_x_ev_spec.pdf",
+  "https://www.mitsubishi-motors.co.jp/afterservice/manual/pdf/ek_x_ev_manual.pdf",
+);
+confirm(
+  "三菱",
+  "ミニキャブトラック",
+  "ガソリン",
+  2,
+  "3BD-DS16T:A",
+  "https://www.mitsubishi-motors.co.jp/lineup/minicab_truck/spec/pdf/minicab_truck_spec.pdf",
+);
+confirm(
+  "三菱",
+  "ミニキャブバン",
+  "ガソリン",
+  4,
+  "3BD-DS18V:A",
+  "https://www.mitsubishi-motors.co.jp/lineup/minicab_van/spec/pdf/minicab_van_spec.pdf",
+);
+confirm(
+  "日産",
+  "キックス",
+  "HV系",
+  5,
+  "6AA-P16:F 6AA-SNP16:A",
+  "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/kicks/2606/pdf/kicks_2606_specsheet_01_v2.pdf",
+);
+
+// Door type only, never a promise of powered doors or a particular grade.
+// Limit even model-wide rules to the observed chassis families.
+const sliding = new Map([
+  [
+    "ダイハツ|タント",
+    [
+      [
+        "LA650S,LA660S",
+        "https://www.daihatsu.co.jp/lineup/tanto/05_comfortable.htm",
+      ],
+      ["LA600S,LA610S", "https://www.daihatsu.com/jp/news/2013/20131003-1.pdf"],
+    ],
+  ],
+  [
+    "ダイハツ|ムーヴキャンバス",
+    [
+      [
+        "LA800S,LA810S",
+        "https://www.daihatsu.com/jp/news/2016/20160907-1.html",
+      ],
+      ["LA850S,LA860S", "https://www.daihatsu.co.jp/lineup/move_canbus/"],
+    ],
+  ],
+  [
+    "ダイハツ|ウェイク",
+    [["LA700S,LA710S", "https://www.daihatsu.com/jp/news/2014/20141110-1.pdf"]],
+  ],
+  [
+    "ダイハツ|ハイゼットカーゴ",
+    [
+      [
+        "S700V,S710V",
+        "https://www.daihatsu.co.jp/lineup/cargo/pdf/equipment_chart.pdf",
+      ],
+    ],
+  ],
+  [
+    "ダイハツ|トール",
+    [
+      [
+        "M900S,M910S",
+        "https://www.daihatsu.co.jp/lineup/thor/05_comfortable.htm",
+      ],
+    ],
+  ],
+  [
+    "スズキ|スペーシア",
+    [["MK54S,MK94S", "https://www.suzuki.co.jp/car/spacia/interior/"]],
+  ],
+  [
+    "スズキ|ワゴンRスマイル",
+    [["MX81S,MX91S", "https://www.suzuki.co.jp/car/wagonr_smile/"]],
+  ],
+  [
+    "スズキ|エブリイワゴン",
+    [["DA17W", "https://www.suzuki.co.jp/car/everywagon/interior/"]],
+  ],
+  [
+    "スバル|シフォン",
+    [["LA650F,LA660F", "https://www.subaru.jp/chiffon/chiffon/utility/"]],
+  ],
+  [
+    "日産|ルークス",
+    [
+      [
+        "BB1A,BB2A,BB5A,BB6A",
+        "https://www-asia.nissan-cdn.net/content/dam/Nissan/jp/vehicles/roox/2611/pdf/roox_2611_specsheet_01.pdf",
+      ],
+    ],
+  ],
+  [
+    "三菱|デリカミニ",
+    [
+      [
+        "BA1A,BA2A,BA5A,BA6A",
+        "https://www.mitsubishi-motors.co.jp/lineup/delica_mini/",
+      ],
+    ],
+  ],
+  [
+    "三菱|eKスペース",
+    [
+      [
+        "BA1A,BA5A",
+        "https://www.mitsubishi-motors.co.jp/lineup/ek_space/spec/spe_01.html",
+      ],
+    ],
+  ],
+  [
+    "三菱|デリカD:5",
+    [
+      [
+        "CV1W",
+        "https://www.mitsubishi-motors.co.jp/lineup/delica_d5/spec/spe_01.html",
+      ],
+    ],
+  ],
+  [
+    "三菱|デリカD:2",
+    [
+      [
+        "MBD7S,MB37S",
+        "https://www.mitsubishi-motors.co.jp/lineup/delica_d2/spec/spe_01.html",
+      ],
+    ],
+  ],
+  [
+    "三菱|ミニキャブバン",
+    [
+      [
+        "DS18V",
+        "https://www.mitsubishi-motors.co.jp/lineup/minicab_van/spec/spe_01.html",
+      ],
+    ],
+  ],
+  ["トヨタ|タウンエース", [["S403M,S413M", "https://toyota.jp/townacevan/"]]],
+  [
+    "マツダ|フレアワゴン",
+    [
+      [
+        "MM54S,MM94S",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/flair-wagon/common/pdf/flair-wagon_catalog.pdf",
+      ],
+    ],
+  ],
+  [
+    "マツダ|スクラムバン",
+    [
+      [
+        "DG18V",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/commercial/scrum-van/pdf/scrum-van_catalog.pdf",
+      ],
+    ],
+  ],
+  [
+    "マツダ|スクラムワゴン",
+    [
+      [
+        "DG18W",
+        "https://www.mazda.co.jp/content/dam/mazda/official/mazda-co-jp/cars/scrum-wagon/common/pdf/scrum-wagon_specification_202605.pdf",
+      ],
+    ],
+  ],
+]);
+const approvedHosts = new Set([
+  "www.mlit.go.jp",
+  "www.suzuki.co.jp",
+  "www.subaru.jp",
+  "www.daihatsu.co.jp",
+  "toyota.jp",
+  "www.honda.co.jp",
+  "www.mazda.co.jp",
+  "lexus.jp",
+  "www-asia.nissan-cdn.net",
+]);
+export const diagnosisRows = cars.flatMap((c) => {
+  const source =
+    confirmedSpecs.get(
+      [c.maker, c.model, c.power, c.seats, c.code + ":" + c.drive].join("|"),
+    ) ?? (approvedHosts.has(new URL(c.source.url).hostname) ? c.source : null);
+  if (!source) return [];
+  const row = { ...c, source };
+  if (
+    c.generation &&
+    c.doorSource &&
+    ["manual.toyota.jp", "www.honda.co.jp", "www3.nissan.co.jp"].includes(
+      new URL(c.doorSource.url).hostname,
+    )
+  )
+    return [row];
+  const {
+    doorScope,
+    doorSource,
+    generation,
+    productionPeriod,
+    salesPeriod,
+    ...base
+  } = row;
+  const ref = sliding
+    .get(c.maker + "|" + c.model)
+    ?.find(([codes]) => codes.split(",").includes(c.code.split("-").at(-1)));
+  if (ref)
+    return [
+      {
+        ...base,
+        slide: true,
+        doorScope: "chassis",
+        doorSource: {
+          url: ref[1],
+          title: c.maker + " " + c.model + " 公式ドア資料",
+        },
+      },
+    ];
+  if (
+    (c.model === "エブリイ" &&
+      c.code === "5BD-DA18V" &&
+      source.url.startsWith("https://www.suzuki.co.jp/")) ||
+    (c.model === "クリッパーバン" &&
+      c.code === "5BD-DR18V" &&
+      source.url.startsWith("https://www-asia.nissan-cdn.net/"))
+  )
+    return [{ ...base, slide: true }];
+  return [
+    {
+      ...base,
+      slide: null,
+      tags: c.tags.map((t) => (t === "軽自動車 スライドドア" ? "軽自動車" : t)),
+    },
+  ];
+});
+
 // Review queue only. A series or grade hint alone never creates a recommendation.
 export function reviewKind(label) {
   const [make, ...rest] = label.split(" "),
@@ -953,7 +1250,7 @@ function stockHint(c, budget) {
     return "例は予算超";
   return period ? "期間内の予算例" : "同名の予算例";
 }
-export function match(input, profile = {}, rows = cars) {
+export function match(input, profile = {}, rows = diagnosisRows) {
   const avoid = input.avoid?.none ? {} : input.avoid || {};
   const wanted = input.desired || {};
   const want = strings(wanted.typeKeys).filter((t) => t !== "特にこだわらない");

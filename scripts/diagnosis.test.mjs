@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   cars,
+  diagnosisRows,
   match,
   coverage,
   budgetFor,
@@ -289,7 +290,11 @@ test("active coverage excludes cross-brand data and supports overlapping variant
   );
   assert.ok(!cars.some((c) => c.tags.includes("普通車 undefined")));
   const broad = match({ requiredSeats: 2 }).candidates;
-  assert.equal(broad.length, report.models);
+  assert.equal(
+    match({ requiredSeats: 2 }, {}, cars).candidates.length,
+    report.models,
+  );
+  assert.equal(broad.length, 441);
   assert.ok(
     broad
       .find((x) => x.model === "クラウン")
@@ -340,7 +345,7 @@ test("series join retains every original drivetrain and occupancy tuple", () => 
   );
   for (const c of cars)
     assert.ok(raw.has([c.maker, c.code, c.seats, c.drive, c.power].join("|")));
-  const options = match({ requiredSeats: 1 }).candidates.flatMap(
+  const options = match({ requiredSeats: 1 }, {}, cars).candidates.flatMap(
     (c) => c.options,
   );
   assert.ok(options.length < cars.length);
@@ -424,7 +429,10 @@ for (const mode of [1, 2])
     const { result, requests, log } = await simulate(t, mode, "ok", input);
     assert.equal(result.mode, "ai");
     const { options, specs, details } = JSON.parse(requests.at(-1).input);
-    assert.equal(options.length, report.models);
+    assert.deepEqual(
+      new Set(options.map(([, maker, model]) => maker + "|" + model)),
+      new Set(diagnosisRows.map((c) => c.maker + "|" + c.model)),
+    );
     assert.ok(
       options.every(
         ([, , , ids]) =>
@@ -802,7 +810,11 @@ test("trial evidence and model exceptions stay isolated", () => {
     ),
   );
   for (const c of trialRows) {
-    if (c.doorSource) assert.ok(c.generation);
+    if (c.doorSource)
+      assert.ok(
+        c.generation ||
+          (c.doorScope === "chassis" && c.code && c.slide === true),
+      );
     if (c.model === "オデッセイ" && c.generation)
       assert.equal(c.slide, c.generation === "RC系");
     if (["ムーヴ", "ソリオ", "ステラ", "オッティ"].includes(c.model))
@@ -885,4 +897,67 @@ test("Preview signature, deployment, expiry and scoped REST command fail closed"
   assert.equal(result.reserved, trialPlan().amounts[0]);
   assert.equal(sends, 1);
   assert.equal(claims, 2);
+});
+test("approved manufacturer facts are shared, snapshot stays intact", () => {
+  assert.strictEqual(trialRows, diagnosisRows);
+  assert.equal(report.models, 444);
+  assert.equal(new Set(diagnosisRows.map((c) => c.maker + c.model)).size, 441);
+  const snapshot = new Set(
+    cars.map((c) =>
+      [c.maker, c.model, c.code, c.seats, c.drive, c.power].join("|"),
+    ),
+  );
+  for (const c of diagnosisRows)
+    assert.ok(
+      snapshot.has(
+        [c.maker, c.model, c.code, c.seats, c.drive, c.power].join("|"),
+      ),
+    );
+  const all = JSON.stringify(match({ requiredSeats: 1 }).candidates);
+  assert.doesNotMatch(all, /carsensor\.net/);
+  for (const m of ["レジアスエース", "Honda e", "ゼスト"])
+    assert.ok(!diagnosisRows.some((c) => c.model === m));
+  for (const m of [
+    "ソルテラ",
+    "サクシード",
+    "タウンエース",
+    "ハイラックス",
+    "スクラムワゴン",
+    "eKクロスEV",
+    "ミニキャブトラック",
+    "ミニキャブバン",
+    "キックス",
+  ])
+    assert.ok(diagnosisRows.some((c) => c.model === m));
+});
+test("school run restores passenger models, never infers doors for another chassis", () => {
+  const result = match(answers(3)).candidates;
+  for (const name of [
+    "タント",
+    "スペーシア",
+    "ルークス",
+    "デリカミニ",
+    "ムーヴキャンバス",
+    "ワゴンRスマイル",
+    "ウェイク",
+    "N-BOX",
+  ])
+    assert.ok(
+      result
+        .find((c) => c.model === name)
+        ?.options.every(
+          (x) => x.slide === true && x.seats >= 4 && x.doorSource,
+        ),
+    );
+  assert.ok(result.every((c) => c.options.every((v) => v.slide === true)));
+  assert.equal(
+    diagnosisRows.find((c) => c.model === "タント" && c.code.endsWith("L375S"))
+      .slide,
+    null,
+  );
+  assert.ok(
+    match(answers(5)).candidates.every((c) =>
+      c.options.every((x) => x.seats >= 2 && x.drive === "A"),
+    ),
+  );
 });

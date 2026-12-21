@@ -1,4 +1,4 @@
-import { cars, match, budgetFor } from "./vehicleMatcher.js";
+import { diagnosisRows as cars, match, budgetFor } from "./vehicleMatcher.js";
 const contexts = [
   "普段の移動",
   "送迎時の乗り降り",
