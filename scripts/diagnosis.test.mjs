@@ -201,6 +201,11 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     if (scenario === "none")
       for (const p of picks) p.reason = "99名乗り仕様です。";
     if (scenario === "snow") picks[0].reason = "雪道でも安心です";
+    if (scenario === "uncertain" || scenario === "mixed")
+      picks[0].reason =
+        "他の候補より室内が広い、または狭いとはこの情報だけでは判断できないため、" +
+        (scenario === "mixed" ? "静粛性は最高です。" : "実車で比べてください。");
+    if (scenario === "priority") picks[0].reason = "EVを第一候補にしたいご希望に合います。";
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
     if (scenario === "wrongSeats") picks[0].reason = "定員は99人です";
     if (scenario === "badVariant") picks[0].variant = 9999;
@@ -997,6 +1002,8 @@ for (const [scenario, code] of Object.entries({
 for (const [scenario, code] of Object.entries({
   snow: "UNSUPPORTED_CONTEXT_snow",
   claim: "UNVERIFIED_CLAIM",
+  mixed: "UNVERIFIED_CLAIM",
+  priority: "UNSUPPORTED_CONTEXT_priority",
   wrongSeats: "SEATS",
   mismatch: "SEATS",
   none: "SEATS",
@@ -1019,3 +1026,8 @@ for (const [scenario, code] of Object.entries({
     if (scenario === "none") assert.equal(log.failure, "EMPTY_REASON");
   });
 }
+
+test("retain explicit uncertainty about cabin dimensions", async (t) => {
+  const { result } = await simulate(t, 1, "uncertain");
+  assert.match(result.recommendations[0].reason, /判断できない/);
+});
