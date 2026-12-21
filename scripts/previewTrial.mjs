@@ -1,9 +1,8 @@
-// Offline preparation only. Never imported by app/. No HTTP endpoint, secrets,
-// production data clients or default live transport. Adapters are trusted server
-// dependencies, never request parameters. Live approval is deliberately absent.
+// Imported only by the temporary Preview entry point, never by the normal app.
+import { verify } from "node:crypto";
 import { settings, quote } from "../app/api/_lib/diagnosisBudget.js";
-import { recommend } from "../app/api/_lib/diagnosisEngine.js";
-import { match } from "../app/api/_lib/vehicleMatcher.js";
+import { recommend, transport } from "../app/api/_lib/diagnosisEngine.js";
+import { cars, match } from "../app/api/_lib/vehicleMatcher.js";
 
 const scenarios = [
   [
@@ -17,12 +16,12 @@ const scenarios = [
     "40〜49歳",
   ],
   [
-    6,
+    7,
     "普通車 ミニバン",
     ["スライドドア", "室内が広い"],
     "フィット",
     "乗る人数が変わった",
-    "夫婦と幼児2人、祖父母で6人乗車。駐車場が狭く、送迎のためスライドドア必須。",
+    "夫婦と幼児2人、祖父母で普段6人、親族を含め最大7人乗車。駐車場が狭く、送迎のためスライドドア必須。",
     ["2歳", "5歳", "60〜69歳"],
     "30〜39歳",
   ],
@@ -50,7 +49,7 @@ const scenarios = [
   [
     4,
     "普通車 EV・HV",
-    ["静粛性"],
+    ["静粛性が高い"],
     "プリウス",
     "古くなった",
     "夫婦と子ども2人。自宅に200V充電設備あり。平日往復40km、月1回片道300km。EVとPHEVを比較したい。",
@@ -80,7 +79,7 @@ const scenarios = [
     "ワゴンR",
   ],
 ];
-function answers(index) {
+export function answers(index) {
   const [
     requiredSeats,
     type,
@@ -93,6 +92,8 @@ function answers(index) {
     keep,
   ] = scenarios[index];
   const replacementTarget = {
+    id: "car-1",
+    mainDriver: "",
     model,
     bodyType: ["マークX", "プリウス"].includes(model)
       ? "普通車 セダン"
@@ -105,6 +106,8 @@ function answers(index) {
   const retainedCars = keep
     ? [
         {
+          id: "car-2",
+          mainDriver: "",
           model: keep,
           bodyType:
             keep === "ワゴンR"
@@ -133,11 +136,23 @@ function answers(index) {
           typeKeys: [],
         };
   const maximumPassengersLabel =
-    requiredSeats === 6
-      ? "6人（API指定）"
-      : requiredSeats === 2
-        ? "1〜2人"
-        : "3〜4人";
+    requiredSeats === 7 ? "6〜7人" : requiredSeats === 2 ? "1〜2人" : "3〜4人";
+  const typeKeys = [type ?? "特にこだわらない"];
+  const weights = {
+    "4WD": 80,
+    乗り心地が良い: 90,
+    スライドドア: 95,
+    室内が広い: 85,
+    運転しやすい: 90,
+    荷室が広い: 75,
+    静粛性が高い: 85,
+    燃費が良い: 70,
+  };
+  avoid.manufacturerReason = avoid.reason ?? "";
+  avoid.modelReason = "";
+  avoid.reason = avoid.none
+    ? ""
+    : "避けたいメーカーの理由：" + avoid.manufacturerReason;
   return {
     requiredSeats,
     maximumPassengersLabel,
@@ -154,23 +169,74 @@ function answers(index) {
     },
     avoid,
     desired: {
-      typeKeys: type ? [type] : [],
+      typeKeys,
       manufacturers: [],
-      weightedPreferences: prefs.map((label) => ({ label })),
+      weightedPreferences: prefs.map((label) => ({
+        label,
+        weight: weights[label],
+      })),
     },
     otherRequest,
     answerSummary: [
-      ["人数", maximumPassengersLabel],
-      ["年代", [driver, ...passengerAges].join("、")],
-      ["乗り換え", model + "・" + reason],
-      ["保有継続", keep ?? "なし"],
-      ["回避", avoid.reason ?? "なし"],
-      ["希望", [type, ...prefs].filter(Boolean).join("、")],
+      ["最大乗車人数", maximumPassengersLabel],
+      ["運転する人", driver],
+      ["一緒に乗る人", passengerAges.join("、")],
+      [
+        "世帯の所有車",
+        [replacementTarget, ...retainedCars]
+          .map((c) => c.model + "／" + c.bodyType)
+          .join("、"),
+      ],
+      ["今回の購入", [model, reason, otherRequest].join("／")],
+      ["気になる車", "タイプ：" + typeKeys[0] + "／条件：" + prefs.join("、")],
+      [
+        "避けたい車",
+        avoid.none
+          ? "特になし"
+          : "メーカー：BMW／メーカーを避けたい理由：" +
+            avoid.manufacturerReason +
+            "／車種：BRZ",
+      ],
       ["その他", otherRequest],
     ].map(([label, value]) => ({ label, value })),
   };
 }
-export const trialKey = "cartopia:preview:luna:824d9ab:v1";
+// Trial only. Keep factual manufacturer/MLIT tuples. Never transfer a
+// representative catalog door result or a door inferred from body class.
+export const trialRows = cars
+  .filter((c) => !c.source.url.includes("carsensor.net"))
+  .map((c) => {
+    // Both manufacturer specification PDFs include the chassis and rear sliding doors.
+    if (
+      (c.model === "エブリイ" &&
+        c.code === "5BD-DA18V" &&
+        c.source.url.startsWith("https://www.suzuki.co.jp/")) ||
+      (c.model === "クリッパーバン" &&
+        c.code === "5BD-DR18V" &&
+        c.source.url.startsWith("https://www-asia.nissan-cdn.net/"))
+    )
+      return { ...c, slide: true, doorSource: undefined };
+    if (
+      c.generation &&
+      c.doorSource &&
+      !c.doorSource.url.includes("carsensor.net")
+    )
+      return c;
+    const {
+      doorScope,
+      doorSource,
+      generation,
+      productionPeriod,
+      salesPeriod,
+      ...row
+    } = c;
+    return {
+      ...row,
+      slide: null,
+      tags: c.tags.map((t) => (t === "軽自動車 スライドドア" ? "軽自動車" : t)),
+    };
+  });
+export const trialKey = "cartopia:preview:luna:100c6f5:7x2:v1";
 const limits = {
   yen: 100,
   fx: 180,
@@ -200,7 +266,8 @@ export function trialPlan() {
 // Explicit provisioning required. No expiry, no refunds and no reset on failure.
 export const claimLua = `
 local k=KEYS[1]
-if k~='${trialKey}' or redis.call('hget',k,'armed')~='approved' then return 0 end
+if #KEYS~=1 or k~='${trialKey}' or #ARGV~=3 or not string.match(ARGV[3],'^dpl_[%w_-]+$') then return 0 end
+if redis.call('hget',k,'armed')~=ARGV[3] or redis.call('ttl',k)~=-1 then return 0 end
 local i=tonumber(ARGV[1])
 local mode=tonumber(ARGV[2])
 if not i or i~=math.floor(i) or i<0 or i>=7 or (mode~=1 and mode~=2) then return 0 end
@@ -209,7 +276,8 @@ local cost=mode==1 and ${trialPlan().amounts[0]} or ${trialPlan().amounts[1]}
 if redis.call('hexists',k,slot)==1 then return 0 end
 local function count(field) return tonumber(redis.call('hget',k,field) or '0') end
 if count('calls')+mode>21 or count('runs')>=14 or count('spent')+cost>${limits.nanoUSD} then return 0 end
-redis.call('hset',k,slot,1,'calls',count('calls')+mode,'runs',count('runs')+1,'spent',count('spent')+cost)
+local runs=count('runs')+1
+redis.call('hset',k,slot,1,'calls',count('calls')+mode,'runs',runs,'spent',count('spent')+cost,'armed',runs==14 and 'closed' or ARGV[3])
 return 1`;
 export async function runSlot(
   index,
@@ -236,7 +304,7 @@ export async function runSlot(
   const config = configFor(mode),
     plan = trialPlan(),
     input = answers(index),
-    baseline = match(input);
+    baseline = match(input, {}, trialRows);
   if (
     !baseline.candidates.length ||
     (await claim(claimLua, trialKey, index, mode)) !== 1
@@ -261,6 +329,7 @@ export async function runSlot(
         });
         return send(c, body, signal, meta);
       },
+      trialRows,
     );
   } catch {
     meter.failed = true;
@@ -276,5 +345,97 @@ export async function runSlot(
     exclusions: baseline.reasons,
     response,
     ms: Date.now() - start,
+  };
+}
+
+// The staged entry point pins the operator's public key. The private key stays
+// with the operator. No route or key in the normal build. No request body,
+// arbitrary Redis commands, user answers, URL or price accepted from HTTP.
+export function previewHandler(
+  publicKey,
+  env = process.env,
+  request = fetch,
+  send = transport,
+) {
+  return async function POST(req) {
+    const deny = () =>
+      new Response(null, {
+        status: 403,
+        headers: { "Cache-Control": "no-store" },
+      });
+    try {
+      const deployment = env.VERCEL_DEPLOYMENT_ID;
+      const slot = req.headers.get("x-trial-slot") ?? "";
+      const until = Number(req.headers.get("x-trial-until"));
+      const now = Date.now();
+      if (
+        process.env.VERCEL_ENV === "production" ||
+        env.VERCEL_ENV !== "preview" ||
+        env.VERCEL_TARGET_ENV !== "preview" ||
+        env.VERCEL !== "1" ||
+        !/^dpl_[\w-]+$/.test(deployment ?? "") ||
+        !env.VERCEL_URL?.endsWith(".vercel.app") ||
+        new URL(req.url).hostname !== env.VERCEL_URL ||
+        req.method !== "POST" ||
+        !/^[0-6]:[12]$/.test(slot) ||
+        !Number.isSafeInteger(until) ||
+        until < now ||
+        until > now + 120000 ||
+        !env.OPENAI_API_KEY ||
+        !env.UPSTASH_REDIS_REST_TOKEN ||
+        !/^https:\/\/[a-z0-9-]+(?:\.[a-z0-9-]+)*\.upstash\.io\/?$/.test(
+          env.UPSTASH_REDIS_REST_URL ?? "",
+        )
+      )
+        return deny();
+      const [i, m] = slot.split(":").map(Number);
+      const report = await runSlot(
+        i,
+        m,
+        {
+          authorize: () =>
+            verify(
+              null,
+              Buffer.from([trialKey, deployment, slot, until].join("|")),
+              publicKey,
+              Buffer.from(
+                req.headers.get("x-trial-signature") ?? "",
+                "base64url",
+              ),
+            ),
+          claim: async () => {
+            const r = await request(env.UPSTASH_REDIS_REST_URL, {
+              method: "POST",
+              redirect: "error",
+              cache: "no-store",
+              signal: AbortSignal.timeout(5000),
+              headers: {
+                Authorization: "Bearer " + env.UPSTASH_REDIS_REST_TOKEN,
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify([
+                "EVAL",
+                claimLua,
+                1,
+                trialKey,
+                i,
+                m,
+                deployment,
+              ]),
+            });
+            if (!r.ok) return 0;
+            const data = await r.json();
+            return data.error ? 0 : data.result;
+          },
+          send,
+        },
+        env.VERCEL_ENV,
+      );
+      return Response.json(report, {
+        headers: { "Cache-Control": "private, no-store" },
+      });
+    } catch {
+      return deny();
+    }
   };
 }

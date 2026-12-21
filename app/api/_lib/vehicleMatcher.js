@@ -964,6 +964,16 @@ export function match(input, profile = {}, rows = cars) {
   const must4 =
     prefs.some((p) => /^(4WD|AWD|四輪駆動)$/i.test(norm(p))) ||
     /(?:4WD|AWD|四輪駆動)(?:が|は)?(?:必須|限定)/i.test(input.otherRequest);
+  // The UI's low-emission group includes HV. Narrow only explicit restrictions.
+  const powerRequest = String(input.otherRequest ?? "")
+    .normalize("NFKC")
+    .toUpperCase()
+    .replace(/\s/g, "");
+  const requiredPower = powerRequest
+    .match(
+      /(?:^|[^A-Z])((?:PHEV|EV)(?:(?:・|か|または|又は|もしくは|と|\/|、)(?:PHEV|EV))?)(?:が|は|に|の)?(?:必須|限定|のみ)(?!ではな|じゃな|でなく|以外|としない|ではあり|ならず)/,
+    )?.[1]
+    ?.match(/PHEV|EV/g);
   const mustSlide = /スライドドア(?:が|は)?(?:必須|限定)/.test(
     input.otherRequest,
   );
@@ -978,6 +988,8 @@ export function match(input, profile = {}, rows = cars) {
     if (!Number.isInteger(c.seats) || !["A", "F", "R"].includes(c.drive))
       return "根拠不足";
     if (c.seats < input.requiredSeats) return "定員不足";
+    if (requiredPower && !requiredPower.includes(c.power))
+      return "必須動力条件外";
     if (must4 && c.drive !== "A") return "2WD";
     if (
       exclude.includes(norm(c.maker)) ||

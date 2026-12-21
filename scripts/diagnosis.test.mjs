@@ -741,3 +741,148 @@ test("lost response consumes slot without retry", async () => {
   assert.equal(r.reserved, trialPlan().amounts[1]);
   assert.equal(r.meter.uncertain, true);
 });
+
+import {
+  answers,
+  trialRows,
+  previewHandler,
+  trialKey,
+  claimLua,
+} from "./previewTrial.mjs";
+import { generateKeyPairSync, sign } from "node:crypto";
+test("UI passenger ranges and separate 6-seat lower bound", () => {
+  const family = answers(1);
+  assert.equal(family.maximumPassengersLabel, "6〜7人");
+  assert.equal(family.requiredSeats, 7);
+  const options = (n) =>
+    match({ ...family, requiredSeats: n }, {}, trialRows).candidates.flatMap(
+      (c) => c.options,
+    );
+  assert.ok(options(6).some((c) => c.seats === 6));
+  assert.ok(
+    options(7).length &&
+      options(7).every((c) => c.seats >= 7 && c.slide === true),
+  );
+  for (let i = 0; i < 7; i++) {
+    const a = answers(i);
+    assert.ok(
+      a.desired.typeKeys.length &&
+        a.desired.weightedPreferences.every((p) => p.weight > 0),
+    );
+  }
+});
+test("explicit power restrictions and soft low-emission group", () => {
+  const powers = (otherRequest) =>
+    new Set(
+      match({ ...answers(4), otherRequest }, {}, trialRows).candidates.flatMap(
+        (c) => c.options.map((v) => v.power),
+      ),
+    );
+  assert.ok(powers(answers(4).otherRequest).has("HV系"));
+  assert.ok(powers("EV必須ではない").has("HV系"));
+  assert.deepEqual(powers("EVまたはPHEV限定"), new Set(["EV", "PHEV"]));
+  assert.deepEqual(powers("ＰＨＥＶのみ"), new Set(["PHEV"]));
+  assert.deepEqual(powers("EVが必須"), new Set(["EV"]));
+});
+test("trial evidence and model exceptions stay isolated", () => {
+  assert.ok(
+    trialRows.every(
+      (c) =>
+        !c.source.url.includes("carsensor") &&
+        !c.doorSource?.url.includes("carsensor"),
+    ),
+  );
+  assert.ok(
+    trialRows.some(
+      (c) =>
+        c.code === "6AA-AZSH21" &&
+        c.drive === "A" &&
+        c.seats === 5 &&
+        c.generation === "220系",
+    ),
+  );
+  for (const c of trialRows) {
+    if (c.doorSource) assert.ok(c.generation);
+    if (c.model === "オデッセイ" && c.generation)
+      assert.equal(c.slide, c.generation === "RC系");
+    if (["ムーヴ", "ソリオ", "ステラ", "オッティ"].includes(c.model))
+      assert.equal(c.slide, null);
+  }
+  assert.ok(!trialKey.startsWith("diagnosis:"));
+});
+test("Preview signature, deployment, expiry and scoped REST command fail closed", async () => {
+  const operator = generateKeyPairSync("ed25519"),
+    outsider = generateKeyPairSync("ed25519");
+  const env = {
+    VERCEL: "1",
+    VERCEL_ENV: "preview",
+    VERCEL_TARGET_ENV: "preview",
+    VERCEL_URL: "test.vercel.app",
+    VERCEL_DEPLOYMENT_ID: "dpl_local",
+    UPSTASH_REDIS_REST_URL: "https://mock.upstash.io",
+    UPSTASH_REDIS_REST_TOKEN: "fake",
+    OPENAI_API_KEY: "mock",
+  };
+  let claims = 0,
+    sends = 0,
+    allowed = 0;
+  const call = (
+    key = operator,
+    delta = {},
+    slot = "0:1",
+    until = Date.now() + 30000,
+  ) => {
+    const sig = sign(
+      null,
+      Buffer.from([trialKey, env.VERCEL_DEPLOYMENT_ID, "0:1", until].join("|")),
+      key.privateKey,
+    );
+    const req = new Request("https://test.vercel.app/api/trial", {
+      method: "POST",
+      headers: {
+        "x-trial-slot": slot,
+        "x-trial-until": String(until),
+        "x-trial-signature": sig.toString("base64url"),
+      },
+    });
+    return previewHandler(
+      operator.publicKey,
+      { ...env, ...delta },
+      async (url, opt) => {
+        claims++;
+        assert.deepEqual(JSON.parse(opt.body), [
+          "EVAL",
+          claimLua,
+          1,
+          trialKey,
+          0,
+          1,
+          "dpl_local",
+        ]);
+        assert.equal(opt.redirect, "error");
+        return Response.json({ result: allowed });
+      },
+      async () => {
+        sends++;
+        throw Error("timeout");
+      },
+    )(req);
+  };
+  for (const req of [
+    call(outsider),
+    call(operator, { VERCEL_ENV: "production" }),
+    call(operator, { VERCEL_TARGET_ENV: "production" }),
+    call(operator, { VERCEL_DEPLOYMENT_ID: "dpl_other" }),
+    call(operator, {}, "1:2"),
+    call(operator, {}, "0:1", Date.now() - 1),
+  ])
+    assert.equal((await req).status, 403);
+  assert.equal(claims, 0);
+  assert.equal((await call()).status, 403);
+  assert.equal(sends, 0);
+  allowed = 1;
+  const result = await (await call()).json();
+  assert.equal(result.reserved, trialPlan().amounts[0]);
+  assert.equal(sends, 1);
+  assert.equal(claims, 2);
+});

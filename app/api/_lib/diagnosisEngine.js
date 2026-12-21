@@ -122,7 +122,7 @@ function valid(schema, x) {
   if (schema.type === "integer") return Number.isSafeInteger(x);
   return typeof x === "string" && (!schema.enum || schema.enum.includes(x));
 }
-async function transport(config, body, signal) {
+export async function transport(config, body, signal) {
   const r = await fetch(config.endpoint, {
     method: "POST",
     signal,
@@ -417,20 +417,27 @@ export function render(candidates, picks, input) {
   };
 }
 
-export async function recommend(answers, baseline, config, meter, send) {
+export async function recommend(
+  answers,
+  baseline,
+  config,
+  meter,
+  send,
+  rows = cars,
+) {
   const ask = advisor(config, meter, AbortSignal.timeout(70000), send);
   const profile =
     config.calls === 2
       ? await ask(analysis, answers, config.analysisCap)
       : null;
-  const ranked = profile ? match(answers, profile) : baseline;
+  const ranked = profile ? match(answers, profile, rows) : baseline;
   const candidates = ranked.candidates.map((c) => ({
     ...c,
     options: [],
   }));
 
   // Intern repeated tuples without dropping a family or mixing attributes.
-  const types = [...new Set(cars.flatMap((c) => c.tags))],
+  const types = [...new Set(rows.flatMap((c) => c.tags))],
     eras = [],
     eraIndex = new Map();
   const specs = [],
