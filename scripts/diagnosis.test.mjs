@@ -207,6 +207,8 @@ async function simulate(t, mode, scenario = "ok", input = four) {
         (scenario === "mixed" ? "静粛性は最高です。" : "実車で比べてください。");
     if (scenario === "priority") picks[0].reason = "EVを第一候補にしたいご希望に合います。";
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
+    if (scenario === "measure")
+      picks[0].reason = "全幅9999mmの車です。【未確認】です。実車で比べてください。";
     if (scenario === "wrongSeats") picks[0].reason = "定員は99人です";
     if (scenario === "badVariant") picks[0].variant = 9999;
     if (scenario === "repeat") picks[1].reason = picks[0].reason;
@@ -595,7 +597,7 @@ test("budget affects only ordering and sends no raw inventory", async (t) => {
 });
 
 import { runSlot, trialPlan } from "./previewTrial.mjs";
-import { recommend } from "../app/api/_lib/diagnosisEngine.js";
+import { comparison, recommend } from "../app/api/_lib/diagnosisEngine.js";
 for (const scenario of ["extra", "partial"])
   test("strict output fallback: " + scenario, async (t) => {
     const r = await simulate(t, 1, scenario);
@@ -1030,4 +1032,25 @@ for (const [scenario, code] of Object.entries({
 test("retain explicit uncertainty about cabin dimensions", async (t) => {
   const { result } = await simulate(t, 1, "uncertain");
   assert.match(result.recommendations[0].reason, /判断できない/);
+});
+
+test("dimensions stay with the published model and code", () => {
+  const find = (code) => diagnosisRows.find((v) => v.code === code);
+  const example = find("5BA-MXPC10G");
+  assert.equal(comparison(example).values.全幅, 1695);
+  assert.equal(comparison(find("3BA-NCP175G")).values.全幅, undefined);
+  assert.equal(comparison({ ...example, model: "他車" }).url, undefined);
+});
+
+test("WLTC follows the cited row, seats and drive", () => {
+  const car = diagnosisRows.find((c) => c.code === "6AA-AZSH21");
+  assert.equal(comparison(car).values.WLTC, 18.2);
+  for (const change of [{ seats: 3 }, { drive: "F" }, { code: "other" }])
+    assert.equal(comparison({ ...car, ...change }).values.WLTC, undefined);
+});
+
+test("ignore unsupported measurements and preserve independent sentences", async (t) => {
+  const { result, log } = await simulate(t, 1, "measure");
+  assert.equal(log.omissions.length, 2);
+  assert.equal(result.recommendations[0].reason, "実車で比べてください。");
 });
