@@ -1,7 +1,11 @@
 // Imported only by the temporary Preview entry point, never by the normal app.
 import { verify } from "node:crypto";
 import { settings, quote } from "../app/api/_lib/diagnosisBudget.js";
-import { recommend, transport } from "../app/api/_lib/diagnosisEngine.js";
+import {
+  recommend,
+  transport,
+  recordFailure,
+} from "../app/api/_lib/diagnosisEngine.js";
 import { diagnosisRows, match } from "../app/api/_lib/vehicleMatcher.js";
 
 const scenarios = [
@@ -204,7 +208,6 @@ export function answers(index) {
 export const trialRows = diagnosisRows;
 export const trialKey = "cartopia:preview:luna:100c6f5:7x2:v1";
 const limits = {
-  yen: 100,
   fx: 180,
   tax: 1.1,
   buffer: 1.05,
@@ -220,12 +223,8 @@ export function trialPlan() {
   );
   const total = scenarios.length * (amounts[0] + amounts[1]);
   const yen = (limits.nanoUSD / 1e9) * limits.fx * limits.tax * limits.buffer;
-  if (
-    !Number.isSafeInteger(total) ||
-    total > limits.nanoUSD ||
-    yen > limits.yen
-  )
-    throw Error("BUDGET");
+  // The legacy shared ledger enforces its cap atomically on actual claims.
+  if (!Number.isSafeInteger(total)) throw Error("BUDGET");
   return { amounts, total, yen };
 }
 // One private, shared, durable ledger for the entire campaign, not per instance.
@@ -297,7 +296,8 @@ export async function runSlot(
       },
       trialRows,
     );
-  } catch {
+  } catch (error) {
+    recordFailure(meter, error);
     meter.failed = true;
   }
   return {

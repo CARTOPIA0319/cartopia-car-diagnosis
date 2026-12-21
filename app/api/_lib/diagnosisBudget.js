@@ -10,7 +10,7 @@ const provider = Object.freeze({
   output: 500,
   inputCap: 60000,
   analysisCap: 2048,
-  rankingCap: 4096,
+  rankingCap: 8192,
   effort: "medium",
   cacheTTL: "30m",
 });
@@ -29,7 +29,7 @@ export function settings(env = process.env) {
     return Number.isSafeInteger(n) && n > 0 ? n : 0;
   }
   return {
-    calls: env.DIAGNOSIS_AI_CALLS === "2" ? 2 : 1,
+    calls: 1, // Only the isolated trial can explicitly override this.
     userDay: limit("DIAGNOSIS_USER_DAY"),
     month: limit("DIAGNOSIS_MONTH_USD", 1e9),
     day: limit("DIAGNOSIS_DAY_USD", 1e9),

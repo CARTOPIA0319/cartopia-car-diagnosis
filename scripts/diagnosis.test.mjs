@@ -157,13 +157,8 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       id: scenario === "invalid" ? 999 : id,
       variant: 0,
       score: 90 - id,
-      context: id,
-      detail: id,
-      check: id,
-      future: 0,
-      plan: "",
-      scene: "",
-      against: null,
+      reason: "今回の暮らしに合わせた提案" + id + "です。",
+      futureFit: "",
     }));
     const analyzing = scenario === "profile" || scenario === "electric";
     const profile = analyzing
@@ -193,15 +188,24 @@ async function simulate(t, mode, scenario = "ok", input = four) {
         ...data.options.filter((c) => c !== target && c !== peer),
       ];
       for (const [i, p] of picks.entries()) p.id = ordered[i][0];
-      Object.assign(picks[0], {
-        context: 1,
-        against: peer[0],
-        scene: "週末に子供を送迎したい",
-      });
-      picks[1].scene = "架空の装備を使う";
-      picks[1].plan = "{0}には静粛性が最高です？";
-      picks[2].plan = "{0}と{1}を両立するには、どんな場面を優先しますか？";
+      picks[0].reason =
+        "週末に子供を送迎したいご家庭には、" +
+        (useSlide
+          ? "横に引いて開けるドアが役立ちます。"
+          : "充電場所の確認をおすすめします。");
+      picks[2].reason =
+        "ノートとの分担と乗降が不便というお悩みを両立させる案です。";
     }
+    if (scenario === "mismatch")
+      picks[0].reason = "99人乗り仕様です。まずは実車をご覧ください。";
+    if (scenario === "none")
+      for (const p of picks) p.reason = "99名乗り仕様です。";
+    if (scenario === "snow") picks[0].reason = "雪道でも安心です";
+    if (scenario === "claim") picks[0].reason = "静粛性は最高です";
+    if (scenario === "wrongSeats") picks[0].reason = "定員は99人です";
+    if (scenario === "badVariant") picks[0].variant = 9999;
+    if (scenario === "repeat") picks[1].reason = picks[0].reason;
+    if (scenario === "sameID") picks[2].id = picks[0].id;
     const value = data.options
       ? { picks }
       : {
@@ -238,6 +242,16 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       ],
     });
   });
+  if (["profile", "electric"].includes(scenario)) {
+    const meter = { calls: 0 };
+    const { result } = await recommend(
+      input,
+      match(input),
+      { ...settings({}), calls: 2 },
+      meter,
+    );
+    return { result, requests, log: meter };
+  }
   const response = await POST({
     json: async () => ({ idToken: "dummy", diagnosisInput: input }),
   });
@@ -250,16 +264,16 @@ async function simulate(t, mode, scenario = "ok", input = four) {
   };
 }
 for (const mode of [1, 2])
-  test("shared advisor mode " + mode, async (t) => {
+  test("route always uses one call with prior setting " + mode, async (t) => {
     const { result, requests, log, settled } = await simulate(t, mode);
     assert.equal(result.mode, "ai");
-    assert.equal(requests.length, mode);
+    assert.equal(requests.length, 1);
     assert.ok(requests.every((r) => !r.tools));
     assert.equal(
       JSON.parse(requests.at(-1).input).options.length,
       match(four).candidates.length,
     );
-    assert.equal(log.nanoUSD, 35000 * mode);
+    assert.equal(log.nanoUSD, 35000);
     assert.equal(settled.length, 1);
     assert.doesNotMatch(JSON.stringify(result), /偽車種|静粛性は最高/);
     assert.ok(
@@ -428,7 +442,11 @@ for (const mode of [1, 2])
     };
     const { result, requests, log } = await simulate(t, mode, "ok", input);
     assert.equal(result.mode, "ai");
-    const { options, specs, details } = JSON.parse(requests.at(-1).input);
+    const {
+      options,
+      specs,
+      answers: sentAnswers,
+    } = JSON.parse(requests.at(-1).input);
     assert.deepEqual(
       new Set(options.map(([, maker, model]) => maker + "|" + model)),
       new Set(diagnosisRows.map((c) => c.maker + "|" + c.model)),
@@ -441,9 +459,10 @@ for (const mode of [1, 2])
           new Set(ids).size === ids.length,
       ),
     );
-    assert.equal(details.length, 5);
+    assert.deepEqual(sentAnswers.household, input.household);
+    assert.equal(sentAnswers.otherRequest, input.otherRequest);
     for (const [i, rec] of result.recommendations.entries())
-      assert.ok(rec.reason.includes(details[i]));
+      assert.equal(rec.reason, "今回の暮らしに合わせた提案" + i + "です。");
     assert.doesNotMatch(JSON.stringify(log), /キャンプ|フィット|ノート/);
   });
 
@@ -585,7 +604,7 @@ test("Responses caps, refusal and unknown usage fail closed", async () => {
     cfg = settings({});
   for (const [input, output] of [
     [60001, 1],
-    [10, 4097],
+    [10, 8193],
     [1, 2],
     [10, 1],
   ]) {
@@ -666,7 +685,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
       assert.equal(b.text.format.strict, true);
       assert.equal(b.prompt_cache_options.mode, "explicit");
       const analysis = b.text.format.name === "analysis";
-      assert.equal(b.max_output_tokens, analysis ? 2048 : 4096);
+      assert.equal(b.max_output_tokens, analysis ? 2048 : 8192);
       const value = analysis
         ? {
             priorities: ["送迎"],
@@ -681,14 +700,9 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
             picks: Array.from({ length: 5 }, (_, id) => ({
               id,
               variant: 0,
-              detail: null,
-              scene: "",
-              plan: "",
-              against: null,
+              reason: "提案" + id,
+              futureFit: "",
               score: 90 - id,
-              context: id,
-              check: id,
-              future: 0,
             })),
           };
       return {
@@ -727,7 +741,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
   }
   assert.equal(spent, plan.total);
   assert.equal(calls, 21);
-  assert.ok(plan.yen < 100);
+  assert.ok(Number.isFinite(plan.yen) && plan.yen > 0);
   await assert.rejects(runSlot(0, 1, deps, "preview"), /BLOCKED/);
 });
 test("lost response consumes slot without retry", async () => {
@@ -961,3 +975,47 @@ test("school run restores passenger models, never infers doors for another chass
     ),
   );
 });
+
+for (const [scenario, code] of Object.entries({
+  badVariant: "VARIANT",
+  repeat: "DUPLICATE_REASON",
+  sameID: "DUPLICATE_ID",
+  invalid: "UNKNOWN_ID",
+  extra: "SCHEMA",
+  timeout: "TRANSPORT",
+})) {
+  test("safe failure diagnostics " + scenario, async (t) => {
+    const { log, result, requests } = await simulate(t, 1, scenario);
+    assert.equal(result.mode, "basic");
+    assert.equal(requests.length, 1);
+    assert.equal(log.failure, code);
+    assert.ok(log.stage);
+    assert.doesNotMatch(JSON.stringify(log), /雪道|静粛性|dummy|offline/);
+  });
+}
+
+for (const [scenario, code] of Object.entries({
+  snow: "UNSUPPORTED_CONTEXT_snow",
+  claim: "UNVERIFIED_CLAIM",
+  wrongSeats: "SEATS",
+  mismatch: "SEATS",
+  none: "SEATS",
+})) {
+  test("omit ungrounded text without retry: " + scenario, async (t) => {
+    const { result, log, requests } = await simulate(t, 1, scenario);
+    assert.equal(requests.length, 1);
+    assert.equal(log.omissions[0].code, code);
+    assert.doesNotMatch(JSON.stringify(result), /99[人名]|雪道|静粛性は最高/);
+    assert.equal(result.mode, scenario === "none" ? "basic" : "ai");
+    assert.equal(
+      result.recommendations.length,
+      ["none", "mismatch"].includes(scenario) ? 5 : 4,
+    );
+    if (scenario === "mismatch")
+      assert.equal(
+        result.recommendations[0].reason,
+        "まずは実車をご覧ください。",
+      );
+    if (scenario === "none") assert.equal(log.failure, "EMPTY_REASON");
+  });
+}

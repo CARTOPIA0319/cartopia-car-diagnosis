@@ -1,4 +1,4 @@
-import { recommend, render } from "../_lib/diagnosisEngine.js";
+import { recommend, render, recordFailure } from "../_lib/diagnosisEngine.js";
 import inventory from "../../../data/inventory.json" with { type: "json" };
 import { randomUUID, createHash } from "node:crypto";
 import { diagnosisRows as cars, match } from "../_lib/vehicleMatcher.js";
@@ -7,7 +7,7 @@ import { settings, authenticate, reserve } from "../_lib/diagnosisBudget.js";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const revision =
-  "mlit-" +
+  "mlit-prose1-" +
   createHash("sha256")
     .update(JSON.stringify([cars, inventory.updatedAt, settings({}).model]))
     .digest("hex")
@@ -82,7 +82,8 @@ export async function POST(request) {
     if (ticket.status === "ok") {
       try {
         response = await recommend(answers, baseline, config, meter);
-      } catch {
+      } catch (error) {
+        recordFailure(meter, error);
         meter.status = "advisor_failed";
       }
     }
