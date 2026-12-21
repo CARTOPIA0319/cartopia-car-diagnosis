@@ -147,11 +147,11 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       settled.push(cmd);
       return Response.json({ result: 1 });
     }
-    assert.equal(url, "https://api.openai.com/v1/chat/completions");
+    assert.equal(url, "https://api.openai.com/v1/responses");
     const req = JSON.parse(opts.body);
     requests.push(req);
     if (scenario === "timeout") throw new Error("offline");
-    const data = JSON.parse(req.messages[1].content);
+    const data = JSON.parse(req.input);
     const picks = Array.from({ length: 5 }, (_, id) => ({
       id: scenario === "invalid" ? 999 : id,
       variant: 0,
@@ -160,9 +160,9 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       detail: id,
       check: id,
       future: 0,
-      model: "偽車種",
-      reason: "静粛性は最高",
-      seats: 99,
+      plan: "",
+      scene: "",
+      against: null,
     }));
     const analyzing = scenario === "profile" || scenario === "electric";
     const profile = analyzing
@@ -201,10 +201,40 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       picks[1].plan = "{0}には静粛性が最高です？";
       picks[2].plan = "{0}と{1}を両立するには、どんな場面を優先しますか？";
     }
-    const value = data.options ? { picks } : profile;
+    const value = data.options
+      ? { picks }
+      : {
+          family: "",
+          lifestyle: "",
+          replacement: "",
+          notes: "",
+          priorities: [],
+          ...profile,
+          focus: [profile.focus].flat(),
+        };
+    if (scenario === "extra")
+      Object.assign(picks[0], {
+        model: "偽車種",
+        reason: "静粛性は最高",
+        seats: 99,
+      });
+    assert.equal(req.text.format.strict, true);
+    assert.equal(req.reasoning.effort, "medium");
     return Response.json({
-      usage: { prompt_tokens: 100, completion_tokens: 50 },
-      choices: [{ message: { content: JSON.stringify(value) } }],
+      status: scenario === "partial" ? "incomplete" : "completed",
+      usage: {
+        input_tokens: 100,
+        output_tokens: 50,
+        output_tokens_details: { reasoning_tokens: 20 },
+      },
+      output: [
+        { type: "reasoning" },
+        {
+          type: "message",
+          role: "assistant",
+          content: [{ type: "output_text", text: JSON.stringify(value) }],
+        },
+      ],
     });
   });
   const response = await POST({
@@ -225,10 +255,10 @@ for (const mode of [1, 2])
     assert.equal(requests.length, mode);
     assert.ok(requests.every((r) => !r.tools));
     assert.equal(
-      JSON.parse(requests.at(-1).messages[1].content).options.length,
+      JSON.parse(requests.at(-1).input).options.length,
       match(four).candidates.length,
     );
-    assert.equal(log.nanoUSD, 120000 * mode);
+    assert.equal(log.nanoUSD, 35000 * mode);
     assert.equal(settled.length, 1);
     assert.doesNotMatch(JSON.stringify(result), /偽車種|静粛性は最高/);
     assert.ok(
@@ -393,9 +423,7 @@ for (const mode of [1, 2])
     };
     const { result, requests, log } = await simulate(t, mode, "ok", input);
     assert.equal(result.mode, "ai");
-    const { options, specs, details } = JSON.parse(
-      requests.at(-1).messages[1].content,
-    );
+    const { options, specs, details } = JSON.parse(requests.at(-1).input);
     assert.equal(options.length, report.models);
     assert.ok(
       options.every(
@@ -489,9 +517,7 @@ for (const scenario of ["profile", "electric"])
       const { result, requests } = await simulate(t, 2, scenario, input);
       assert.equal(result.mode, "ai");
       assert.equal(requests.length, 2);
-      const [analysis, ranking] = requests.map((r) =>
-        JSON.parse(r.messages[1].content),
-      );
+      const [analysis, ranking] = requests.map((r) => JSON.parse(r.input));
       assert.deepEqual(analysis, ranking.answers);
       assert.equal(ranking.profile.roles, "ノートは通勤用");
       const baseline = match(input),
@@ -523,7 +549,7 @@ test("budget affects only ordering and sends no raw inventory", async (t) => {
     otherRequest: "予算は150万円以内で週末の買い物",
   };
   const { result, requests } = await simulate(t, 2, "ok", input);
-  const sent = JSON.parse(requests.at(-1).messages[1].content);
+  const sent = JSON.parse(requests.at(-1).input);
   assert.equal(sent.budget, 150);
   assert.equal(
     sent.options.length,
@@ -534,4 +560,184 @@ test("budget affects only ordering and sends no raw inventory", async (t) => {
     /stockId|editUrl|bodyPrice|sourcePageUrl/,
   );
   assert.match(result.overview, /価格や在庫は別途/);
+});
+
+import { runSlot, trialPlan } from "./previewTrial.mjs";
+import { recommend } from "../app/api/_lib/diagnosisEngine.js";
+for (const scenario of ["extra", "partial"])
+  test("strict output fallback: " + scenario, async (t) => {
+    const r = await simulate(t, 1, scenario);
+    assert.equal(r.result.mode, "basic");
+    assert.equal(r.requests.length, 1);
+    assert.equal(r.log.reasoning, 20);
+    assert.equal(r.log.nanoUSD, 35000);
+  });
+test("Responses caps, refusal and unknown usage fail closed", async () => {
+  const baseline = match(four),
+    cfg = settings({});
+  for (const [input, output] of [
+    [60001, 1],
+    [10, 4097],
+    [1, 2],
+    [10, 1],
+  ]) {
+    const meter = { calls: 0 };
+    await assert.rejects(
+      recommend(four, baseline, cfg, meter, async () => ({
+        status: "completed",
+        usage: {
+          input_tokens: input,
+          output_tokens: output,
+          output_tokens_details: { reasoning_tokens: input === 1 ? 3 : 0 },
+        },
+        output: [
+          {
+            type: "message",
+            role: "assistant",
+            content: [{ type: "refusal" }],
+          },
+        ],
+      })),
+      input === 10 && output === 1 ? /REFUSAL/ : /USAGE/,
+    );
+    assert.equal(meter.calls, 1);
+  }
+  const m = { calls: 0 };
+  await assert.rejects(
+    recommend(
+      { ...four, otherRequest: "長".repeat(22000) },
+      baseline,
+      cfg,
+      m,
+      () => assert.fail(),
+    ),
+    /CAP/,
+  );
+  assert.equal(m.calls, 0);
+});
+test("preview requires trusted authorization, ledger and a fixed slot", async () => {
+  const deps = {
+    authorize: async () => true,
+    claim: async () => 0,
+    send: () => assert.fail(),
+  };
+  for (const env of ["production", "development", "local"])
+    await assert.rejects(runSlot(0, 1, deps, env), /LOCKED/);
+  await assert.rejects(runSlot(0, 1, {}, "preview"), /LOCKED/);
+  await assert.rejects(
+    runSlot(0, 1, { ...deps, authorize: async () => false }, "preview"),
+    /LOCKED/,
+  );
+  for (const [i, m] of [
+    [-1, 1],
+    [7, 1],
+    [0, 3],
+    [0.1, 2],
+  ])
+    await assert.rejects(runSlot(i, m, deps, "preview"), /SLOT/);
+  await assert.rejects(runSlot(0, 1, deps, "preview"), /BLOCKED/);
+});
+test("14 isolated fixtures keep all families; no tools, no retries, token costs include reasoning once", async () => {
+  const plan = trialPlan(),
+    claimed = new Set();
+  let spent = 0,
+    calls = 0;
+  const deps = {
+    authorize: async () => true,
+    claim: async (_, key, i, m) => {
+      const id = key + i + m;
+      if (claimed.has(id)) return 0;
+      claimed.add(id);
+      return 1;
+    },
+    send: async (c, b) => {
+      calls++;
+      assert.equal(b.model, c.model);
+      assert.equal(b.tools, undefined);
+      assert.equal(b.store, false);
+      assert.equal(b.text.format.strict, true);
+      assert.equal(b.prompt_cache_options.mode, "explicit");
+      const analysis = b.text.format.name === "analysis";
+      assert.equal(b.max_output_tokens, analysis ? 2048 : 4096);
+      const value = analysis
+        ? {
+            priorities: ["送迎"],
+            family: "家族",
+            lifestyle: "生活",
+            replacement: "買替",
+            roles: "役割",
+            notes: "要望",
+            focus: ["room"],
+          }
+        : {
+            picks: Array.from({ length: 5 }, (_, id) => ({
+              id,
+              variant: 0,
+              detail: null,
+              scene: "",
+              plan: "",
+              against: null,
+              score: 90 - id,
+              context: id,
+              check: id,
+              future: 0,
+            })),
+          };
+      return {
+        status: "completed",
+        usage: {
+          input_tokens: 100,
+          input_tokens_details: { cached_tokens: 10, cache_write_tokens: 10 },
+          output_tokens: 50,
+          output_tokens_details: { reasoning_tokens: 20 },
+        },
+        output: [
+          {
+            type: "message",
+            role: "assistant",
+            content: [{ type: "output_text", text: JSON.stringify(value) }],
+          },
+        ],
+      };
+    },
+  };
+  for (let i = 0; i < 7; i++) {
+    const [a, b] = await Promise.all(
+      [1, 2].map((m) => runSlot(i, m, deps, "preview")),
+    );
+    assert.deepEqual(a.input, b.input);
+    assert.equal(a.eligible, b.eligible);
+    for (const x of [a, b]) {
+      assert.equal(x.trace.at(-1).options.length, x.eligible);
+      assert.equal(x.meter.calls, x.mode);
+      assert.equal(x.meter.nanoUSD, 34350 * x.mode);
+      assert.equal(x.response.result.recommendations.length, 5);
+      spent += x.reserved;
+      for (const t of x.trace)
+        assert.ok(t.bound <= (t.name === "analysis" ? 8000 : 60000));
+    }
+  }
+  assert.equal(spent, plan.total);
+  assert.equal(calls, 21);
+  assert.ok(plan.yen < 100);
+  await assert.rejects(runSlot(0, 1, deps, "preview"), /BLOCKED/);
+});
+test("lost response consumes slot without retry", async () => {
+  let n = 0;
+  const r = await runSlot(
+    0,
+    2,
+    {
+      authorize: async () => true,
+      claim: async () => 1,
+      send: async () => {
+        n++;
+        throw Error("timeout");
+      },
+    },
+    "preview",
+  );
+  assert.equal(n, 1);
+  assert.equal(r.reserved, trialPlan().amounts[1]);
+  assert.equal(r.meter.uncertain, true);
 });

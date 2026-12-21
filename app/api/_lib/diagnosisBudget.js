@@ -1,5 +1,27 @@
 import { createHash, randomUUID } from "node:crypto";
 
+// Standard short-context rates, nano-USD/token. Never charge reasoning twice.
+const provider = Object.freeze({
+  model: "gpt-6-luna",
+  endpoint: "https://api.openai.com/v1/responses",
+  input: 100,
+  cached: 10,
+  write: 125,
+  output: 500,
+  inputCap: 60000,
+  analysisCap: 2048,
+  rankingCap: 4096,
+  effort: "medium",
+  cacheTTL: "30m",
+});
+export function quote(config, analysisInput = config.inputCap) {
+  const inputs = config.inputCap + (config.calls === 2 ? analysisInput : 0);
+  return (
+    inputs * Math.max(config.input, config.write, config.cached) +
+    (config.rankingCap + (config.calls === 2 ? config.analysisCap : 0)) *
+      config.output
+  );
+}
 // All monetary counters are integer nano-USD. Missing budget disables paid calls.
 export function settings(env = process.env) {
   function limit(key, factor = 1) {
@@ -11,13 +33,7 @@ export function settings(env = process.env) {
     userDay: limit("DIAGNOSIS_USER_DAY"),
     month: limit("DIAGNOSIS_MONTH_USD", 1e9),
     day: limit("DIAGNOSIS_DAY_USD", 1e9),
-    model: "gpt-4.1-mini",
-    input: 400,
-    cached: 100,
-    output: 1600,
-    inputCap: 60000,
-    analysisCap: 500,
-    rankingCap: 1250,
+    ...provider,
   };
 }
 const hash = (x) => createHash("sha256").update(x).digest("hex");
@@ -123,10 +139,7 @@ export async function reserve(user, input, revision, config) {
     "day:" + day,
     "month:" + month,
   ].map((k) => prefix + k);
-  const amount =
-    config.inputCap * config.input * config.calls +
-    (config.rankingCap + (config.calls === 2 ? config.analysisCap : 0)) *
-      config.output;
+  const amount = quote(config);
   const status = await redis(
     "EVAL",
     reserveLua,
