@@ -207,6 +207,14 @@ async function simulate(t, mode, scenario = "ok", input = four) {
         (scenario === "mixed" ? "静粛性は最高です。" : "実車で比べてください。");
     if (scenario === "priority") picks[0].reason = "EVを第一候補にしたいご希望に合います。";
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
+    if (scenario === "powerMismatch") {
+      const car = data.options.find(([, , , ids]) => data.specs[ids[0]][3] === "HV系");
+      const j = picks.findIndex((v) => v.id === car[0]);
+      if (j > 0) picks[j].id = picks[0].id;
+      picks[0].id = car[0];
+      picks[0].variant = 0;
+      picks[0].reason = "希望に沿うPHEVを軸にできます。給油と充電を使い分けます。";
+    }
     if (scenario === "measure")
       picks[0].reason = "全幅9999mmの車です。【未確認】です。実車で比べてください。";
     if (scenario === "wrongSeats") picks[0].reason = "定員は99人です";
@@ -1068,4 +1076,11 @@ test("Sienta step and cargo measurements respect seats, generation and drive", (
   assert.equal(five["3列目格納時の荷室幅"], undefined);
   assert.equal(seven["3列目格納時の荷室幅"], 1265);
   assert.equal(get("3BA-NCP175G", 6).乗り込み口地上高, undefined);
+});
+
+test("do not claim PHEV or charging for HV in a mixed family", async (t) => {
+  const { result, log } = await simulate(t, 1, "powerMismatch");
+  assert.equal(log.omissions[0].code, "POWER");
+  assert.equal(result.recommendations.length, 4);
+  assert.doesNotMatch(result.recommendations.map((x) => x.reason).join(""), /給油|充電|PHEV/);
 });
