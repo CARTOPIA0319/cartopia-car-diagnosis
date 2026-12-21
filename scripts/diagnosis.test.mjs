@@ -1054,3 +1054,18 @@ test("ignore unsupported measurements and preserve independent sentences", async
   assert.equal(log.omissions.length, 2);
   assert.equal(result.recommendations[0].reason, "実車で比べてください。");
 });
+
+test("Sienta step and cargo measurements respect seats, generation and drive", () => {
+  const get = (code, seats) => comparison(diagnosisRows.find(
+    (v) => v.code === code && v.seats === seats,
+  )).values;
+  const five = get("5BA-MXPC10G", 5);
+  const seven = get("6AA-MXPL10G", 7);
+  assert.equal(five.乗り込み口地上高, 330);
+  assert.equal(seven.乗り込み口地上高, 330);
+  assert.equal(five.後席使用時の荷室長, 840);
+  assert.equal(seven.後席使用時の荷室長, undefined);
+  assert.equal(five["3列目格納時の荷室幅"], undefined);
+  assert.equal(seven["3列目格納時の荷室幅"], 1265);
+  assert.equal(get("3BA-NCP175G", 6).乗り込み口地上高, undefined);
+});
