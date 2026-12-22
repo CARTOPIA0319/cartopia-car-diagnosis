@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-22T09:11:06.472Z",
+  "updatedAt": "2026-12-22T09:11:11.520Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261222091046098-l69rji67",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-22T09:10:48.281Z",
-    "finishedAt": "2026-12-22T09:11:06.472Z",
-    "durationSeconds": 18,
+    "finishedAt": "2026-12-22T09:11:11.520Z",
+    "durationSeconds": 23,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261222090807553-o7qr3vha",
       "phase": "details",
       "total": 64,
-      "completed": 48,
-      "remaining": 16,
+      "completed": 50,
+      "remaining": 14,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3296,7 +3296,7 @@
       "displacement": "1.0L",
       "bodyPrice": "227.5万円",
       "totalPrice": "232.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260912/H/70009023323026091200200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260912/H/70009023323026091200200.jpg?1797930669",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260912W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260912002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3323,7 +3323,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-22T01:57:21.786Z",
+      "updatedAt": "2026-12-22T09:11:11.520Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3343,8 +3343,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T09:08:17.295Z"
+      }
     },
     {
       "stockId": "0902332A30260910W001",
@@ -3363,7 +3362,7 @@
       "displacement": "2.8L",
       "bodyPrice": "383万円",
       "totalPrice": "388.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260910/H/70009023323026091000100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260910/H/70009023323026091000100.jpg?1797930669",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260910W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260910001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3390,7 +3389,7 @@
         "バン・トラック"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-22T01:57:21.786Z",
+      "updatedAt": "2026-12-22T09:11:11.520Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3410,8 +3409,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T09:08:17.295Z"
+      }
     },
     {
       "stockId": "0902332A30260824W004",
@@ -4487,78 +4485,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260912W002",
-          "title": "ルーミー カスタムＧ",
-          "description": "ルーミー カスタムＧ ４ＷＤ 純正９インチフルセグナビ 予約機能付両側パワースライドドア アダプティブクルーズコントロール バックカメラ Ｂｌｕｅｔｏｏｔｈ ワイパーデアイサー パーキングソナー ＨＤＭＩ 純正切削ＡＷ",
-          "carName": "ルーミー",
-          "gradeName": "カスタムＧ",
-          "gradeExtraInfo": "",
-          "classificationName": "M910A",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2025年",
-          "mileage": "0.5万K",
-          "color": "ＯＰパールホワイトＩＩＩ",
-          "inspection": "検2028年05月",
-          "displacement": "1.0L",
-          "bodyPrice": "227.5万円",
-          "totalPrice": "232.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260912/H/70009023323026091200200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260912W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260912W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260912W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260912W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260912W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260912W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260912002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260910W001",
-          "title": "レジアスエースバン スーパーＧＬ ダークプライムＩＩ",
-          "description": "レジアスエースバン スーパーＧＬ ダークプライムＩＩ ４ＷＤ 純正車高戻し／社外サスペンション車内積込み ベッドキット フローティングナビ フリップダウンモニター バックカメラ プリクラッシュセーフティ ハーフレザーシート ＥＴＣ ＡＣ１００Ｖ",
-          "carName": "レジアスエースバン",
-          "gradeName": "スーパーＧＬ ダークプライムＩＩ",
-          "gradeExtraInfo": "",
-          "classificationName": "GDH206V",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "6.4万K",
-          "color": "ホワイトパールクリスタルシャイン",
-          "inspection": "車検整備付",
-          "displacement": "2.8L",
-          "bodyPrice": "383万円",
-          "totalPrice": "388.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260910/H/70009023323026091000100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260910W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260910001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260824W004",
           "title": "レヴォーグ ＧＴ－Ｈ ＥＸ",
           "description": "レヴォーグ ＧＴ－Ｈ ＥＸ ４ＷＤ ターボ 純正ＥＧスターター＋スターターキーアップグレード パワーバックドア シートヒーター パワーシート 中古スタッドレスアルミ組付属 パドルシフト フルセグＴＶ バックカメラ サイドカメラ",
@@ -5179,7 +5105,7 @@
         "attempts": 0
       }
     ],
-    "completed": 48,
+    "completed": 50,
     "total": 64,
     "failed": []
   }
