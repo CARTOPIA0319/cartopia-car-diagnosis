@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-22T22:12:36.329Z",
+  "updatedAt": "2026-12-22T22:12:41.249Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261222221203877-tyosriq4",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-22T22:12:05.972Z",
-    "finishedAt": "2026-12-22T22:12:36.329Z",
-    "durationSeconds": 30,
+    "finishedAt": "2026-12-22T22:12:41.249Z",
+    "durationSeconds": 35,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261222220849205-19vlp45i",
       "phase": "details",
       "total": 66,
-      "completed": 58,
-      "remaining": 8,
+      "completed": 60,
+      "remaining": 6,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3954,7 +3954,7 @@
     },
     {
       "stockId": "0902332A30261215W001",
-      "title": "アウトランダーＰＨＥＶ",
+      "title": "アウトランダーＰＨＥＶ Ｐ",
       "description": "アウトランダーＰＨＥＶ",
       "carName": "アウトランダーＰＨＥＶ",
       "gradeName": "Ｐ",
@@ -3962,14 +3962,14 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "三菱",
       "seatCapacity": 7,
-      "year": "2022年",
+      "year": "2026年",
       "mileage": "4.1万K",
-      "color": "2022年",
+      "color": "ブラックマイカ",
       "inspection": "00330002",
       "displacement": "2022cc",
       "bodyPrice": "351.7万円",
       "totalPrice": "359.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797977339",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797977559",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4009,7 +4009,7 @@
           "351.7万円"
         ]
       },
-      "updatedAt": "2026-12-22T17:01:05.475Z",
+      "updatedAt": "2026-12-22T22:12:41.249Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4029,12 +4029,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T22:08:59.746Z"
+      }
     },
     {
       "stockId": "0902332A30261116W001",
-      "title": "タント",
+      "title": "タント Ｌ ＳＡＩＩＩ",
       "description": "タント",
       "carName": "タント",
       "gradeName": "Ｌ ＳＡＩＩＩ",
@@ -4044,12 +4043,12 @@
       "seatCapacity": 1,
       "year": "2017年",
       "mileage": "5.4万K",
-      "color": "2017年",
+      "color": "ブラックマイカメタリック",
       "inspection": "2028",
       "displacement": "2017cc",
       "bodyPrice": "95.6万円",
       "totalPrice": "98.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1797977339",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1797977559",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4087,7 +4086,7 @@
           "95.6万円"
         ]
       },
-      "updatedAt": "2026-12-22T17:01:05.475Z",
+      "updatedAt": "2026-12-22T22:12:41.249Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4107,8 +4106,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T22:08:59.746Z"
+      }
     },
     {
       "stockId": "0902332A30261112W005",
@@ -4621,104 +4619,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261215W001",
-          "title": "アウトランダーＰＨＥＶ",
-          "description": "アウトランダーＰＨＥＶ",
-          "carName": "アウトランダーＰＨＥＶ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "4.1万K",
-          "color": "2022年",
-          "inspection": "",
-          "displacement": "2022cc",
-          "bodyPrice": "351.7万円",
-          "totalPrice": "359.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797977339",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "359.2万円",
-              "351.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261116W001",
-          "title": "タント",
-          "description": "タント",
-          "carName": "タント",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2017年",
-          "mileage": "5.4万K",
-          "color": "2017年",
-          "inspection": "",
-          "displacement": "2017cc",
-          "bodyPrice": "95.6万円",
-          "totalPrice": "98.8万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1797977339",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "98.8万円",
-              "95.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261112W005",
           "title": "クラウンハイブリッド",
           "description": "クラウンハイブリッド",
@@ -5012,7 +4912,7 @@
         "attempts": 0
       }
     ],
-    "completed": 58,
+    "completed": 60,
     "total": 66,
     "failed": []
   }
