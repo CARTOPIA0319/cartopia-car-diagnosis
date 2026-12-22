@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-22T01:58:01.324Z",
+  "updatedAt": "2026-12-22T01:58:14.944Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261222015730134-oz3c1uma",
+    "runId": "20261222015809562-av3qqcrb",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-22T01:57:32.269Z",
-    "finishedAt": "2026-12-22T01:58:01.324Z",
-    "durationSeconds": 29,
+    "startedAt": "2026-12-22T01:58:11.538Z",
+    "finishedAt": "2026-12-22T01:58:14.944Z",
+    "durationSeconds": 3,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261222015430287-vh9j5a5v",
       "phase": "details",
       "total": 64,
-      "completed": 60,
-      "remaining": 4,
+      "completed": 62,
+      "remaining": 2,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -4125,7 +4125,7 @@
     },
     {
       "stockId": "0902332A30261112W003",
-      "title": "フィットハイブリッド",
+      "title": "フィットハイブリッド Ｆパッケージ",
       "description": "フィットハイブリッド",
       "carName": "フィットハイブリッド",
       "gradeName": "Ｆパッケージ",
@@ -4135,7 +4135,7 @@
       "seatCapacity": 1,
       "year": "2014年",
       "mileage": "5.6万K",
-      "color": "2014年",
+      "color": "アラバスターシルバーメタリック",
       "inspection": "2027",
       "displacement": "2014cc",
       "bodyPrice": "73.6万円",
@@ -4180,7 +4180,7 @@
           "73.6万円"
         ]
       },
-      "updatedAt": "2026-12-21T19:37:37.838Z",
+      "updatedAt": "2026-12-22T01:58:14.944Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4200,12 +4200,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T01:54:39.468Z"
+      }
     },
     {
       "stockId": "0902332A30261018W004",
-      "title": "ワゴンＲ",
+      "title": "ワゴンＲ ＦＸ－Ｅ",
       "description": "ワゴンＲ",
       "carName": "ワゴンＲ",
       "gradeName": "ＦＸ－Ｅ",
@@ -4215,12 +4214,12 @@
       "seatCapacity": 1,
       "year": "2014年",
       "mileage": "5.4万K",
-      "color": "2014年",
+      "color": "シルキーシルバーメタリック",
       "inspection": "00330002",
       "displacement": "2014cc",
       "bodyPrice": "48.3万円",
       "totalPrice": "52.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797904479",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797904692",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4258,7 +4257,7 @@
           "48.3万円"
         ]
       },
-      "updatedAt": "2026-12-21T19:37:37.838Z",
+      "updatedAt": "2026-12-22T01:58:14.944Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4278,8 +4277,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-22T01:54:39.468Z"
+      }
     },
     {
       "stockId": "0902332A30260803W001",
@@ -4472,104 +4470,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261112W003",
-          "title": "フィットハイブリッド",
-          "description": "フィットハイブリッド",
-          "carName": "フィットハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.6万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "73.6万円",
-          "totalPrice": "77.7万円",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111200300.jpg?1797904479",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W003&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W003&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "77.7万円",
-              "73.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261018W004",
-          "title": "ワゴンＲ",
-          "description": "ワゴンＲ",
-          "carName": "ワゴンＲ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2014年",
-          "mileage": "5.4万K",
-          "color": "2014年",
-          "inspection": "",
-          "displacement": "2014cc",
-          "bodyPrice": "48.3万円",
-          "totalPrice": "52.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797904479",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261018W004&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "52.3万円",
-              "48.3万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260803W001",
           "title": "ＸＶ",
           "description": "ＸＶ",
@@ -4667,7 +4567,7 @@
         "attempts": 0
       }
     ],
-    "completed": 60,
+    "completed": 62,
     "total": 64,
     "failed": []
   }
