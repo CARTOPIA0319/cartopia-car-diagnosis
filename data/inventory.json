@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-24T21:39:39.793Z",
+  "updatedAt": "2026-12-24T21:39:45.054Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261224213928168-vwcwys4y",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-24T21:39:29.954Z",
-    "finishedAt": "2026-12-24T21:39:39.793Z",
-    "durationSeconds": 10,
+    "finishedAt": "2026-12-24T21:39:45.054Z",
+    "durationSeconds": 15,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261224213839932-7f0wblth",
       "phase": "details",
       "total": 67,
-      "completed": 14,
-      "remaining": 53,
+      "completed": 16,
+      "remaining": 51,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -1032,7 +1032,7 @@
       "displacement": "660cc",
       "bodyPrice": "17.3万円",
       "totalPrice": "19.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261214/H/70009023323026121400100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261214/H/70009023323026121400100.jpg?1798148382",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261214W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261214001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1057,7 +1057,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-24T16:38:12.760Z",
+      "updatedAt": "2026-12-24T21:39:45.054Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1077,8 +1077,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-24T21:38:50.259Z"
+      }
     },
     {
       "stockId": "0902332A30261112W004",
@@ -1097,7 +1096,7 @@
       "displacement": "2.5L",
       "bodyPrice": "442.9万円",
       "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1798148382",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112004&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1126,7 +1125,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-24T16:38:12.760Z",
+      "updatedAt": "2026-12-24T21:39:45.054Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1146,8 +1145,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-24T21:38:50.259Z"
+      }
     },
     {
       "stockId": "0902332A30261029W003",
@@ -4751,78 +4749,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261214W001",
-          "title": "アルト Ｆ",
-          "description": "アルト Ｆ ４ＷＤ ５速マニュアル 現状渡し 買取車 走行点検（１００ｋｍ／ｈ）実施したのみ 外装サビあり 室内汚れあり",
-          "carName": "アルト",
-          "gradeName": "Ｆ",
-          "gradeExtraInfo": "",
-          "classificationName": "HA25S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2011年",
-          "mileage": "8.4万K",
-          "color": "エアブルーメタリック",
-          "inspection": "検2027年08月",
-          "displacement": "660cc",
-          "bodyPrice": "17.3万円",
-          "totalPrice": "19.8万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261214/H/70009023323026121400100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261214W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261214W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261214W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261214W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261214W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261214W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261214001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261112W004",
-          "title": "アルファードハイブリッド ＳＲ",
-          "description": "アルファードハイブリッド ＳＲ ４ＷＤ モデリスタフルエアロ モデリスタ２０インチアルミ パノラミックビューモニター ＪＢＬサウンド 純正ナビ フリップダウンモニター デジタルインナー アダプティブクルコン シートヒーター／クーラー",
-          "carName": "アルファードハイブリッド",
-          "gradeName": "ＳＲ",
-          "gradeExtraInfo": "",
-          "classificationName": "AYH30W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2019年",
-          "mileage": "2.9万K",
-          "color": "ＯＰホワイトパールクリスタルシャイン",
-          "inspection": "車検整備付",
-          "displacement": "2.5L",
-          "bodyPrice": "442.9万円",
-          "totalPrice": "451.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112004&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261029W003",
           "title": "エクストレイル ２０Ｘ",
           "description": "エクストレイル ２０Ｘ 切替式４ＷＤ 夏タイヤ新品組換え済み プロパイロット メーカーＯＰナビ パーキングアシスト デジタルインナーミラー 純正ドラレコ ＴＶキット パワーバックドア 純正１８インチ切削ＡＷ アラウンドビュー",
@@ -6788,7 +6714,7 @@
         "attempts": 0
       }
     ],
-    "completed": 14,
+    "completed": 16,
     "total": 67,
     "failed": []
   }
