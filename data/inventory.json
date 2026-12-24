@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-24T02:02:24.692Z",
+  "updatedAt": "2026-12-24T02:02:38.614Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261224020157816-1geliivd",
+    "runId": "20261224020233196-gadt77y5",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-24T02:01:59.707Z",
-    "finishedAt": "2026-12-24T02:02:24.692Z",
-    "durationSeconds": 25,
+    "startedAt": "2026-12-24T02:02:35.033Z",
+    "finishedAt": "2026-12-24T02:02:38.614Z",
+    "durationSeconds": 4,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261224015842651-bkjm5qy8",
       "phase": "details",
       "total": 67,
-      "completed": 60,
-      "remaining": 7,
+      "completed": 62,
+      "remaining": 5,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -4116,7 +4116,7 @@
     },
     {
       "stockId": "0902332A30261215W001",
-      "title": "アウトランダーＰＨＥＶ",
+      "title": "アウトランダーＰＨＥＶ Ｐ",
       "description": "アウトランダーＰＨＥＶ",
       "carName": "アウトランダーＰＨＥＶ",
       "gradeName": "Ｐ",
@@ -4124,14 +4124,14 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "三菱",
       "seatCapacity": 7,
-      "year": "2022年",
+      "year": "2026年",
       "mileage": "4.1万K",
-      "color": "2022年",
+      "color": "ブラックマイカ",
       "inspection": "00330002",
       "displacement": "2022cc",
       "bodyPrice": "351.7万円",
       "totalPrice": "359.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1798077531",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1798077756",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4171,7 +4171,7 @@
           "351.7万円"
         ]
       },
-      "updatedAt": "2026-12-23T21:42:31.508Z",
+      "updatedAt": "2026-12-24T02:02:38.614Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4191,12 +4191,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-24T01:58:51.798Z"
+      }
     },
     {
       "stockId": "0902332A30261112W005",
-      "title": "クラウンハイブリッド",
+      "title": "クラウンハイブリッド Ｇ Ｆｏｕｒ",
       "description": "クラウンハイブリッド",
       "carName": "クラウンハイブリッド",
       "gradeName": "Ｇ Ｆｏｕｒ",
@@ -4206,12 +4205,12 @@
       "seatCapacity": 1,
       "year": "2018年",
       "mileage": "3.9万K",
-      "color": "2018年",
+      "color": "カタログカラー ホワイトパールクリスタルシャイン｜10 ダークレッドマイカメタリック｜37 紅リッチレッドクリスタルシャインガラスフレーク｜15 夜霞ボルドーマイカメタリック｜37 天空ピュアブルーメ",
       "inspection": "00330002",
       "displacement": "2018cc",
       "bodyPrice": "360.8万円",
       "totalPrice": "368.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798077531",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798077756",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W005&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4251,7 +4250,7 @@
           "360.8万円"
         ]
       },
-      "updatedAt": "2026-12-23T21:42:31.508Z",
+      "updatedAt": "2026-12-24T02:02:38.614Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4271,8 +4270,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-24T01:58:51.798Z"
+      }
     },
     {
       "stockId": "0902332A30261106W001",
@@ -4705,104 +4703,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261215W001",
-          "title": "アウトランダーＰＨＥＶ",
-          "description": "アウトランダーＰＨＥＶ",
-          "carName": "アウトランダーＰＨＥＶ",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "4.1万K",
-          "color": "2022年",
-          "inspection": "",
-          "displacement": "2022cc",
-          "bodyPrice": "351.7万円",
-          "totalPrice": "359.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1798077531",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "359.2万円",
-              "351.7万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261112W005",
-          "title": "クラウンハイブリッド",
-          "description": "クラウンハイブリッド",
-          "carName": "クラウンハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2018年",
-          "mileage": "3.9万K",
-          "color": "2018年",
-          "inspection": "",
-          "displacement": "2018cc",
-          "bodyPrice": "360.8万円",
-          "totalPrice": "368.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798077531",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W005&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W005&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "368.2万円",
-              "360.8万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261106W001",
           "title": "フォレスター",
           "description": "フォレスター",
@@ -5047,7 +4947,7 @@
         "attempts": 0
       }
     ],
-    "completed": 60,
+    "completed": 62,
     "total": 67,
     "failed": []
   }
