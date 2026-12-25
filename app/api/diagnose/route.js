@@ -74,6 +74,7 @@ export async function POST(request) {
       status: "unavailable",
     }));
     meter.status = ticket.status;
+    if (ticket.local) meter.deduplication = "instance";
     if (ticket.status === "cached") return reply(ticket.response);
     if (ticket.status === "busy")
       return reply(

@@ -660,7 +660,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare2-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {

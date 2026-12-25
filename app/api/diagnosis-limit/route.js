@@ -13,7 +13,7 @@ export async function POST(request) {
   }
   const { userDay } = settings();
   return Response.json(
-    { ok: true, limit: userDay || null, remaining: null, unlimited: false },
+    { ok: true, limit: userDay || null, remaining: null, unlimited: !userDay },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

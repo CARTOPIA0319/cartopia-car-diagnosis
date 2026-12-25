@@ -11,6 +11,7 @@ import { POST } from "../app/api/diagnose/route.js";
 import {
   settings,
   reserveLua,
+  reserve,
   settleLua,
 } from "../app/api/_lib/diagnosisBudget.js";
 import inv from "../data/inventory.json" with { type: "json" };
@@ -108,7 +109,7 @@ test("family uniqueness, exclusion, unconfirmed door, determinism", () => {
     }).candidates.every((c) => c.slide === true),
   );
 });
-test("costs default off and no fixed daily quota", () => {
+test("no default monthly or daily quota", () => {
   assert.equal(settings({}).month, 0);
   assert.equal(settings({}).userDay, 0);
 });
@@ -128,6 +129,9 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     UPSTASH_REDIS_REST_URL: "https://store.invalid",
     UPSTASH_REDIS_REST_TOKEN: "mock",
   };
+  if (["dns", "unlimited", "ambiguous", "noStore"].includes(scenario))
+    delete process.env.DIAGNOSIS_MONTH_USD;
+  if (scenario === "noStore") delete process.env.UPSTASH_REDIS_REST_URL;
   t.mock.method(console, "info", (_, x) => logs.push(JSON.parse(x)));
   t.mock.method(globalThis, "fetch", async (url, opts) => {
     if (url === "https://api.line.me/oauth2/v2.1/verify")
@@ -138,6 +142,9 @@ async function simulate(t, mode, scenario = "ok", input = four) {
         sub: "U" + "1".repeat(32),
       });
     if (url === "https://store.invalid") {
+      if (scenario === "dns" || scenario === "meteredDns")
+        throw new TypeError("fetch failed", { cause: { code: "ENOTFOUND" } });
+      if (scenario === "ambiguous") throw new Error("timeout");
       const cmd = JSON.parse(opts.body);
       if (cmd[1] === reserveLua)
         return Response.json({
@@ -360,9 +367,9 @@ test("active coverage excludes cross-brand data and supports overlapping variant
     }).candidates.every((c) => ["EV", "PHEV", "HV系"].includes(c.power)),
   );
 });
-test("unconfigured billing cannot call the advisor", async (t) => {
+test("missing API key cannot call the advisor", async (t) => {
   const env = process.env;
-  process.env = { NEXT_PUBLIC_LIFF_ID: "123-unit", OPENAI_API_KEY: "mock" };
+  process.env = { NEXT_PUBLIC_LIFF_ID: "123-unit" };
   t.after(() => {
     process.env = env;
   });
@@ -1179,4 +1186,35 @@ test("a requested generation in a contrast cannot license a false generation", a
 test("do not turn fuel information into a customer request", async t => {
   const {result} = await simulate(t, 1, "unaskedFuel", {requiredSeats:4, otherRequest:"駐車枠が狭い"});
   assert.equal(result.recommendations[0].reason,"駐車枠を考えて選びました。");
+});
+
+for (const scenario of ["unlimited", "dns", "noStore", "meteredDns", "ambiguous"]) {
+  test("existing authentication and optional limits: " + scenario, async t => {
+    const r = await simulate(t, 1, scenario, { ...four, marker: scenario });
+    const paid = !["meteredDns", "ambiguous"].includes(scenario);
+    assert.equal(r.result.mode, paid ? "ai" : "basic");
+    assert.equal(r.requests.length, Number(paid));
+    if (scenario === "unlimited") assert.equal(r.settled[0][2], 2);
+    if (["dns", "noStore"].includes(scenario)) assert.equal(r.log.deduplication, "instance");
+  });
+}
+
+test("local fallback serializes one user and reuses only identical answers", async t => {
+  const env = process.env;
+  process.env = { OPENAI_API_KEY: "mock" };
+  t.after(() => { process.env = env; });
+  const claim = (user, input) => reserve(user, input, "v", settings());
+  const tickets = await Promise.all([claim("a", four), claim("a", four)]);
+  assert.deepEqual(tickets.map(t => t.status).sort(), ["busy", "ok"]);
+  assert.equal((await claim("a", {})).status, "busy");
+  const other = await claim("b", four);
+  assert.equal(other.status, "ok");
+  await other.finish(null);
+  assert.equal((await claim("b", four)).status, "busy");
+  const value = { result: { mode: "ai" } };
+  await tickets.find(t => t.status === "ok").finish(1, value);
+  assert.deepEqual(await claim("a", four), { status: "cached", response: value });
+  const next = await claim("a", {});
+  assert.equal(next.status, "ok");
+  await next.finish(null);
 });
