@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-25T01:58:24.078Z",
+  "updatedAt": "2026-12-25T01:58:44.617Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261225015751761-ds8dpj44",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-25T01:57:53.643Z",
-    "finishedAt": "2026-12-25T01:58:24.078Z",
-    "durationSeconds": 30,
+    "finishedAt": "2026-12-25T01:58:44.617Z",
+    "durationSeconds": 51,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261225015519791-5e5arj87",
       "phase": "details",
       "total": 67,
-      "completed": 46,
-      "remaining": 21,
+      "completed": 48,
+      "remaining": 19,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3158,7 +3158,7 @@
       "displacement": "1.5L",
       "bodyPrice": "207.8万円",
       "totalPrice": "212.6万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg?1798163906",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260820W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260820001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3187,7 +3187,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-24T21:41:36.967Z",
+      "updatedAt": "2026-12-25T01:58:44.617Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3207,8 +3207,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T01:55:29.667Z"
+      }
     },
     {
       "stockId": "0902332A30260902W001",
@@ -3216,7 +3215,7 @@
       "description": "ヤリスクロス ハイブリッドＺ ４ＷＤ 中古スタットレス純正アルミ組付属 純正コネクトナビ フルセグＴＶ スマホ連携 パノラミックビューモニター 純正エンジンスターター ＥＴＣ２．０ ＬＥＤヘッドライト／フォグ ハーフレザーシート",
       "carName": "ヤリスクロス",
       "gradeName": "ハイブリッドＺ",
-      "gradeExtraInfo": "1",
+      "gradeExtraInfo": "ハイブリッドＺ",
       "classificationName": "MXPJ15",
       "makerName": "トヨタ",
       "seatCapacity": 1,
@@ -3258,28 +3257,27 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-24T21:41:36.967Z",
+      "updatedAt": "2026-12-25T01:58:44.617Z",
       "typeResult": {
         "status": 200,
         "success": true,
         "containsFatalError": false,
         "timeout": false,
-        "error": ""
+        "error": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR: motorgate.jp/car/edit/new: timeout"
       },
       "detailResult": {
         "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-        "attempts": 1,
+        "freshTypes": false,
+        "url": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260902W001",
+        "attempts": 2,
         "makerName": true,
-        "seatCapacity": true,
+        "seatCapacity": false,
         "gradeName": true,
-        "year": false,
+        "year": true,
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T01:55:29.667Z"
+      }
     },
     {
       "stockId": "0902332A30260723W003",
@@ -4719,78 +4717,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260820W001",
-          "title": "ヤリス ハイブリッドＺ",
-          "description": "ヤリス ハイブリッドＺ ４ＷＤ モデリスタアルミホイール 新品サマータイヤ組替済み スタットレスアルミ組付属 純正コネクトナビ ＴＶ バックカメラ ＬＥＤヘッドライト／フォグ 前席シートヒーター クルーズコントロール ＨＵＤ",
-          "carName": "ヤリス",
-          "gradeName": "ハイブリッドＺ",
-          "gradeExtraInfo": "",
-          "classificationName": "MXPH15",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "2.7万K",
-          "color": "ブラック",
-          "inspection": "検2027年10月",
-          "displacement": "1.5L",
-          "bodyPrice": "207.8万円",
-          "totalPrice": "212.6万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260820W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260820W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260820001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260902W001",
-          "title": "ヤリスクロス ハイブリッドＺ",
-          "description": "ヤリスクロス ハイブリッドＺ ４ＷＤ 中古スタットレス純正アルミ組付属 純正コネクトナビ フルセグＴＶ スマホ連携 パノラミックビューモニター 純正エンジンスターター ＥＴＣ２．０ ＬＥＤヘッドライト／フォグ ハーフレザーシート",
-          "carName": "ヤリスクロス",
-          "gradeName": "ハイブリッドＺ",
-          "gradeExtraInfo": "",
-          "classificationName": "MXPJ15",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "5.4万K",
-          "color": "ホワイトパールクリスタルシャイン",
-          "inspection": "車検整備付",
-          "displacement": "1.5L",
-          "bodyPrice": "272万円",
-          "totalPrice": "278.7万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260902W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260902W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260902001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260723W003",
           "title": "ルークス ハイウェイスター Ｇターボ",
           "description": "ルークス ハイウェイスター Ｇターボ ４ＷＤ ハイブリッド オプションツートンカラー エマージェンシーブレーキ ナビ Ｂｌｕｅｔｏｏｔｈ アラウンドビューモニター 純正エンジンスターター ＬＥＤヘッドライト／フォグ 前席シートヒーター",
@@ -5604,7 +5530,7 @@
         "attempts": 0
       }
     ],
-    "completed": 46,
+    "completed": 48,
     "total": 67,
     "failed": []
   }
