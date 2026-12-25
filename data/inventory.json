@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-25T16:44:51.678Z",
+  "updatedAt": "2026-12-25T16:44:56.005Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261225164446764-d3o3jn9m",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-25T16:44:48.533Z",
-    "finishedAt": "2026-12-25T16:44:51.678Z",
-    "durationSeconds": 3,
+    "finishedAt": "2026-12-25T16:44:56.005Z",
+    "durationSeconds": 7,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261225164055528-59z93umf",
       "phase": "details",
       "total": 68,
-      "completed": 62,
-      "remaining": 6,
+      "completed": 64,
+      "remaining": 4,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -4259,7 +4259,7 @@
     },
     {
       "stockId": "0902332A30261112W005",
-      "title": "クラウンハイブリッド",
+      "title": "クラウンハイブリッド Ｇ Ｆｏｕｒ",
       "description": "クラウンハイブリッド",
       "carName": "クラウンハイブリッド",
       "gradeName": "Ｇ Ｆｏｕｒ",
@@ -4269,12 +4269,12 @@
       "seatCapacity": 1,
       "year": "2018年",
       "mileage": "3.9万K",
-      "color": "2018年",
+      "color": "カタログカラー ホワイトパールクリスタルシャイン｜10 ダークレッドマイカメタリック｜37 紅リッチレッドクリスタルシャインガラスフレーク｜15 夜霞ボルドーマイカメタリック｜37 天空ピュアブルーメ",
       "inspection": "00330002",
       "displacement": "2018cc",
       "bodyPrice": "360.8万円",
       "totalPrice": "368.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798216865",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798217093",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W005&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4314,7 +4314,7 @@
           "360.8万円"
         ]
       },
-      "updatedAt": "2026-12-25T09:15:19.867Z",
+      "updatedAt": "2026-12-25T16:44:56.005Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4334,12 +4334,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T16:41:05.358Z"
+      }
     },
     {
       "stockId": "0902332A30261106W001",
-      "title": "フォレスター",
+      "title": "フォレスター Ｓ－リミテッド",
       "description": "フォレスター",
       "carName": "フォレスター",
       "gradeName": "Ｓ－リミテッド",
@@ -4349,12 +4348,12 @@
       "seatCapacity": 1,
       "year": "2015年",
       "mileage": "6.5万K",
-      "color": "2015年",
+      "color": "パールホワイト",
       "inspection": "00330002",
       "displacement": "2015cc",
       "bodyPrice": "130.5万円",
       "totalPrice": "138.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261106/H/70009023323026110600100.jpg?1798216865",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261106/H/70009023323026110600100.jpg?1798217093",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261106W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4396,7 +4395,7 @@
           "130.5万円"
         ]
       },
-      "updatedAt": "2026-12-25T09:15:19.867Z",
+      "updatedAt": "2026-12-25T16:44:56.005Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4416,8 +4415,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T16:41:05.358Z"
+      }
     },
     {
       "stockId": "0902332A30261112W003",
@@ -4768,104 +4766,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261112W005",
-          "title": "クラウンハイブリッド",
-          "description": "クラウンハイブリッド",
-          "carName": "クラウンハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2018年",
-          "mileage": "3.9万K",
-          "color": "2018年",
-          "inspection": "",
-          "displacement": "2018cc",
-          "bodyPrice": "360.8万円",
-          "totalPrice": "368.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798216865",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W005&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W005&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W005&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "368.2万円",
-              "360.8万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261106W001",
-          "title": "フォレスター",
-          "description": "フォレスター",
-          "carName": "フォレスター",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2015年",
-          "mileage": "6.5万K",
-          "color": "2015年",
-          "inspection": "",
-          "displacement": "2015cc",
-          "bodyPrice": "130.5万円",
-          "totalPrice": "138.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261106/H/70009023323026110600100.jpg?1798216865",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261106W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261106W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261106W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261106W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261106W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "138.2万円",
-              "130.5万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261112W003",
           "title": "フィットハイブリッド",
           "description": "フィットハイブリッド",
@@ -5061,7 +4961,7 @@
         "attempts": 0
       }
     ],
-    "completed": 62,
+    "completed": 64,
     "total": 68,
     "failed": []
   }
