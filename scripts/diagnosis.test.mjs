@@ -167,6 +167,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       reason: "今回の暮らしに合わせた提案" + id + "です。",
       futureFit: "",
     }));
+    if (scenario === "audit") picks[0].reason = "山田太郎さんの通勤に合います。家族4人で買い物に使えます。";
     const analyzing = scenario === "profile" || scenario === "electric";
     const profile = analyzing
       ? {
@@ -299,6 +300,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     result: (await response.json()).result,
     status: response.status,
     requests,
+    logs,
     log: logs[0],
     settled,
   };
@@ -1217,4 +1219,74 @@ test("local fallback serializes one user and reuses only identical answers", asy
   const next = await claim("a", {});
   assert.equal(next.status, "ok");
   await next.finish(null);
+});
+
+import { logDiagnosis, redact } from "../app/api/_lib/diagnosisLog.js";
+
+function readSection(logs, name) {
+  const chunks = logs.filter(x => x.section === name);
+  if (chunks.length === 1) return chunks[0].data;
+  assert.ok(chunks.length && chunks.length === chunks[0].parts);
+  return JSON.parse(chunks.sort((a,b) => a.part-b.part).map(c => c.fragment).join(""));
+}
+test("correlate safe answers and AI output without altering the API", async t => {
+  const privateText = "山田太郎 東京都港区芝1丁目2番3号 ０９０－１２３４－５６７８ 太郎@example.com U" + "a".repeat(32);
+  const input = {
+    ...four, maximumPassengersLabel:"3〜4人", driverAges:["30〜39歳"], passengerAges:["5歳"],
+    household:{ ownedCars:[{mainDriver:"山田太郎",model:"フィット",bodyType:"普通車 コンパクトカー"}],
+      replacementReasonMemo:privateText, retainedCars:[], replacementReasons:["大きすぎる"] },
+    avoid:{ models:["BRZ"], manufacturerReason:privateText, modelReason:"故障" },
+    otherRequest:"夫婦で通勤。予算150万円。"+privateText,
+    answerSummary:[{label:"raw",value:"sk-SecretValue"}], arbitrary:"raw-secret",
+  };
+  const {logs, requests, result} = await simulate(t,1,"audit",input);
+  assert.equal(result.mode,"ai");
+  assert.match(result.recommendations[0].reason,/山田太郎/);
+  assert.equal(JSON.parse(requests[0].input).answers.otherRequest,input.otherRequest);
+  assert.doesNotMatch(JSON.stringify(logs),/山田|太郎|東京都|港区|芝1|090|０９０|1234|example|aaaaaaa|dummy|SecretValue|raw-secret|idToken|accessToken/);
+  assert.ok(logs.every(l => l.id === logs[0].id && l.at === logs[0].at));
+  const q=readSection(logs,"questions");
+  assert.equal(q.Q1.maximumPassengersLabel,"3〜4人");
+  assert.equal(q.Q2.ownedCars[0].model,"フィット");
+  assert.deepEqual(q.Q3.weightedPreferences,["4WD"]);
+  assert.deepEqual(q.Q4.models,["BRZ"]);
+  assert.match(q.Q5.otherRequest,/夫婦で通勤。予算150万円/);
+  const conditions=readSection(logs,"conditions");
+  assert.equal(conditions.must4,true);
+  assert.equal(conditions.budgetManYen,150);
+  assert.equal(conditions.aiCalled,true);
+  const recs=readSection(logs,"recommendations");
+  assert.deepEqual(recs.map(x=>x.model), result.recommendations.map(x=>x.model));
+  assert.match(recs[0].reason,/家族4人で買い物/);
+  assert.deepEqual(readSection(logs,"eligible"),JSON.parse(requests[0].input).options.map(c=>c[1]+" "+c[2]));
+  for (const [reason,group] of Object.entries(readSection(logs,"excludedVariants")))
+    assert.equal(Object.values(group).reduce((a,b)=>a+b,0),logs[0].exclusions[reason]);
+});
+test("no detail events before LINE verification", async t => {
+  const {logs}=await simulate(t,1,"wrong");
+  assert.equal(logs.length,1);
+  assert.equal(logs[0].calls,0);
+});
+test("sensitive identifiers, credentials and unsupported words never pass through", () => {
+  for(const raw of ["鈴木花子","さとうたろう","佐藤 太郎","090 1234 5678","北海道札幌市中央区南１条西２丁目","jane@example.com","Bearer Ab1C2","sk-proj-Secret","LINE ID: driver32","氏名：スズキ","https://example.org/ABC"]) {
+    assert.match(redact(raw),/非表示/);
+    assert.doesNotMatch(redact(raw),/鈴木|花子|さとう|たろう|佐藤|太郎|090|1234|北海道|札幌|中央区|jane|example|Ab1|Secret|driver|スズキ|ABC/);
+  }
+});
+test("reassemble a long cached result under the original diagnosis ID", t => {
+  const logs=[], id="a5b8df5f-c9ed-4576-a8f5-8de716c120d0";
+  t.mock.method(console,"info",(tag,x)=>{
+    logs.push(JSON.parse(x));
+  });
+  const text="子どもの送迎。".repeat(500)+"住所：東京都中央区";
+  logDiagnosis({id:"new",calls:0,status:"cached",nanoUSD:0},Date.now(),settings({}),
+    {answers:{otherRequest:text},baseline:{candidates:[]},rejected:{}},
+    {checks:{diagnosisId:id},result:{recommendations:[{rank:1,reason:text}]}});
+  assert.ok(logs.length>8);
+  assert.ok(logs.every(x=>x.id===id && x.requestId==="new" && Buffer.byteLength(JSON.stringify(x))<3700));
+  assert.equal(readSection(logs.reverse(),"recommendations")[0].reason,redact(text));
+  assert.doesNotMatch(JSON.stringify(logs),/東京都/);
+});
+test("logging failure must not prevent returning the diagnosis", () => {
+  assert.doesNotThrow(()=>logDiagnosis({},NaN,{},{}));
 });

@@ -1,3 +1,4 @@
+import { logDiagnosis } from "../_lib/diagnosisLog.js";
 import { recommend, render, recordFailure } from "../_lib/diagnosisEngine.js";
 import comparison from "../../../data/comparison.json" with { type: "json" };
 import inventory from "../../../data/inventory.json" with { type: "json" };
@@ -29,6 +30,7 @@ export async function POST(request) {
     nanoUSD: 0,
     uncertain: false,
   };
+  const audit = {};
   let ticket, response;
   try {
     const body = await request.json().catch(() => null);
@@ -58,7 +60,9 @@ export async function POST(request) {
         })),
       },
     };
-    const baseline = match(answers, {}, cars);
+    const baseline = match(answers, {}, cars, audit);
+    audit.answers = answers;
+    audit.baseline = baseline;
     meter.seats = input.requiredSeats;
     meter.families = baseline.candidates.length;
     meter.exclusions = baseline.reasons;
@@ -124,13 +128,7 @@ export async function POST(request) {
         .catch(() => {
           meter.settlement = "held";
         });
-    console.info(
-      "DIAGNOSE",
-      JSON.stringify({
-        ...meter,
-        estimatedUSD: meter.uncertain ? null : meter.nanoUSD / 1e9,
-        ms: Date.now() - start,
-      }),
-    );
+    logDiagnosis(meter, start, config, audit,
+      ticket?.status === "cached" ? ticket.response : response);
   }
 }
