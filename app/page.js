@@ -468,10 +468,10 @@ function RecommendationCard({ recommendation }) {
     <article className="recommendation-card">
       <div className="recommendation-top">
         <span className="rank-badge">
-          {recommendation.rank}位
+          {recommendation.score === null ? "候補" + recommendation.rank : recommendation.rank + "位"}
         </span>
         <span className="score-badge">
-          マッチ度 {recommendation.score}点
+          {recommendation.score === null ? "条件一致例" : `マッチ度 ${recommendation.score}点`}
         </span>
       </div>
 
@@ -545,8 +545,6 @@ export default function Home() {
   const [liffReady, setLiffReady] = useState(false);
   const [liffError, setLiffError] = useState("");
   const [loadingStep, setLoadingStep] = useState(0);
-  const [remainingDiagnoses, setRemainingDiagnoses] =
-    useState(null);
   const [rateLimitError, setRateLimitError] = useState("");
 
   const requiredSeats =
@@ -606,7 +604,7 @@ export default function Home() {
         ) => ({
           ...recommendation,
           rank: index + 1,
-          score: numericScore,
+          score: diagnosis?.mode === "basic" ? null : numericScore,
         })
       );
   }, [diagnosis]);
@@ -660,7 +658,10 @@ export default function Home() {
         ...saved.form,
       });
 
-      if (saved.revision === "candidate-catalog-v5") {
+      if (
+        saved.revision === "candidate-catalog-v5" ||
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare2-)?[a-f0-9]{12}$/.test(saved.revision))
+      ) {
         setDiagnosis(saved.diagnosis);
       } else {
         setRestoreNotice(
@@ -1140,40 +1141,6 @@ export default function Home() {
     return { accessToken, idToken };
   }
 
-  async function updateDiagnosisLimit(
-    action,
-    authentication
-  ) {
-    const response = await fetch("/api/diagnosis-limit", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        action,
-        ...authentication,
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      const limitError = new Error(
-        data.error || "診断回数を確認できませんでした。"
-      );
-
-      limitError.status = response.status;
-      limitError.remaining = data.remaining;
-      throw limitError;
-    }
-
-    if (typeof data.remaining === "number") {
-      setRemainingDiagnoses(data.remaining);
-    }
-
-    return data;
-  }
-
   function makeWeightedPreferences() {
     return form.desiredConditions.map((label) => {
       const matchedOption =
@@ -1189,10 +1156,7 @@ export default function Home() {
   }
 
   function buildDiagnosisInput() {
-    const ownedCarsForDiagnosis =
-      form.purchasePlan === "乗り換え"
-        ? validOwnedCars
-        : [];
+    const ownedCarsForDiagnosis = form.hasOwnedCars === "yes" ? validOwnedCars : [];
 
     return {
       requiredSeats,
@@ -1267,7 +1231,6 @@ export default function Home() {
     }
 
     let authentication = null;
-    let diagnosisSlotConsumed = false;
 
     setError("");
     setRestoreNotice("");
@@ -1279,26 +1242,11 @@ export default function Home() {
 
     try {
       authentication = await getLiffAuthentication();
-
-      const limitResult = await updateDiagnosisLimit(
-        "consume",
-        authentication
-      );
-
-      diagnosisSlotConsumed = true;
-
-      if (typeof limitResult.remaining === "number") {
-        setRemainingDiagnoses(limitResult.remaining);
-      }
     } catch (caughtError) {
       setRateLimitError(
         caughtError.message ||
           "診断回数を確認できませんでした。"
       );
-
-      if (typeof caughtError.remaining === "number") {
-        setRemainingDiagnoses(caughtError.remaining);
-      }
 
       setLoading(false);
 
@@ -1325,6 +1273,7 @@ export default function Home() {
         },
         body: JSON.stringify({
           mode: "perfect",
+          ...authentication,
           diagnosisInput: buildDiagnosisInput(),
         }),
       });
@@ -1346,7 +1295,6 @@ export default function Home() {
       }
 
       setDiagnosis(data.result);
-      diagnosisSlotConsumed = false;
 
       try {
         window.localStorage.setItem(
@@ -1365,17 +1313,6 @@ export default function Home() {
         );
       }
     } catch (caughtError) {
-      if (diagnosisSlotConsumed && authentication) {
-        try {
-          await updateDiagnosisLimit(
-            "refund",
-            authentication
-          );
-        } catch {
-          // 元の診断エラーを優先する。
-        }
-      }
-
       setError(
         caughtError.message ||
           "診断を完了できませんでした。"
@@ -2123,15 +2060,7 @@ export default function Home() {
               className="diagnosis-submit-card"
             >
               <strong>回答内容から、候補車を選定</strong>
-              <p>AI診断は、1日に3回まで。</p>
-
-              {remainingDiagnoses !== null ? (
-                <div className="remaining-count">
-                  今日の残り診断回数：
-                  <strong>{remainingDiagnoses}回</strong>
-                </div>
-              ) : null}
-
+              <p>AIを利用できないときは無料の簡易診断を表示します。</p>
               {rateLimitError ? (
                 <div className="rate-limit-error">{rateLimitError}</div>
               ) : null}
@@ -2207,7 +2136,7 @@ export default function Home() {
         {diagnosis ? (
           <div className="result-stack">
             <section className="result-intro">
-              <strong>AI診断結果</strong>
+              <strong>{diagnosis.mode === "basic" ? "無料の簡易診断結果" : "AI診断結果"}</strong>
               <h2>
                 {rankedRecommendations.length > 0
                   ? `あなたに合う候補 ${rankedRecommendations.length}台`
@@ -2223,8 +2152,9 @@ export default function Home() {
                 </p>
               ) : (
                 <p className="result-note">
-                  マッチ度は希望との相性の目安です。
-                  仕様の正しさを保証する確率ではありません。
+                  {diagnosis.mode === "basic"
+                    ? "表示順はおすすめ順位ではありません。"
+                    : "マッチ度は希望との相性の目安です。仕様の正しさを保証する確率ではありません。"}
                 </p>
               )}
             </section>
@@ -2325,7 +2255,7 @@ export default function Home() {
         ) : null}
 
         <p className="small-note">
-          ※AIによる車種診断。実際の仕様・乗車定員・在庫状況は、最終的にスタッフが確認。
+          ※実際の仕様・乗車定員・在庫状況は、最終的にスタッフが確認。
         </p>
       </section>
 
