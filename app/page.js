@@ -398,134 +398,65 @@ function AdviceText({ text }) {
   );
 }
 
-function getSourceLinks(sources) {
-  if (!Array.isArray(sources)) return [];
+// Keep stored diagnostics compatible, but only show the car's name to customers.
+function customerModel(recommendation) {
+  if (typeof recommendation.displayModel === "string" && recommendation.displayModel.trim()) {
+    return recommendation.displayModel;
+  }
+  return String(recommendation.model ?? "")
+    .replace(/（[^（）]*(?:4WD|前輪駆動|後輪駆動|2WD)[^（）]*）$/, "");
+}
 
-  const seen = new Set();
-
-  return sources.flatMap((source) => {
-    try {
-      const url = new URL(source?.url);
-
-      if (
-        url.protocol !== "https:" ||
-        url.username ||
-        url.password ||
-        seen.has(url.href)
-      ) {
-        return [];
-      }
-
-      seen.add(url.href);
-
-      return [
-        {
-          url: url.href,
-          title:
-            typeof source.title === "string" &&
-            source.title.trim()
-              ? source.title
-              : "仕様の参照資料",
-          host: url.hostname,
-        },
-      ];
-    } catch {
-      return [];
-    }
-  });
+function VehiclePhoto({ maker, model }) {
+  const [photo, setPhoto] = useState(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    let active = true;
+    const controller = new AbortController();
+    setPhoto(null);
+    setFailed(false);
+    fetch("/api/vehicle-photo?" + new URLSearchParams({ maker, model }), {
+      signal: controller.signal,
+    }).then(r => r.ok ? r.json() : null)
+      .then(r => { if (active && r?.imageUrl) setPhoto(r.imageUrl); })
+      .catch(() => {});
+    return () => { active = false; controller.abort(); };
+  }, [maker, model]);
+  if (!photo || failed) return null;
+  return (
+    <figure className="vehicle-photo">
+      <img src={photo} alt={maker + " " + model} loading="lazy" onError={() => setFailed(true)} />
+      <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
+    </figure>
+  );
 }
 
 function RecommendationCard({ recommendation }) {
-  const sources = getSourceLinks(recommendation.sources);
-
-  let caution =
-    typeof recommendation.caution === "string"
-      ? recommendation.caution
-      : "";
-
-  const marker = "仕様の参照資料：";
-  const markerIndex = caution.lastIndexOf(marker);
-
-  if (markerIndex >= 0) {
-    const rawUrl = caution
-      .slice(markerIndex + marker.length)
-      .trim();
-
-    try {
-      if (
-        sources.some(
-          (source) => source.url === new URL(rawUrl).href
-        )
-      ) {
-        caution = caution.slice(0, markerIndex).trim();
-      }
-    } catch {
-      // 元の注意文を保持する。
-    }
-  }
-
+  const model = customerModel(recommendation);
+  const basic = recommendation.score === null;
   return (
     <article className="recommendation-card">
       <div className="recommendation-top">
         <span className="rank-badge">
-          {recommendation.score === null ? "候補" + recommendation.rank : recommendation.rank + "位"}
-        </span>
-        <span className="score-badge">
-          {recommendation.score === null ? "条件一致例" : `マッチ度 ${recommendation.score}点`}
+          {basic ? "候補" + recommendation.rank : recommendation.rank + "位"}
         </span>
       </div>
-
       <p className="maker-name">{recommendation.maker}</p>
-      <h3>{recommendation.model}</h3>
-
+      <h3>{model}</h3>
+      <VehiclePhoto maker={recommendation.maker} model={model} />
       <div className="tag-list">
-        <span>{recommendation.typeKey}</span>
-        {recommendation.maxSeats > 0 ? (
-          <span>
-            対象仕様：{recommendation.maxSeats}人乗り
-          </span>
-        ) : null}
+        {recommendation.typeKey ? <span>{recommendation.typeKey}</span> : null}
+        {recommendation.maxSeats > 0 ? <span>{recommendation.maxSeats}人乗り</span> : null}
+        {recommendation.driveLabel ? <span>{recommendation.driveLabel}</span> : null}
+        {recommendation.powerLabel ? <span>{recommendation.powerLabel}</span> : null}
       </div>
-
-      <h4>おすすめ理由</h4>
+      <h4>おすすめの理由</h4>
       <AdviceText text={recommendation.reason} />
-
       {recommendation.futureFit ? (
         <>
           <h4>これからの暮らし</h4>
           <AdviceText text={recommendation.futureFit} />
         </>
-      ) : null}
-
-      {caution ? (
-        <aside className="caution-box">
-          <strong>確認したい点</strong>
-          <AdviceText text={caution} />
-        </aside>
-      ) : null}
-
-      {sources.length > 0 ? (
-        <div className="source-list">
-          <h4>仕様の参照資料</h4>
-
-          {sources.map((source) => (
-            <a
-              key={source.url}
-              href={source.url}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {source.title}
-              <small>
-                {source.host} ／ 別画面で開く ↗
-              </small>
-            </a>
-          ))}
-
-          <p>
-            定員・装備は、表示した年式・グレードの情報です。
-          </p>
-        </div>
       ) : null}
     </article>
   );
@@ -660,7 +591,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare2-)?[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[23]-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {
@@ -2084,11 +2015,9 @@ export default function Home() {
               <span />
             </div>
 
-            <strong>カーとぴあが選定中</strong>
+            <strong>ぴったり診断中</strong>
             <h2>
-              条件を読み解きながら、
-              <br />
-              本当に合う車を探索中。
+              あなたに合う一台を選んでいます。
             </h2>
 
             <div className="loading-step-card">
@@ -2103,11 +2032,7 @@ export default function Home() {
             </div>
 
             <p className="loading-caption">
-              仕様資料の確認に時間がかかる場合があります。
-              <br />
-              この画面を開いたままお待ちください。
-              <br />
-              上の案内は診断方針で、実際の進捗を表すものではありません。
+              この画面を開いたまま、少しお待ちください。
             </p>
           </div>
         ) : null}
@@ -2136,7 +2061,7 @@ export default function Home() {
         {diagnosis ? (
           <div className="result-stack">
             <section className="result-intro">
-              <strong>{diagnosis.mode === "basic" ? "無料の簡易診断結果" : "AI診断結果"}</strong>
+              <strong>{diagnosis.mode === "basic" ? "条件から選んだ候補" : "ぴったり診断結果"}</strong>
               <h2>
                 {rankedRecommendations.length > 0
                   ? `あなたに合う候補 ${rankedRecommendations.length}台`
@@ -2146,17 +2071,9 @@ export default function Home() {
 
               {rankedRecommendations.length === 0 ? (
                 <p>
-                  条件を満たす車が存在しないと断定するものではありません。
-                  今回の診断で確認できた候補がないため、
-                  台数を埋めるためのおすすめは表示していません。
+                  条件を変更して再診断するか、スタッフにご相談ください。
                 </p>
-              ) : (
-                <p className="result-note">
-                  {diagnosis.mode === "basic"
-                    ? "表示順はおすすめ順位ではありません。"
-                    : "マッチ度は希望との相性の目安です。仕様の正しさを保証する確率ではありません。"}
-                </p>
-              )}
+              ) : null}
             </section>
 
             <div className="recommendation-list">
@@ -2255,18 +2172,18 @@ export default function Home() {
         ) : null}
 
         <p className="small-note">
-          ※実際の仕様・乗車定員・在庫状況は、最終的にスタッフが確認。
+          ※年式・グレードによって装備・定員・価格は異なります。
         </p>
+        {diagnosis ? <p className="small-note">車両情報は国土交通省・メーカーの公開情報を参照し加工しています。</p> : null}
       </section>
 
       <style jsx global>{`
         .advice-text p { margin: 0 0 0.9em; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.9; color: rgba(255,255,255,.86); font-size: 14px; }
         .advice-text p:last-child { margin-bottom: 0; }
         .advice-box > .advice-text, .result-intro > .advice-text { margin-top: 14px; }
-        .source-list { margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
-        .source-list a { display: block; margin-top: 8px; padding: 12px; border: 1px solid rgba(214,181,91,.4); border-radius: 10px; color: #efd477; overflow-wrap: anywhere; font-size: 14px; line-height: 1.6; text-underline-offset: 3px; }
-        .source-list small { display: block; color: rgba(255,255,255,.7); font-size: 11px; }
-        .source-list p, .result-intro .result-note { font-size: 12px; line-height: 1.7; color: rgba(255,255,255,.65); }
+        .vehicle-photo { margin: 8px 0 14px; }
+        .vehicle-photo img { display: block; width: 100%; max-height: 230px; object-fit: contain; aspect-ratio: 4/3; background: #fff; border-radius: 10px; }
+        .vehicle-photo figcaption { color: rgba(255,255,255,.58); text-align: right; font-size: 10px; margin-top: 5px; }
         .recommendation-card h3 { overflow-wrap: anywhere; line-height: 1.5; }
         .shell > .info-strip { margin-bottom: 16px; }
         a:focus-visible, button:focus-visible { outline: 3px solid #efd477; outline-offset: 3px; }
@@ -2456,3 +2373,4 @@ export default function Home() {
     </main>
   );
 }
+

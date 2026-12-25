@@ -9,7 +9,7 @@ import { settings, authenticate, reserve } from "../_lib/diagnosisBudget.js";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const revision =
-  "mlit-compare2-" +
+  "mlit-compare3-" +
   createHash("sha256")
     .update(JSON.stringify([cars, comparison, inventory.updatedAt, settings({}).model]))
     .digest("hex")
@@ -132,3 +132,4 @@ export async function POST(request) {
       ticket?.status === "cached" ? ticket.response : response);
   }
 }
+
