@@ -1250,7 +1250,7 @@ function stockHint(c, budget) {
     return "例は予算超";
   return period ? "期間内の予算例" : "同名の予算例";
 }
-export function match(input, profile = {}, rows = diagnosisRows) {
+export function match(input, profile = {}, rows = diagnosisRows, audit) {
   const avoid = input.avoid?.none ? {} : input.avoid || {};
   const wanted = input.desired || {};
   const want = strings(wanted.typeKeys).filter((t) => t !== "特にこだわらない");
@@ -1278,6 +1278,11 @@ export function match(input, profile = {}, rows = diagnosisRows) {
   const exclude = strings(avoid.manufacturers).map(makerOf).map(norm);
   const excludedModels = strings(avoid.models).map(norm);
   const preferred = strings(wanted.manufacturers).map(makerOf).map(norm);
+  if (audit) {
+    audit.required = { seatsAtLeast: input.requiredSeats, must4, mustSlide,
+      requiredPower: requiredPower ?? [], avoidSlide: banned.includes("スライドドア") };
+    audit.rejected = {};
+  }
   const reasons = {};
   const grouped = new Map();
   const budget = budgetFor(input);
@@ -1318,6 +1323,11 @@ export function match(input, profile = {}, rows = diagnosisRows) {
     const why = reject(c);
     if (why) {
       reasons[why] = (reasons[why] || 0) + 1;
+      if (audit) {
+        const group = audit.rejected[why] ??= {};
+        const model = c.maker + " " + c.model;
+        group[model] = (group[model] ?? 0) + 1;
+      }
       continue;
     }
     const typeKey = c.tags.find((t) => want.includes(t)) || c.tags[0];
