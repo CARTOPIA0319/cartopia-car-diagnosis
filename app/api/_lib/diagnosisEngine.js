@@ -39,9 +39,10 @@ const ranking =
   instructions +
   `候補は[id,メーカー,車種,仕様番号一覧]。specs[仕様番号]は[タイプ番号,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア,世代番号,在庫参考](nullは不明)。types[タイプ番号]が車体分類、eras[世代番号]は[世代,概算販売時期]（生産は生産期間のみ）。variantは各候補の一覧内の位置で、仕様番号ではない。profileがあれば全回答と照合して優先順位・家族・不満・役割分担を比較に反映。budgetは明示された購入予算(万円)。在庫参考は同名車の参考例で仕様一致や相場を示さない。条件が同程度なら期間内の予算例を優先、予算超の例だけに偏らせない。予算内と断定しない。車種を推薦し、仕様は一例とする。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。ユーザーごとに重要度を判断し、上位5車種と、文章の検証で欠けた場合に備えた次点1車種を選ぶ。picksは候補6車種以上で6件、未満なら全件。予備も独立した自然な理由を付け、「予備」「順位」「次点」や他の順位番号は書かない。idは候補の先頭の番号、variantはその候補内の0始まりの位置。先頭仕様なら0。選んだ仕様だけを根拠にする。scoreは相性の目安を0〜100の整数で降順。車種の重複禁止。
 factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。比較値がある場合、回答に即した違いを選び、例「【全幅】なので駐車枠の左右を…」のように【全幅】【全長】【室内高】【室内幅】【最小回転半径】【最大積載量】【WLTC】【JC08】【後席ステップ地上高】【乗り込み口地上高】【3列目格納時の荷室幅】【後席使用時の荷室長】から該当する記号だけを使う。プログラムが項目名・数値・単位を挿入する。数値や単位を自分で書かない。他車の値や別仕様の記号は禁止。記号は1文に1つ、順位を決めた違いに絞る。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
-reasonは車に詳しくないお客様に話す自然な日本語で、短い2文、合計65〜110字。車名と定員・駆動は見出しにある。選択したvariantの動力を必ず確認し、他の仕様を同じ車名だけで代用しない。まず生活の具体的な一場面に即して、今の悩みがどう変わるかを伝える。次に、別の上位候補との確認済みの違いと引き換えになる点を伝える。1位は何を優先して次点より上にしたか、2位以下はどんな場面なら逆にこちらを選ぶか。家族の年齢や残す車の分担を必要に応じて生かす。優劣が不明なら同等と伝え、実車での試し方を車ごとに変える。寸法などは決め手になる場合だけ、1台につき記号1つまで。回答の復唱・毎回の試乗勧告・数値の羅列・「仕様例」「提示情報」「比較候補」の反復を避ける。各文は独立して読めるようにする。世代名・席数は見出しに任せ、他車の定員や世代名は記載しない。席数の大小や動力の差を作らない。比較対象に上位車、次点などの曖昧な言葉は使わず、特定できる場合のみ車名を書く。1位に「上位車」という比較対象は存在しない。比較は同じ測定方式の値が両方にある場合に限る。「〜という記録」「仕様例」「資料で判断できない」「第一候補です」の繰り返しを避け、できることと選ぶ理由を平易に伝える。比較相手と同じ特徴だけでは推薦の決め手にしない。futureFitは将来について明記がある場合だけ補足、なければ空文字。
+買替時は残す車と替える車を区別し、残す車が担う用途を新車の選定理由にしない。首位の理由では現在の不満をどう緩和し、何を新しい車に任せるかを明確に。予算があれば購入総額を優先し、価格不明なら予算内とは言わず、購入費と維持費を区別した選び方を一度だけ伝える。似た候補は生活場面・重視点を先に分け、例えば同じスライドドアでも、乗降の段差と車内で子どもを手伝う姿勢は別の観点。実際の回答と資料にある点だけを使う。比較可能な差がなければ無理に勝敗をつけない。
+reasonは車に詳しくないお客様に話す自然な日本語で、短い2文、合計65〜110字。車名と定員・駆動は見出しにある。選択したvariantの動力を必ず確認し、他の仕様を同じ車名だけで代用しない。まず生活の具体的な一場面に即して、今の悩みがどう変わるかを伝える。次に、別の上位候補との確認済みの違いと引き換えになる点を伝える。1位は何を優先して次点より上にしたか、2位以下はどんな場面なら逆にこちらを選ぶか。家族の年齢や残す車の分担を必要に応じて生かす。差が確認できないときは同等とも断言しない。確認や試乗の勧めは共通欄に任せ、理由では書かない。寸法などは決め手になる場合だけ、1台につき記号1つまで。回答の復唱・毎回の試乗勧告・数値の羅列・「仕様例」「提示情報」「比較候補」の反復を避ける。各文は独立して読めるようにする。世代名・席数は見出しに任せ、他車の定員や世代名は記載しない。席数の大小や動力の差を作らない。比較対象に上位車、次点などの曖昧な言葉は使わず、特定できる場合のみ車名を書く。1位に「上位車」という比較対象は存在しない。比較は同じ測定方式の値が両方にある場合に限る。「〜という記録」「仕様例」「資料で判断できない」「第一候補です」の繰り返しを避け、できることと選ぶ理由を平易に伝える。比較相手と同じ特徴だけでは推薦の決め手にしない。futureFitは将来について明記がある場合だけ補足、なければ空文字。
 動力は必ず選択したvariantに従う。EVとPHEVの比較希望なら外部充電可能な両方から選び、給油も使えるPHEVと充電だけのEVを区別。HV系は外部充電を前提にしない。選んだ車の動力と別の動力を同じ文に混ぜない。
-比較希望を特定の車種や動力の優先希望に読み替えない。AIの推薦順位を利用者の希望として書かない。一般的な用途を足さない。走行距離だけから通勤や帰省を想定しない。回答にない生活環境・雪道・用途・家族事情を加えない。氏名や連絡先、URL、型式は書かない。未確認の装備、寸法、荷室、乗り心地、安全性、燃費、静粛性、航続距離、維持費、価格の優劣や予算内購入を断言しない。車種の一般知識で補わず、必要なら確認方法を書く。EVは外部充電、PHEVは充電と給油の使い分けまで。HV系から充電可否を推測しない。EVとPHEVを比較したい人にはその両方を優先して選び、同名のHV系を代用しない。`;
+比較希望を特定の車種や動力の優先希望に読み替えない。AIの推薦順位を利用者の希望として書かない。一般的な用途を足さない。走行距離だけから通勤や帰省を想定しない。回答にない生活環境・雪道・用途・家族事情を加えない。氏名や連絡先、URL、型式は書かない。未確認の装備、寸法、荷室、乗り心地、安全性、燃費、静粛性、航続距離、維持費、価格の優劣や予算内購入を断言しない。車種の一般知識で補わず、差がない車は同じ長所を言い換えて並べず、同じ仕様でも役立つ場面や選ぶ条件を変える。EVは外部充電、PHEVは充電と給油の使い分けまで。HV系から充電可否を推測しない。EVとPHEVを比較したい人にはその両方を優先して選び、同名のHV系を代用しない。`;
 const str = { type: "string" },
   int = { type: "integer" };
 const array = (items) => ({ type: "array", items });
@@ -238,7 +239,24 @@ function sentenceIssue(text, car, context, selected) {
   const statedSeats = compact.match(/(?:指定された|ご希望の|希望された)(\d+)人乗り/);
   if (statedSeats && !context.includes(statedSeats[1] + "人乗り"))
     return "UNSUPPORTED_CONTEXT_seats";
-  for (const [, generation] of compact.matchAll(/([A-Z]*[0-9]+)系/gi)) {
+  // A contrast with a requested, selected generation is not a claim about this car.
+  let ownGeneration = compact;
+  for (const peer of selected) {
+    if (!peer?.generation || peer.model === car.model ||
+        !context.includes(peer.generation + peer.model) ||
+        !/^[A-Z]*[0-9]+系$/i.test(peer.generation)) continue;
+    const contrast = new RegExp(peer.generation +
+      "(?=以外|に限らず|そのものではない|への希望|にこだわらな)", "g");
+    ownGeneration = ownGeneration.replace(contrast, "");
+    const reference = peer.generation + peer.model;
+    if (!car.model.includes(peer.model)) {
+      ownGeneration = ownGeneration.split(reference).map((part, i) =>
+        !i || /^(?:そのもの|希望|から車種|以外|と比べ)/.test(part)
+          ? part : reference + part,
+      ).join("");
+    }
+  }
+  for (const [, generation] of ownGeneration.matchAll(/([A-Z]*[0-9]+)系/gi)) {
     if (car.generation?.toUpperCase() !== generation.toUpperCase() + "系")
       return "GENERATION";
   }
@@ -249,6 +267,9 @@ function sentenceIssue(text, car, context, selected) {
     if (n !== car.seats) return "SEATS";
   }
   if (/https?:|[<>@]|\d{8}/i.test(text)) return "UNSAFE_TEXT";
+  if (!/燃費|燃料費|ガソリン代/.test(context) &&
+      /燃費(?:を重視|重視).{0,15}(?:希望|要望)/.test(compact))
+    return "UNSUPPORTED_CONTEXT_fuel";
   const priority = compact.match(
     /(PHEV|EV)を第一候補にしたい(?:という)?ご?希望/i,
   );
@@ -322,7 +343,7 @@ function sentenceIssue(text, car, context, selected) {
     ? own.replace(/給油を(?:やめたい|なくしたい)/g, "")
     : own;
   if (car.power === "EV" &&
-      /給油(?!を前提にしない|はできない|を使わない|には切り替えられない|で走行を続ける選択肢はない|も使う車ではない|を併用する車ではない)/.test(refuel))
+      /給油(?!不要|をなくしたい|をやめられる|が不要|の必要がない|へ切り替えられず|を前提にしない|はできない|を使わない|には切り替えられない|で走行を続ける選択肢はない|も使う車ではない|を併用する車ではない)/.test(refuel))
     return "POWER";
   return null;
 }
@@ -336,6 +357,8 @@ function checkPicks(picks, candidates, input, meter) {
   const ids = new Set(),
     reasons = new Set();
   const context = JSON.stringify(input).normalize("NFKC");
+  const comparing = /EVとPHEVを比較|PHEVとEVを比較/i.test(input.otherRequest ?? "");
+  let priceReminder = false;
   const selected = picks.map((p) => candidates[p.id]?.options?.[p.variant]);
   for (const [i, p] of picks.entries()) {
     // A sixth pick is only used when a preceding reason was fully removed.
@@ -354,10 +377,11 @@ function checkPicks(picks, candidates, input, meter) {
     if (p.score < 0 || p.score > 100) throw Error("SCORE");
     if (i && picks[i - 1].score < p.score) throw Error("ORDER");
     for (const field of ["reason", "futureFit"]) {
+      let kept = false;
       p[field] = (p[field].match(/[^。！？!?]+[。！？!?]*/gu) ?? [])
         .filter((sentence, index) => {
           const normalized = sentence.normalize("NFKC");
-          const mixedSeats = /[0-9]+(?:人|名)(?:定員|乗り)/.test(normalized) &&
+          const mixedSeats = /[0-9]+(?:人|名)(?:定員|乗り)|より定員は[0-9]+人/.test(normalized) &&
             selected.some((other) => other && other.seats !== car.seats &&
               other.model.length > 1 && !car.model.includes(other.model) &&
               normalized.includes(other.model.normalize("NFKC")));
@@ -365,7 +389,20 @@ function checkPicks(picks, candidates, input, meter) {
             : i === 0 && /上位車|上位の車/.test(sentence)
             ? "RANK"
             : sentenceIssue(normalized, car, context, selected);
-          if (!code) return true;
+          if (!code) {
+            // Never remove the only surviving sentence for style.
+            const reminder = /(?:総額|予算内).{0,35}確認/.test(normalized);
+            const filler = /車名(?:の好み|を基準|を選びたい|を変えること)|車種名だけで優劣/.test(normalized);
+            if (field === "reason" && kept && (filler || (reminder && priceReminder))) {
+              (meter.omissions ??= []).push({
+                position: i + 1, field, sentence: index + 1, code: "REPETITION",
+              });
+              return false;
+            }
+            kept = true;
+            if (reminder) priceReminder = true;
+            return true;
+          }
           (meter.omissions ??= []).push({
             position: i + 1,
             field,
@@ -374,7 +411,12 @@ function checkPicks(picks, candidates, input, meter) {
           });
           return false;
         })
-        .map((sentence) => expandFacts(sentence.normalize("NFKC"), car))
+        .map((sentence) => {
+          const expanded = expandFacts(sentence.normalize("NFKC"), car);
+          return comparing
+            ? expanded.replace(/(PHEV|EV)希望に沿います/g, "$1を比較できます")
+            : expanded;
+        })
         .join("")
         .trim();
     }
@@ -418,11 +460,9 @@ export function render(candidates, picks, input) {
         (c.doorScope === "model"
           ? "ドア形式は代表車の資料に基づきます。"
           : "") +
-        "同じ車名でも仕様が異なります。" +
         (c.variant && /\d/.test(c.variant)
           ? "資料の類別区分例 " + c.variant.split(/[,、]/)[0] + "。"
-          : "") +
-        "実車の型式・グレードと装備を確認してください。",
+          : ""),
       sources: [
         c.source, c.doorSource,
         info.url && info.url !== c.source.url
@@ -441,8 +481,9 @@ export function render(candidates, picks, input) {
         (ai
           ? "ご回答をもとに、生活に合う候補を比較しました。"
           : "無料の簡易診断です。確認できた条件に合う車種の一例です。AIによる個別評価は行っていません。") +
+        " 同じ車名でも仕様が異なるため、購入前に型式・グレードと装備をご確認ください。" +
         (budget
-          ? " ご予算は同名車の在庫例を参考にしています。ご希望の仕様の価格や在庫は別途ご確認ください。"
+          ? ` ご予算の${budget.ceiling}万円を目安に、諸費用を含む支払総額で比較しましょう。同名車の在庫例は参考で、ご希望の仕様の価格や在庫は別途確認が必要です。`
           : ""),
       recommendations,
       currentAdvice:

@@ -10,7 +10,7 @@ const provider = Object.freeze({
   output: 500,
   inputCap: 60000,
   analysisCap: 2048,
-  rankingCap: 12288,
+  rankingCap: 16384,
   effort: "medium",
   cacheTTL: "30m",
 });

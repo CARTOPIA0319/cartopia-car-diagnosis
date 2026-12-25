@@ -219,6 +219,8 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       picks[1].reason = "99人定員です。";
       picks.push({ ...picks[0], id: 5, score: 70, reason: "休日の使い方を優先した案です。" });
     }
+    if (scenario === "unaskedFuel")
+      picks[0].reason = "駐車枠を考えて選びました。燃費を重視して乗り換える希望に合います。";
     if (scenario === "wrongGeneration")
       picks[0].reason = "確認できる世代は999系です。ほかの条件を優先しました。";
     if (scenario === "capacity")
@@ -716,7 +718,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
       assert.equal(b.text.format.strict, true);
       assert.equal(b.prompt_cache_options.mode, "explicit");
       const analysis = b.text.format.name === "analysis";
-      assert.equal(b.max_output_tokens, analysis ? 2048 : 12288);
+      assert.equal(b.max_output_tokens, analysis ? 2048 : 16384);
       const value = analysis
         ? {
             priorities: ["送迎"],
@@ -1142,4 +1144,39 @@ test("a verified peer comparison cannot authorize an unsupported power claim", a
   assert.match(result.recommendations[0].reason, /PHEVと違って/);
   assert.doesNotMatch(result.recommendations[0].reason, /この車はPHEV/);
   assert.equal(log.omissions[0].code, "POWER");
+});
+
+test("new comparison facts apply only to verified codes", () => {
+  const metrics = code => comparison(diagnosisRows.find(v => v.code === code)).values;
+  for (const code of ["5BA-BB1A", "5BA-BB5A"]) {
+    assert.equal(metrics(code).室内高, 1400);
+    assert.equal(metrics(code).最小回転半径, undefined);
+  }
+  assert.equal(metrics("4BA-BB2A").室内高, undefined);
+  for (const code of ["3BD-S510J","3BD-S510U","3BD-DR16T"])
+    assert.equal(metrics(code).最大積載量, 350);
+});
+
+test("a requested generation in a contrast cannot license a false generation", async () => {
+  const input = {requiredSeats:4, otherRequest:"220系クラウン希望、4WD必須"};
+  const meter = {calls:0};
+  const {result} = await recommend(input, match(input), settings(1), meter, async (_, body) => {
+    const {options, specs, eras} = JSON.parse(body.input);
+    const crown = options.find(o => o[2] === "クラウン");
+    const variant = crown[3].findIndex(id => eras[specs[id][5]]?.[0] === "220系");
+    const picks = [crown,...options.filter(o => o!==crown).slice(0,4)].map(([id],i) => ({
+      id, variant:i ? 0 : variant, score:95-i, futureFit:"",
+      reason:i===1 ? "220系以外も候補にできます。この車は220系です。" : "選ぶ理由"+i+"です。購入総額は別途確認しましょう。",
+    }));
+    return {status:"completed",usage:{input_tokens:100,output_tokens:300},
+      output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify({picks})}]}]};
+  });
+  assert.equal(result.recommendations[1].reason,"220系以外も候補にできます。");
+  assert.equal(result.recommendations.filter(v=>v.reason.includes("購入総額")).length,1);
+  assert.equal(meter.calls,1);
+});
+
+test("do not turn fuel information into a customer request", async t => {
+  const {result} = await simulate(t, 1, "unaskedFuel", {requiredSeats:4, otherRequest:"駐車枠が狭い"});
+  assert.equal(result.recommendations[0].reason,"駐車枠を考えて選びました。");
 });
