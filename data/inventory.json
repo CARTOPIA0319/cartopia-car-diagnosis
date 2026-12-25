@@ -1,88 +1,88 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-15T03:52:49.030Z",
+  "updatedAt": "2026-12-25T09:15:29.037Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": true,
     "statusText": "全件更新完了",
-    "runId": "20261215035235261-tg399lns",
+    "runId": "20261225091509296-hwyr6se7",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-15T03:52:37.163Z",
-    "finishedAt": "2026-12-15T03:52:49.030Z",
-    "durationSeconds": 12,
+    "startedAt": "2026-12-25T09:15:11.917Z",
+    "finishedAt": "2026-12-25T09:15:29.037Z",
+    "durationSeconds": 17,
     "error": "",
     "timeout": false,
     "progress": {
-      "cycleId": "20261215034840982-tbs87m0q",
+      "cycleId": "20261225091107074-dhn7qzz9",
       "phase": "complete",
-      "total": 66,
-      "completed": 66,
+      "total": 68,
+      "completed": 68,
       "remaining": 0,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
-      "finishedAt": "2026-12-15T03:52:49.030Z"
+      "finishedAt": "2026-12-25T09:15:29.037Z"
     },
     "typeFailed": 1,
     "typeTimeout": 0
   },
   "counts": {
-    "publicVehicles": 54,
-    "savedVehicles": 12,
-    "vehicles": 66,
-    "publicFoundRows": 54
+    "publicVehicles": 57,
+    "savedVehicles": 11,
+    "vehicles": 68,
+    "publicFoundRows": 57
   },
   "checks": {
     "savedPages": [
       {
         "pageUrl": "https://motorgate.jp/stock/savelist",
-        "count": 12,
-        "newCount": 12,
-        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30260930W001,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W004,0902332A30261112W005,0902332A30261116W001,0902332A30261117W001,0902332A30261215W001,0902332A30261215W002"
+        "count": 11,
+        "newCount": 11,
+        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W005,0902332A30261215W001,0902332A30261215W002,0902332A30261222W001,0902332A30261222W002,0902332A30261225W001"
       },
       {
         "pageUrl": "https://motorgate.jp/stock/savelist/index/2",
-        "count": 12,
+        "count": 11,
         "newCount": 0,
-        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30260930W001,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W004,0902332A30261112W005,0902332A30261116W001,0902332A30261117W001,0902332A30261215W001,0902332A30261215W002"
+        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W005,0902332A30261215W001,0902332A30261215W002,0902332A30261222W001,0902332A30261222W002,0902332A30261225W001"
       }
     ],
     "typeResults": {
-      "success": 65,
+      "success": 67,
       "failed": 1,
       "timeout": 0
     },
     "gradeExtraInfo": {
-      "found": 66,
+      "found": 68,
       "missing": 0
     },
     "savedListFields": {
-      "total": 12,
-      "carNameFound": 12,
+      "total": 11,
+      "carNameFound": 11,
       "gradeNameFound": 0,
-      "yearFound": 12,
-      "displacementFound": 12,
-      "colorFound": 12,
-      "mileageFound": 11,
-      "bodyPriceFound": 11,
-      "totalPriceFound": 11,
-      "imageFound": 12
+      "yearFound": 11,
+      "displacementFound": 11,
+      "colorFound": 11,
+      "mileageFound": 10,
+      "bodyPriceFound": 10,
+      "totalPriceFound": 10,
+      "imageFound": 11
     },
     "savedDetailFields": {
-      "total": 12,
-      "gradeNameFound": 12,
+      "total": 11,
+      "gradeNameFound": 11,
       "gradeNameMissing": 0,
-      "yearFound": 12,
+      "yearFound": 11,
       "yearMissing": 0,
-      "colorFound": 12,
+      "colorFound": 11,
       "colorMissing": 0,
-      "mileageFound": 12,
+      "mileageFound": 11,
       "mileageMissing": 0,
-      "imageFound": 12,
+      "imageFound": 11,
       "imageMissing": 0,
-      "bodyPriceFound": 12,
-      "totalPriceFound": 11,
+      "bodyPriceFound": 11,
+      "totalPriceFound": 10,
       "detailFetchFailed": 0
     }
   },
@@ -104,7 +104,7 @@
       "displacement": "2.5L",
       "bodyPrice": "282.2万円",
       "totalPrice": "291.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261005/H/70009023323026100500300.jpg?1797306535",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261005/H/70009023323026100500300.jpg?1798189880",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261005W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261005003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -129,7 +129,7 @@
         "ステーションワゴン"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:48:58.408Z",
+      "updatedAt": "2026-12-25T09:11:25.152Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -168,7 +168,7 @@
       "displacement": "2.5L",
       "bodyPrice": "226万円",
       "totalPrice": "237.5万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260729/H/70009023323026072900200.jpg?1797306535",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260729/H/70009023323026072900200.jpg?1798189880",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260729W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260729002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -195,7 +195,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:48:58.408Z",
+      "updatedAt": "2026-12-25T09:11:25.152Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -234,7 +234,7 @@
       "displacement": "5.0L",
       "bodyPrice": "282.7万円",
       "totalPrice": "288.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700200.jpg?1797306541",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700200.jpg?1798189887",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261127002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -263,7 +263,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:03.720Z",
+      "updatedAt": "2026-12-25T09:11:30.463Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -302,7 +302,7 @@
       "displacement": "2.0L",
       "bodyPrice": "210.8万円",
       "totalPrice": "215.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700200.jpg?1797306541",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700200.jpg?1798189887",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261207W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261207002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -333,7 +333,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:03.720Z",
+      "updatedAt": "2026-12-25T09:11:30.463Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -372,7 +372,7 @@
       "displacement": "660cc",
       "bodyPrice": "101.4万円",
       "totalPrice": "104.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800100.jpg?1797306546",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800100.jpg?1798189893",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261018001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -397,7 +397,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:08.745Z",
+      "updatedAt": "2026-12-25T09:11:35.718Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -436,7 +436,7 @@
       "displacement": "660cc",
       "bodyPrice": "177万円",
       "totalPrice": "179.6万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261016/H/70009023323026101600200.jpg?1797306546",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261016/H/70009023323026101600200.jpg?1798189893",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261016W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261016002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -461,7 +461,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:08.745Z",
+      "updatedAt": "2026-12-25T09:11:35.718Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -500,7 +500,7 @@
       "displacement": "660cc",
       "bodyPrice": "68.2万円",
       "totalPrice": "72.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400500.jpg?1797306551",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400500.jpg?1798189898",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260824W005",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260824005&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -525,7 +525,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:14.191Z",
+      "updatedAt": "2026-12-25T09:11:40.654Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -564,7 +564,7 @@
       "displacement": "660cc",
       "bodyPrice": "228.4万円",
       "totalPrice": "232.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260731/H/70009023323026073100200.jpg?1797306551",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260731/H/70009023323026073100200.jpg?1798189898",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260731W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260731002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -593,7 +593,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:14.191Z",
+      "updatedAt": "2026-12-25T09:11:40.654Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -605,6 +605,72 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260731W002&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": false,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30261117W001",
+      "title": "Ｎ－ＢＯＸスラッシュ Ｇ・ターボＬインテリアカラーパッケージ",
+      "description": "Ｎ－ＢＯＸスラッシュ Ｇ・ターボＬインテリアカラーパッケージ ４ＷＤ 衝突軽減ブレーキ 革シート パドルシフト 純正８インチナビ バックカメラ ＥＴＣ クルーズコントロール 革巻コンビハンドル シートヒーター ＵＳＢポート 電動パーキングブレーキ 切替付パワステ",
+      "carName": "Ｎ－ＢＯＸスラッシュ",
+      "gradeName": "Ｇ・ターボＬインテリアカラーパッケージ",
+      "gradeExtraInfo": "1",
+      "classificationName": "JF2",
+      "makerName": "ホンダ",
+      "seatCapacity": 1,
+      "year": "2016年",
+      "mileage": "7.2万K",
+      "color": "ＯＰプレミアムホワイトパール",
+      "inspection": "検2027年10月",
+      "displacement": "660cc",
+      "bodyPrice": "99.6万円",
+      "totalPrice": "102.1万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261117/H/70009023323026111700100.jpg?1798189903",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261117W001",
+      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261117001&area_cd=11",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "軽自…",
+        "軽自動車",
+        "スタンダード",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
+      "typeKeys": [
+        "軽自…",
+        "軽自動車",
+        "スタンダード",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
+      "listResult": null,
+      "updatedAt": "2026-12-25T09:11:46.316Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -632,7 +698,7 @@
       "displacement": "660cc",
       "bodyPrice": "138.5万円",
       "totalPrice": "142.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261102/H/70009023323026110200100.jpg?1797306556",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261102/H/70009023323026110200100.jpg?1798189903",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261102W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261102001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -659,7 +725,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:19.145Z",
+      "updatedAt": "2026-12-25T09:11:46.316Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -698,7 +764,7 @@
       "displacement": "2.0L",
       "bodyPrice": "312.5万円",
       "totalPrice": "321.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260604/H/70009023323026060400100.jpg?1797306556",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260604/H/70009023323026060400100.jpg?1798189918",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260604W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260604001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -725,7 +791,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:19.145Z",
+      "updatedAt": "2026-12-25T09:12:00.961Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -764,7 +830,7 @@
       "displacement": "2.0L",
       "bodyPrice": "213.7万円",
       "totalPrice": "222.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500300.jpg?1797306571",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500300.jpg?1798189918",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261015W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261015003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -795,7 +861,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:33.802Z",
+      "updatedAt": "2026-12-25T09:12:00.961Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -834,7 +900,7 @@
       "displacement": "660cc",
       "bodyPrice": "125.3万円",
       "totalPrice": "129.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260421/H/70009023323026042100200.jpg?1797306571",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260421/H/70009023323026042100200.jpg?1798189923",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260421W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260421002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -861,7 +927,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:33.802Z",
+      "updatedAt": "2026-12-25T09:12:06.113Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -900,7 +966,7 @@
       "displacement": "660cc",
       "bodyPrice": "122.3万円",
       "totalPrice": "126.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260414/H/70009023323026041400200.jpg?1797306576",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260414/H/70009023323026041400200.jpg?1798189923",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260414W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260414002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -927,7 +993,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:38.904Z",
+      "updatedAt": "2026-12-25T09:12:06.114Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -952,7 +1018,7 @@
     {
       "stockId": "0902332A30261214W001",
       "title": "アルト Ｆ",
-      "description": "アルト Ｆ ４ＷＤ ５速マニュアル 現状渡し 買取車 整備なし 走行点検（１００ｋｍ／ｈ）実施したのみ 外装サビあり 室内汚れあり",
+      "description": "アルト Ｆ ４ＷＤ ５速マニュアル 現状渡し 買取車 走行点検（１００ｋｍ／ｈ）実施したのみ 外装サビあり 室内汚れあり",
       "carName": "アルト",
       "gradeName": "Ｆ",
       "gradeExtraInfo": "1",
@@ -966,7 +1032,7 @@
       "displacement": "660cc",
       "bodyPrice": "17.3万円",
       "totalPrice": "19.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261214/H/70009023323026121400100.jpg?1797306576",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261214/H/70009023323026121400100.jpg?1798189929",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261214W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261214001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -991,7 +1057,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:38.904Z",
+      "updatedAt": "2026-12-25T09:12:12.673Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1014,6 +1080,74 @@
       }
     },
     {
+      "stockId": "0902332A30261112W004",
+      "title": "アルファードハイブリッド ＳＲ",
+      "description": "アルファードハイブリッド ＳＲ ４ＷＤ モデリスタフルエアロ モデリスタ２０インチアルミ パノラミックビューモニター ＪＢＬサウンド 純正ナビ フリップダウンモニター デジタルインナー アダプティブクルコン シートヒーター／クーラー",
+      "carName": "アルファードハイブリッド",
+      "gradeName": "ＳＲ",
+      "gradeExtraInfo": "1",
+      "classificationName": "AYH30W",
+      "makerName": "トヨタ",
+      "seatCapacity": 1,
+      "year": "2019年",
+      "mileage": "2.9万K",
+      "color": "ＯＰホワイトパールクリスタルシャイン",
+      "inspection": "車検整備付",
+      "displacement": "2.5L",
+      "bodyPrice": "442.9万円",
+      "totalPrice": "451.2万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1798189929",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004",
+      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112004&area_cd=11",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "普通…",
+        "普通車",
+        "ミニバン",
+        "ステーションワゴン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "ミニバン",
+        "ステーションワゴン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "listResult": null,
+      "updatedAt": "2026-12-25T09:12:12.673Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": false,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
       "stockId": "0902332A30261029W003",
       "title": "エクストレイル ２０Ｘ",
       "description": "エクストレイル ２０Ｘ 切替式４ＷＤ 夏タイヤ新品組換え済み プロパイロット メーカーＯＰナビ パーキングアシスト デジタルインナーミラー 純正ドラレコ ＴＶキット パワーバックドア 純正１８インチ切削ＡＷ アラウンドビュー",
@@ -1030,7 +1164,7 @@
       "displacement": "2.0L",
       "bodyPrice": "157万円",
       "totalPrice": "162.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900300.jpg?1797306581",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900300.jpg?1798189935",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1055,7 +1189,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:43.947Z",
+      "updatedAt": "2026-12-25T09:12:17.741Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1094,7 +1228,7 @@
       "displacement": "660cc",
       "bodyPrice": "200.6万円",
       "totalPrice": "203.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900200.jpg?1797306581",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900200.jpg?1798189935",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1123,7 +1257,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:43.947Z",
+      "updatedAt": "2026-12-25T09:12:17.741Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1162,7 +1296,7 @@
       "displacement": "2.5L",
       "bodyPrice": "346.7万円",
       "totalPrice": "352.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900100.jpg?1797306586",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261029/H/70009023323026102900100.jpg?1798189940",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261029W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261029001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1189,7 +1323,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:49.320Z",
+      "updatedAt": "2026-12-25T09:12:22.576Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1228,7 +1362,7 @@
       "displacement": "1.2L",
       "bodyPrice": "205.9万円",
       "totalPrice": "212.1万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261105/H/70009023323026110500100.jpg?1797306586",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261105/H/70009023323026110500100.jpg?1798189940",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261105W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261105001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1257,7 +1391,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:49.320Z",
+      "updatedAt": "2026-12-25T09:12:22.576Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1296,7 +1430,7 @@
       "displacement": "1.2L",
       "bodyPrice": "188万円",
       "totalPrice": "194.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200100.jpg?1797306592",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200100.jpg?1798189954",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1325,7 +1459,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:54.646Z",
+      "updatedAt": "2026-12-25T09:12:36.568Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1364,7 +1498,7 @@
       "displacement": "2.4L",
       "bodyPrice": "35.1万円",
       "totalPrice": "39.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261211/H/70009023323026121100100.jpg?1797306592",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261211/H/70009023323026121100100.jpg?1798189954",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261211W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261211001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1391,7 +1525,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:49:54.646Z",
+      "updatedAt": "2026-12-25T09:12:36.568Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1430,7 +1564,7 @@
       "displacement": "2.0L",
       "bodyPrice": "309.5万円",
       "totalPrice": "318.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261020/H/70009023323026102000100.jpg?1797306606",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261020/H/70009023323026102000100.jpg?1798189959",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261020W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261020001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1461,7 +1595,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:09.507Z",
+      "updatedAt": "2026-12-25T09:12:41.748Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1500,7 +1634,7 @@
       "displacement": "660cc",
       "bodyPrice": "216.3万円",
       "totalPrice": "219.1万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261001/H/70009023323026100100100.jpg?1797306606",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261001/H/70009023323026100100100.jpg?1798189959",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261001W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261001001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1529,7 +1663,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:09.507Z",
+      "updatedAt": "2026-12-25T09:12:41.748Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1568,7 +1702,7 @@
       "displacement": "1.5L",
       "bodyPrice": "85.7万円",
       "totalPrice": "92.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900300.jpg?1797306612",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900300.jpg?1798189964",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260809W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260809003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1595,7 +1729,7 @@
         "ステーションワゴン"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:14.527Z",
+      "updatedAt": "2026-12-25T09:12:47.029Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1634,7 +1768,7 @@
       "displacement": "2.0L",
       "bodyPrice": "169.6万円",
       "totalPrice": "178.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261013/H/70009023323026101300300.jpg?1797306612",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261013/H/70009023323026101300300.jpg?1798189964",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261013W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261013003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1661,7 +1795,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:14.527Z",
+      "updatedAt": "2026-12-25T09:12:47.029Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1700,7 +1834,7 @@
       "displacement": "1.0L",
       "bodyPrice": "150.6万円",
       "totalPrice": "158.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg?1797306616",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg?1798189969",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260403W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260403001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1723,7 +1857,7 @@
         "コンパクトカー"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:19.445Z",
+      "updatedAt": "2026-12-25T09:12:52.276Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1735,6 +1869,70 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": false,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30261116W001",
+      "title": "タント Ｌ ＳＡＩＩＩ",
+      "description": "タント Ｌ ＳＡＩＩＩ ４ＷＤ 走行距離５万キロ台 防錆処理済み バックカメラ ディスプレイオーディオ Ｂｌｕｅｔｏｏｔｈ シートヒーター パワーモード スマートアシスト ステアリングスイッチ 後席ガラスシェード",
+      "carName": "タント",
+      "gradeName": "Ｌ ＳＡＩＩＩ",
+      "gradeExtraInfo": "1",
+      "classificationName": "LA610S",
+      "makerName": "ダイハツ",
+      "seatCapacity": 1,
+      "year": "2017年",
+      "mileage": "5.4万K",
+      "color": "ブラックマイカメタリック",
+      "inspection": "検2028年10月",
+      "displacement": "660cc",
+      "bodyPrice": "95.6万円",
+      "totalPrice": "98.8万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1798189969",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001",
+      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261116001&area_cd=11",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "軽自…",
+        "軽自動車",
+        "スライドドア",
+        "特にこだわりはない"
+      ],
+      "typeKeys": [
+        "軽自…",
+        "軽自動車",
+        "スライドドア",
+        "特にこだわりはない"
+      ],
+      "listResult": null,
+      "updatedAt": "2026-12-25T09:12:52.276Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -1762,7 +1960,7 @@
       "displacement": "2.2L",
       "bodyPrice": "381.2万円",
       "totalPrice": "387.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260319/H/70009023323026031900200.jpg?1797306616",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260319/H/70009023323026031900200.jpg?1798189975",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260319W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260319002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1787,7 +1985,7 @@
         "SUV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:19.446Z",
+      "updatedAt": "2026-12-25T09:12:57.832Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1826,7 +2024,7 @@
       "displacement": "660cc",
       "bodyPrice": "228.4万円",
       "totalPrice": "232.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200200.jpg?1797306622",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200200.jpg?1798189974",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261112002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1855,7 +2053,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:24.527Z",
+      "updatedAt": "2026-12-25T09:12:57.832Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1867,6 +2065,74 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W002&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": false,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30260930W001",
+      "title": "ハイエースバン スーパーＧＬ ダークプライムＩＩ",
+      "description": "ハイエースバン スーパーＧＬ ダークプライムＩＩ ４ＷＤ ディーゼルターボ 特別仕様車 ＴＲＤアクセサリーライト 両側電動スライドドア ナビ 全方位カメラ トヨタセーフティセンス オートハイビーム ハーフレザーシート ウッドコンビハンドル ＥＴＣ",
+      "carName": "ハイエースバン",
+      "gradeName": "スーパーＧＬ ダークプライムＩＩ",
+      "gradeExtraInfo": "1",
+      "classificationName": "GDH206V",
+      "makerName": "トヨタ",
+      "seatCapacity": 1,
+      "year": "2022年",
+      "mileage": "6.9万K",
+      "color": "ＯＰホワイトパールクリスタルシャイン",
+      "inspection": "車検整備付",
+      "displacement": "2.8L",
+      "bodyPrice": "397.1万円",
+      "totalPrice": "402.7万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260930/H/70009023323026093000100.jpg?1798189989",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260930W001",
+      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260930001&area_cd=11",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "普通…",
+        "普通車",
+        "ミニバン",
+        "ステーションワゴン",
+        "スポーティ",
+        "バン・トラック"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "ミニバン",
+        "ステーションワゴン",
+        "スポーティ",
+        "バン・トラック"
+      ],
+      "listResult": null,
+      "updatedAt": "2026-12-25T09:13:12.064Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -1894,7 +2160,7 @@
       "displacement": "2.8L",
       "bodyPrice": "371.8万円",
       "totalPrice": "377.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261005/H/70009023323026100500100.jpg?1797306622",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261005/H/70009023323026100500100.jpg?1798189989",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261005W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261005001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1923,7 +2189,7 @@
         "バン・トラック"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:24.527Z",
+      "updatedAt": "2026-12-25T09:13:12.064Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1962,7 +2228,7 @@
       "displacement": "2.7L",
       "bodyPrice": "448.4万円",
       "totalPrice": "458.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260827/H/70009023323026082700300.jpg?1797306627",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260827/H/70009023323026082700300.jpg?1798189994",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260827W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260827003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1989,7 +2255,7 @@
         "バン・トラック"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:29.495Z",
+      "updatedAt": "2026-12-25T09:13:16.683Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2028,7 +2294,7 @@
       "displacement": "660cc",
       "bodyPrice": "148.5万円",
       "totalPrice": "152.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800200.jpg?1797306627",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800200.jpg?1798189994",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261018002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2055,7 +2321,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:29.495Z",
+      "updatedAt": "2026-12-25T09:13:16.683Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2094,7 +2360,7 @@
       "displacement": "660cc",
       "bodyPrice": "133万円",
       "totalPrice": "135.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900200.jpg?1797306640",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260809/H/70009023323026080900200.jpg?1798189999",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260809W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260809002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2119,7 +2385,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:43.647Z",
+      "updatedAt": "2026-12-25T09:13:21.546Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2158,7 +2424,7 @@
       "displacement": "660cc",
       "bodyPrice": "128.4万円",
       "totalPrice": "131.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500200.jpg?1797306640",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500200.jpg?1798189999",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261015W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261015002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2185,7 +2451,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:43.647Z",
+      "updatedAt": "2026-12-25T09:13:21.546Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2224,7 +2490,7 @@
       "displacement": "660cc",
       "bodyPrice": "185.5万円",
       "totalPrice": "188.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500100.jpg?1797306646",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261015/H/70009023323026101500100.jpg?1798190004",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261015W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261015001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2253,7 +2519,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:49.076Z",
+      "updatedAt": "2026-12-25T09:13:26.356Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2292,7 +2558,7 @@
       "displacement": "660cc",
       "bodyPrice": "144万円",
       "totalPrice": "147.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260612/H/70009023323026061200200.jpg?1797306646",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260612/H/70009023323026061200200.jpg?1798190004",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260612W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260612002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2319,7 +2585,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:49.076Z",
+      "updatedAt": "2026-12-25T09:13:26.356Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2358,7 +2624,7 @@
       "displacement": "660cc",
       "bodyPrice": "95.1万円",
       "totalPrice": "98.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260313/H/70009023323026031300100.jpg?1797306651",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260313/H/70009023323026031300100.jpg?1798190008",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260313W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260313001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2385,7 +2651,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:53.591Z",
+      "updatedAt": "2026-12-25T09:13:30.815Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2424,7 +2690,7 @@
       "displacement": "2.5L",
       "bodyPrice": "401万円",
       "totalPrice": "408.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261208/H/70009023323026120800100.jpg?1797306651",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261208/H/70009023323026120800100.jpg?1798190008",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261208W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261208001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2453,7 +2719,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:53.591Z",
+      "updatedAt": "2026-12-25T09:13:30.815Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2465,74 +2731,6 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261208W001&StockStatus=00180002&ScreenId=CB101GR",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": true,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
-      "stockId": "0902332A30261127W001",
-      "title": "ハリアーハイブリッド Ｇ",
-      "description": "ハリアーハイブリッド Ｇ ４ＷＤ ＴＥＩＮ車高調 モデリスタフルエアロ 新車外し純正サス積込 純正１２インチディスプレイオーディオ コネクティッドナビ 録画機能付インナーミラー 電動バックドア リアフォグ アダプティブクルコン",
-      "carName": "ハリアーハイブリッド",
-      "gradeName": "Ｇ",
-      "gradeExtraInfo": "1",
-      "classificationName": "AXUH85",
-      "makerName": "トヨタ",
-      "seatCapacity": 5,
-      "year": "2025年",
-      "mileage": "0.7万K",
-      "color": "プラチナホワイトパールマイカ",
-      "inspection": "検2028年04月",
-      "displacement": "2.5L",
-      "bodyPrice": "427.4万円",
-      "totalPrice": "432万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261127/H/70009023323026112700100.jpg?1797306655",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261127W001",
-      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261127001&area_cd=11",
-      "sourceStatus": "掲載在庫",
-      "sourcePageUrl": "",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "普通…",
-        "普通車",
-        "SUV",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "typeKeys": [
-        "普通…",
-        "普通車",
-        "SUV",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "listResult": null,
-      "updatedAt": "2026-12-15T03:50:58.224Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261127W001&StockStatus=00180002&ScreenId=CB101GR",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -2560,7 +2758,7 @@
       "displacement": "1.0L",
       "bodyPrice": "95.7万円",
       "totalPrice": "99.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260731/H/70009023323026073100100.jpg?1797306655",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260731/H/70009023323026073100100.jpg?1798190022",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260731W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260731001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2587,7 +2785,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:50:58.224Z",
+      "updatedAt": "2026-12-25T09:13:44.767Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2610,6 +2808,72 @@
       }
     },
     {
+      "stockId": "0902332A30261223W001",
+      "title": "フィット １５ＸＨ ファインスタイル",
+      "description": "フィット １５ＸＨ ファインスタイル ４ＷＤ スタッドレスタイヤ装着 サマータイヤ付き（純正アルミホイール組） ＥＴＣ 純正ナビ バックカメラ ハーフレザーシート 買取車 車検付き 買取車",
+      "carName": "フィット",
+      "gradeName": "１５ＸＨ ファインスタイル",
+      "gradeExtraInfo": "1",
+      "classificationName": "GE9",
+      "makerName": "ホンダ",
+      "seatCapacity": 5,
+      "year": "2013年",
+      "mileage": "10.8万K",
+      "color": "ポリッシュドメタルメタリック",
+      "inspection": "検2027年12月",
+      "displacement": "1.5L",
+      "bodyPrice": "21.2万円",
+      "totalPrice": "24.8万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261223/H/70009023323026122300100.jpg?1798190022",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261223W001",
+      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261223001&area_cd=11",
+      "sourceStatus": "掲載在庫",
+      "sourcePageUrl": "",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "普通…",
+        "普通車",
+        "コンパクトカー",
+        "ステーションワゴン",
+        "EV・HV"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "コンパクトカー",
+        "ステーションワゴン",
+        "EV・HV"
+      ],
+      "listResult": null,
+      "updatedAt": "2026-12-25T09:13:44.767Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
       "stockId": "0902332A30261022W001",
       "title": "プリウス Ａ",
       "description": "プリウス Ａ ４ＷＤ ハイブリッド メッキ加飾 冬タイヤ＋純正ＡＷ組セット Ｆワイパーデアイサー モデリスタ１７インチＡＷ パーキングアシスト クルコン 純正フルセグナビ Ｂｌｕｅｔｏｏｔｈ バックカメラ ＥＴＣ",
@@ -2626,7 +2890,7 @@
       "displacement": "1.8L",
       "bodyPrice": "162.8万円",
       "totalPrice": "167.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1798190026",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261022001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2657,7 +2921,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:03.161Z",
+      "updatedAt": "2026-12-25T09:13:49.387Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2696,7 +2960,7 @@
       "displacement": "660cc",
       "bodyPrice": "140.5万円",
       "totalPrice": "144.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260907/H/70009023323026090700100.jpg?1797306660",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260907/H/70009023323026090700100.jpg?1798190026",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260907W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260907001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2721,7 +2985,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:03.162Z",
+      "updatedAt": "2026-12-25T09:13:49.387Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2760,7 +3024,7 @@
       "displacement": "660cc",
       "bodyPrice": "200.3万円",
       "totalPrice": "203.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg?1797306675",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261204/H/70009023323026120400100.jpg?1798190031",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261204W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261204001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2789,7 +3053,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:20.586Z",
+      "updatedAt": "2026-12-25T09:13:53.861Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2828,7 +3092,7 @@
       "displacement": "660cc",
       "bodyPrice": "185.6万円",
       "totalPrice": "188.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261209/H/70009023323026120900100.jpg?1797306678",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261209/H/70009023323026120900100.jpg?1798190031",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261209W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261209001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2855,7 +3119,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:20.586Z",
+      "updatedAt": "2026-12-25T09:13:53.861Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2894,7 +3158,7 @@
       "displacement": "1.5L",
       "bodyPrice": "207.8万円",
       "totalPrice": "212.6万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg?1797306683",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260820/H/70009023323026082000100.jpg?1798190036",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260820W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260820001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2923,7 +3187,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:25.767Z",
+      "updatedAt": "2026-12-25T09:13:59.138Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2962,7 +3226,7 @@
       "displacement": "1.5L",
       "bodyPrice": "272万円",
       "totalPrice": "278.7万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg?1797306683",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260902/H/70009023323026090200100.jpg?1798190036",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260902W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260902001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2993,7 +3257,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:25.767Z",
+      "updatedAt": "2026-12-25T09:13:59.138Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3032,7 +3296,7 @@
       "displacement": "660cc",
       "bodyPrice": "166.5万円",
       "totalPrice": "169.5万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260723/H/70009023323026072300300.jpg?1797306688",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260723/H/70009023323026072300300.jpg?1798190042",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260723W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260723003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3059,7 +3323,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:30.828Z",
+      "updatedAt": "2026-12-25T09:14:05.797Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3098,7 +3362,7 @@
       "displacement": "660cc",
       "bodyPrice": "114.5万円",
       "totalPrice": "118.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260515/H/70009023323026051500300.jpg?1797306688",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260515/H/70009023323026051500300.jpg?1798190042",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260515W003",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260515003&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3123,7 +3387,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:30.828Z",
+      "updatedAt": "2026-12-25T09:14:05.797Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3162,7 +3426,7 @@
       "displacement": "1.0L",
       "bodyPrice": "227.5万円",
       "totalPrice": "232.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260912/H/70009023323026091200200.jpg?1797306693",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260912/H/70009023323026091200200.jpg?1798190058",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260912W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260912002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3189,7 +3453,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:35.902Z",
+      "updatedAt": "2026-12-25T09:14:36.433Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3217,7 +3481,7 @@
       "description": "レジアスエースバン スーパーＧＬ ダークプライムＩＩ ４ＷＤ 純正車高戻し／社外サスペンション車内積込み ベッドキット フローティングナビ フリップダウンモニター バックカメラ プリクラッシュセーフティ ハーフレザーシート ＥＴＣ ＡＣ１００Ｖ",
       "carName": "レジアスエースバン",
       "gradeName": "スーパーＧＬ ダークプライムＩＩ",
-      "gradeExtraInfo": "1",
+      "gradeExtraInfo": "スーパーＧＬ ダークプライムＩＩ",
       "classificationName": "GDH206V",
       "makerName": "トヨタ",
       "seatCapacity": 1,
@@ -3228,7 +3492,7 @@
       "displacement": "2.8L",
       "bodyPrice": "383万円",
       "totalPrice": "388.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260910/H/70009023323026091000100.jpg?1797306693",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260910/H/70009023323026091000100.jpg",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260910W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260910001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3255,23 +3519,23 @@
         "バン・トラック"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:35.902Z",
+      "updatedAt": "2026-12-25T09:14:36.433Z",
       "typeResult": {
         "status": 200,
         "success": true,
         "containsFatalError": false,
         "timeout": false,
-        "error": ""
+        "error": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR: motorgate.jp/car/edit/new: timeout"
       },
       "detailResult": {
         "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260910W001&StockStatus=00180002&ScreenId=CB101GR",
-        "attempts": 1,
+        "freshTypes": false,
+        "url": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260910W001",
+        "attempts": 2,
         "makerName": true,
-        "seatCapacity": true,
+        "seatCapacity": false,
         "gradeName": true,
-        "year": false,
+        "year": true,
         "mileage": true,
         "color": true,
         "imageUrl": true
@@ -3294,7 +3558,7 @@
       "displacement": "1.8L",
       "bodyPrice": "291.2万円",
       "totalPrice": "297.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400400.jpg?1797306698",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260824/H/70009023323026082400400.jpg?1798190078",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260824W004",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260824004&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3323,7 +3587,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:40.806Z",
+      "updatedAt": "2026-12-25T09:14:41.410Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3362,7 +3626,7 @@
       "displacement": "1.8L",
       "bodyPrice": "239万円",
       "totalPrice": "248.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260818/H/70009023323026081800100.jpg?1797306698",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260818/H/70009023323026081800100.jpg?1798190078",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260818W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260818001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3391,7 +3655,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:40.806Z",
+      "updatedAt": "2026-12-25T09:14:41.410Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3430,7 +3694,7 @@
       "displacement": "660cc",
       "bodyPrice": "92.7万円",
       "totalPrice": "96.7万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260926/H/70009023323026092600100.jpg?1797306713",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260926/H/70009023323026092600100.jpg?1798190083",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260926W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260926001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3455,7 +3719,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:51:56.544Z",
+      "updatedAt": "2026-12-25T09:14:46.151Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3478,74 +3742,6 @@
       }
     },
     {
-      "stockId": "0902332A30261207W001",
-      "title": "ヴェルファイア Ｚ プレミア",
-      "description": "ヴェルファイア Ｚ プレミア １３．２型後席フリップダウンモニター ムーンルーフ パワーバックドア パドルシフト ガソリンターボ コーティング施工済み パノラミックビュー ＥＴＣ 両側パワースライドドア ＯＰスペアタイア＋工具",
-      "carName": "ヴェルファイア",
-      "gradeName": "Ｚ プレミア",
-      "gradeExtraInfo": "1",
-      "classificationName": "TAHA40W",
-      "makerName": "トヨタ",
-      "seatCapacity": 7,
-      "year": "2026年",
-      "mileage": "0.3万K",
-      "color": "ブラック２０２",
-      "inspection": "検2029年04月",
-      "displacement": "2.4L",
-      "bodyPrice": "718.5万円",
-      "totalPrice": "722.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261207/H/70009023323026120700100.jpg?1797306713",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261207W001",
-      "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261207001&area_cd=11",
-      "sourceStatus": "掲載在庫",
-      "sourcePageUrl": "",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "typeKeys": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "listResult": null,
-      "updatedAt": "2026-12-15T03:51:56.544Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261207W001&StockStatus=00180002&ScreenId=CB101GR",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": true,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
       "stockId": "0902332A30261206W002",
       "title": "ヴェルファイアハイブリッド Ｚ プレミア",
       "description": "ヴェルファイアハイブリッド Ｚ プレミア ４ＷＤ ＧＲパフォーマンスダンパー ＧＲメンバーブレース Ａｐｐｌｅカープレイ パノラミックビュー ＥＴＣ パワーシート シートメモリー パワーバックドア １・２列目シートヒーター＋ベンチレーション",
@@ -3562,7 +3758,7 @@
       "displacement": "2.5L",
       "bodyPrice": "606.7万円",
       "totalPrice": "615.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg?1797306718",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg?1798190083",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3591,7 +3787,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:52:01.378Z",
+      "updatedAt": "2026-12-25T09:14:46.151Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3630,7 +3826,7 @@
       "displacement": "1.8L",
       "bodyPrice": "443.8万円",
       "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg?1797306718",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261109/H/70009023323026110900100.jpg?1798190088",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261109W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261109001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3655,7 +3851,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-15T03:52:01.378Z",
+      "updatedAt": "2026-12-25T09:14:56.269Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3678,32 +3874,32 @@
       }
     },
     {
-      "stockId": "0902332A30261215W002",
-      "title": "ハスラー ＪスタイルＩＩターボ",
-      "description": "ハスラー",
-      "carName": "ハスラー",
-      "gradeName": "ＪスタイルＩＩターボ",
+      "stockId": "0902332A30261225W001",
+      "title": "ヴォクシー ＺＳ 煌ＩＩ",
+      "description": "ヴォクシー",
+      "carName": "ヴォクシー",
+      "gradeName": "ＺＳ 煌ＩＩ",
       "gradeExtraInfo": "1",
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
-      "makerName": "スズキ",
-      "seatCapacity": 4,
+      "makerName": "トヨタ",
+      "seatCapacity": 7,
       "year": "2026年",
       "mileage": "32.0万K",
-      "color": "カタログカラー ピュアホワイトパール｜10 ピュアホワイトパール｜10 ピュアホワイトパールⅡ｜10 ピュアホワイトパールⅡ｜10 バーミリオンオレンジⅡ｜15 バーミリオンオレンジⅡ｜15 フェニッ",
+      "color": "カタログカラー ホワイトパールクリスタルシャイン｜10 ブラッキッシュアゲハガラスフレーク｜25 ブラック｜30 ボルドーマイカメタリック｜37 ボルドーマイカメタリック｜37 シルバーメタリック｜4",
       "inspection": "2026(令和8)",
-      "displacement": "2023cc",
+      "displacement": "2020cc",
       "bodyPrice": "1万円",
       "totalPrice": "",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500200.jpg?1797306727",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W002&ScreenId=SIH_001",
+      "imageUrl": "https://picture1.goo-net.com/090/0902332/H/0902332A30261225W00179.jpg?1798190088",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261225W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
       "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
       "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
-        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W002&StockStatus=00180002&ScreenId=CB101GR"
+        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
+        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261225W001&StockStatus=00180002&ScreenId=CB101GR"
       ],
       "types": [],
       "typeKeys": [],
@@ -3719,7 +3915,7 @@
         "imageUrl": true,
         "priceCandidates": []
       },
-      "updatedAt": "2026-12-15T03:52:14.731Z",
+      "updatedAt": "2026-12-25T09:14:56.269Z",
       "typeResult": {
         "status": 200,
         "success": false,
@@ -3730,8 +3926,249 @@
       "detailResult": {
         "success": true,
         "freshTypes": false,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
         "attempts": 4,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30261222W002",
+      "title": "クラウンハイブリッド Ｇ－エグゼクティブ Ｆｏｕｒ",
+      "description": "クラウンハイブリッド",
+      "carName": "クラウンハイブリッド",
+      "gradeName": "Ｇ－エグゼクティブ Ｆｏｕｒ",
+      "gradeExtraInfo": "1",
+      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
+      "makerName": "トヨタ",
+      "seatCapacity": 5,
+      "year": "2026年",
+      "mileage": "6.8万K",
+      "color": "プレシャスシルバー",
+      "inspection": "2028",
+      "displacement": "2019cc",
+      "bodyPrice": "328.6万円",
+      "totalPrice": "333.3万円",
+      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122200200.jpg?1798189877",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261222W002&ScreenId=SIH_001",
+      "gooUrl": "",
+      "sourceStatus": "一時保存",
+      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
+        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261222W002&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "普通…",
+        "普通車",
+        "セダン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "セダン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "listResult": {
+        "carName": true,
+        "gradeName": false,
+        "year": true,
+        "displacement": true,
+        "color": true,
+        "mileage": true,
+        "bodyPrice": true,
+        "totalPrice": true,
+        "imageUrl": true,
+        "priceCandidates": [
+          "333.3万円",
+          "328.6万円"
+        ]
+      },
+      "updatedAt": "2026-12-25T09:15:00.627Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30261222W001",
+      "title": "カローラツーリング ハイブリッド ダブルバイビー",
+      "description": "カローラツーリング",
+      "carName": "カローラツーリング",
+      "gradeName": "ハイブリッド ダブルバイビー",
+      "gradeExtraInfo": "1",
+      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
+      "makerName": "トヨタ",
+      "seatCapacity": 5,
+      "year": "2026年",
+      "mileage": "3.7万K",
+      "color": "プラチナホワイトパールマイカ",
+      "inspection": "2028",
+      "displacement": "2023cc",
+      "bodyPrice": "277.7万円",
+      "totalPrice": "282.1万円",
+      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122200100.jpg?1798189877",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261222W001&ScreenId=SIH_001",
+      "gooUrl": "",
+      "sourceStatus": "一時保存",
+      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W001&ScreenId=SIH_001",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W001&ScreenId=SIH_001",
+        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W001&ScreenId=SIH_001",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261222W001&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "普通…",
+        "普通車",
+        "コンパクトカー",
+        "ステーションワゴン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "typeKeys": [
+        "普通…",
+        "普通車",
+        "コンパクトカー",
+        "ステーションワゴン",
+        "EV・HV",
+        "スポーティ"
+      ],
+      "listResult": {
+        "carName": true,
+        "gradeName": false,
+        "year": true,
+        "displacement": true,
+        "color": true,
+        "mileage": true,
+        "bodyPrice": true,
+        "totalPrice": true,
+        "imageUrl": true,
+        "priceCandidates": [
+          "282.1万円",
+          "277.7万円"
+        ]
+      },
+      "updatedAt": "2026-12-25T09:15:00.627Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W001&ScreenId=SIH_001",
+        "attempts": 1,
+        "makerName": true,
+        "seatCapacity": true,
+        "gradeName": true,
+        "year": true,
+        "mileage": true,
+        "color": true,
+        "imageUrl": true
+      }
+    },
+    {
+      "stockId": "0902332A30261215W002",
+      "title": "ハスラー ＪスタイルＩＩターボ",
+      "description": "ハスラー",
+      "carName": "ハスラー",
+      "gradeName": "ＪスタイルＩＩターボ",
+      "gradeExtraInfo": "1",
+      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
+      "makerName": "スズキ",
+      "seatCapacity": 4,
+      "year": "2026年",
+      "mileage": "3.3万K",
+      "color": "ピュアホワイトパール／ウッディブラウン",
+      "inspection": "00330002",
+      "displacement": "2023cc",
+      "bodyPrice": "180.3万円",
+      "totalPrice": "184.2万円",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500200.jpg?1798190112",
+      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W002&ScreenId=SIH_001",
+      "gooUrl": "",
+      "sourceStatus": "一時保存",
+      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
+      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+      "editUrls": [
+        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261215W002&StockStatus=00180002&ScreenId=CB101GR"
+      ],
+      "types": [
+        "軽自…",
+        "軽自動車",
+        "スタンダード",
+        "SUV",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
+      "typeKeys": [
+        "軽自…",
+        "軽自動車",
+        "スタンダード",
+        "SUV",
+        "スポーティ",
+        "特にこだわりはない"
+      ],
+      "listResult": {
+        "carName": true,
+        "gradeName": false,
+        "year": true,
+        "displacement": true,
+        "color": true,
+        "mileage": true,
+        "bodyPrice": true,
+        "totalPrice": true,
+        "imageUrl": true,
+        "priceCandidates": [
+          "184.2万円",
+          "180.3万円"
+        ]
+      },
+      "updatedAt": "2026-12-25T09:15:15.296Z",
+      "typeResult": {
+        "status": 200,
+        "success": true,
+        "containsFatalError": false,
+        "timeout": false,
+        "error": ""
+      },
+      "detailResult": {
+        "success": true,
+        "freshTypes": true,
+        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261215W002&ScreenId=SIH_001",
+        "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
         "gradeName": true,
@@ -3758,7 +4195,7 @@
       "displacement": "2022cc",
       "bodyPrice": "351.7万円",
       "totalPrice": "359.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1797306727",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261215/H/70009023323026121500100.jpg?1798190112",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261215W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -3798,7 +4235,7 @@
           "351.7万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:14.731Z",
+      "updatedAt": "2026-12-25T09:15:15.296Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3821,83 +4258,6 @@
       }
     },
     {
-      "stockId": "0902332A30261116W001",
-      "title": "タント Ｌ ＳＡＩＩＩ",
-      "description": "タント",
-      "carName": "タント",
-      "gradeName": "Ｌ ＳＡＩＩＩ",
-      "gradeExtraInfo": "1",
-      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
-      "makerName": "ダイハツ",
-      "seatCapacity": 1,
-      "year": "2017年",
-      "mileage": "5.4万K",
-      "color": "ブラックマイカメタリック",
-      "inspection": "2028",
-      "displacement": "2017cc",
-      "bodyPrice": "95.6万円",
-      "totalPrice": "98.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1797306737",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001&ScreenId=SIH_001",
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "軽自…",
-        "軽自動車",
-        "スライドドア",
-        "特にこだわりはない"
-      ],
-      "typeKeys": [
-        "軽自…",
-        "軽自動車",
-        "スライドドア",
-        "特にこだわりはない"
-      ],
-      "listResult": {
-        "carName": true,
-        "gradeName": false,
-        "year": true,
-        "displacement": true,
-        "color": true,
-        "mileage": true,
-        "bodyPrice": true,
-        "totalPrice": true,
-        "imageUrl": true,
-        "priceCandidates": [
-          "98.8万円",
-          "95.6万円"
-        ]
-      },
-      "updatedAt": "2026-12-15T03:52:20.064Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261116W001&ScreenId=SIH_001",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": false,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
       "stockId": "0902332A30261112W005",
       "title": "クラウンハイブリッド Ｇ Ｆｏｕｒ",
       "description": "クラウンハイブリッド",
@@ -3914,7 +4274,7 @@
       "displacement": "2018cc",
       "bodyPrice": "360.8万円",
       "totalPrice": "368.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1797306737",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200500.jpg?1798190117",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W005&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -3954,7 +4314,7 @@
           "360.8万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:20.064Z",
+      "updatedAt": "2026-12-25T09:15:19.867Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3993,7 +4353,7 @@
       "displacement": "2015cc",
       "bodyPrice": "130.5万円",
       "totalPrice": "138.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261106/H/70009023323026110600100.jpg?1797306742",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261106/H/70009023323026110600100.jpg?1798190117",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261106W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4035,7 +4395,7 @@
           "130.5万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:24.980Z",
+      "updatedAt": "2026-12-25T09:15:19.867Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4074,7 +4434,7 @@
       "displacement": "2014cc",
       "bodyPrice": "73.6万円",
       "totalPrice": "77.7万円",
-      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111200300.jpg?1797306533",
+      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111200300.jpg?1798189877",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W003&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4114,7 +4474,7 @@
           "73.6万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:24.980Z",
+      "updatedAt": "2026-12-25T09:15:24.678Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4126,166 +4486,6 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W003&ScreenId=SIH_001",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": false,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
-      "stockId": "0902332A30261117W001",
-      "title": "Ｎ－ＢＯＸスラッシュ Ｇ・ターボＬインテリアカラーパッケージ",
-      "description": "Ｎ－ＢＯＸスラッシュ",
-      "carName": "Ｎ－ＢＯＸスラッシュ",
-      "gradeName": "Ｇ・ターボＬインテリアカラーパッケージ",
-      "gradeExtraInfo": "1",
-      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
-      "makerName": "ホンダ",
-      "seatCapacity": 1,
-      "year": "2016年",
-      "mileage": "7.2万K",
-      "color": "ＯＰプレミアムホワイトパール",
-      "inspection": "2027",
-      "displacement": "2016cc",
-      "bodyPrice": "99.6万円",
-      "totalPrice": "102.1万円",
-      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026111700100.jpg?1797306533",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261117W001&ScreenId=SIH_001",
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261117W001&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "軽自…",
-        "軽自動車",
-        "スタンダード",
-        "スポーティ",
-        "特にこだわりはない"
-      ],
-      "typeKeys": [
-        "軽自…",
-        "軽自動車",
-        "スタンダード",
-        "スポーティ",
-        "特にこだわりはない"
-      ],
-      "listResult": {
-        "carName": true,
-        "gradeName": false,
-        "year": true,
-        "displacement": true,
-        "color": true,
-        "mileage": true,
-        "bodyPrice": true,
-        "totalPrice": true,
-        "imageUrl": true,
-        "priceCandidates": [
-          "102.1万円",
-          "99.6万円"
-        ]
-      },
-      "updatedAt": "2026-12-15T03:52:40.526Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261117W001&ScreenId=SIH_001",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": false,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
-      "stockId": "0902332A30261112W004",
-      "title": "アルファードハイブリッド ＳＲ",
-      "description": "アルファードハイブリッド",
-      "carName": "アルファードハイブリッド",
-      "gradeName": "ＳＲ",
-      "gradeExtraInfo": "1",
-      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
-      "makerName": "トヨタ",
-      "seatCapacity": 1,
-      "year": "2019年",
-      "mileage": "2.9万K",
-      "color": "ＯＰホワイトパールクリスタルシャイン",
-      "inspection": "00330002",
-      "displacement": "2019cc",
-      "bodyPrice": "442.9万円",
-      "totalPrice": "451.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261112/H/70009023323026111200400.jpg?1797306758",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261112W004&ScreenId=SIH_001",
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261112W004&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "typeKeys": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "EV・HV",
-        "スポーティ"
-      ],
-      "listResult": {
-        "carName": true,
-        "gradeName": false,
-        "year": true,
-        "displacement": true,
-        "color": true,
-        "mileage": true,
-        "bodyPrice": true,
-        "totalPrice": true,
-        "imageUrl": true,
-        "priceCandidates": [
-          "451.2万円",
-          "442.9万円"
-        ]
-      },
-      "updatedAt": "2026-12-15T03:52:40.526Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261112W004&ScreenId=SIH_001",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -4313,7 +4513,7 @@
       "displacement": "2014cc",
       "bodyPrice": "48.3万円",
       "totalPrice": "52.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1797306762",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261018/H/70009023323026101800400.jpg?1798190121",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261018W004&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4351,7 +4551,7 @@
           "48.3万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:44.862Z",
+      "updatedAt": "2026-12-25T09:15:24.678Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4363,87 +4563,6 @@
         "success": true,
         "freshTypes": true,
         "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261018W004&ScreenId=SIH_001",
-        "attempts": 1,
-        "makerName": true,
-        "seatCapacity": true,
-        "gradeName": true,
-        "year": false,
-        "mileage": true,
-        "color": true,
-        "imageUrl": true
-      }
-    },
-    {
-      "stockId": "0902332A30260930W001",
-      "title": "ハイエースバン スーパーＧＬ ダークプライムＩＩ",
-      "description": "ハイエースバン",
-      "carName": "ハイエースバン",
-      "gradeName": "スーパーＧＬ ダークプライムＩＩ",
-      "gradeExtraInfo": "1",
-      "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
-      "makerName": "トヨタ",
-      "seatCapacity": 1,
-      "year": "2022年",
-      "mileage": "6.9万K",
-      "color": "ＯＰホワイトパールクリスタルシャイン",
-      "inspection": "00330002",
-      "displacement": "2022cc",
-      "bodyPrice": "397.1万円",
-      "totalPrice": "402.7万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260930/H/70009023323026093000100.jpg?1797306762",
-      "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260930W001&ScreenId=SIH_001",
-      "gooUrl": "",
-      "sourceStatus": "一時保存",
-      "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-      "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260930W001&ScreenId=SIH_001",
-      "editUrls": [
-        "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260930W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260930W001&ScreenId=SIH_001",
-        "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260930W001&StockStatus=00180002&ScreenId=CB101GR"
-      ],
-      "types": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "スポーティ",
-        "バン・トラック"
-      ],
-      "typeKeys": [
-        "普通…",
-        "普通車",
-        "ミニバン",
-        "ステーションワゴン",
-        "スポーティ",
-        "バン・トラック"
-      ],
-      "listResult": {
-        "carName": true,
-        "gradeName": false,
-        "year": true,
-        "displacement": true,
-        "color": true,
-        "mileage": true,
-        "bodyPrice": true,
-        "totalPrice": true,
-        "imageUrl": true,
-        "priceCandidates": [
-          "402.7万円",
-          "397.1万円"
-        ]
-      },
-      "updatedAt": "2026-12-15T03:52:44.862Z",
-      "typeResult": {
-        "status": 200,
-        "success": true,
-        "containsFatalError": false,
-        "timeout": false,
-        "error": ""
-      },
-      "detailResult": {
-        "success": true,
-        "freshTypes": true,
-        "url": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30260930W001&ScreenId=SIH_001",
         "attempts": 1,
         "makerName": true,
         "seatCapacity": true,
@@ -4471,7 +4590,7 @@
       "displacement": "2018cc",
       "bodyPrice": "164.6万円",
       "totalPrice": "173.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260803/H/70009023323026080300100.jpg?1797306766",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260803/H/70009023323026080300100.jpg?1798190126",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260803W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4515,7 +4634,7 @@
           "164.6万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:49.030Z",
+      "updatedAt": "2026-12-25T09:15:29.037Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4554,7 +4673,7 @@
       "displacement": "2018cc",
       "bodyPrice": "40.7万円",
       "totalPrice": "43.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260819/H/70009023323026081900300.jpg?1797306766",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260819/H/70009023323026081900300.jpg?1798190126",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260819W003&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -4592,7 +4711,7 @@
           "40.7万円"
         ]
       },
-      "updatedAt": "2026-12-15T03:52:49.030Z",
+      "updatedAt": "2026-12-25T09:15:29.037Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -4619,31 +4738,31 @@
   "revision": "batch-v15-compatibility-fix",
   "syncState": {
     "version": 2,
-    "cycleId": "20261215034840982-tbs87m0q",
-    "startedAt": "2026-12-15T03:48:42.977Z",
+    "cycleId": "20261225091107074-dhn7qzz9",
+    "startedAt": "2026-12-25T09:11:09.034Z",
     "phase": "complete",
     "publicLoaded": true,
-    "publicCount": 54,
+    "publicCount": 57,
     "nextSavedPage": 2,
     "pages": [
       {
         "pageUrl": "https://motorgate.jp/stock/savelist",
-        "count": 12,
-        "newCount": 12,
-        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30260930W001,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W004,0902332A30261112W005,0902332A30261116W001,0902332A30261117W001,0902332A30261215W001,0902332A30261215W002"
+        "count": 11,
+        "newCount": 11,
+        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W005,0902332A30261215W001,0902332A30261215W002,0902332A30261222W001,0902332A30261222W002,0902332A30261225W001"
       },
       {
         "pageUrl": "https://motorgate.jp/stock/savelist/index/2",
-        "count": 12,
+        "count": 11,
         "newCount": 0,
-        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30260930W001,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W004,0902332A30261112W005,0902332A30261116W001,0902332A30261117W001,0902332A30261215W001,0902332A30261215W002"
+        "ids": "0902332A30260803W001,0902332A30260819W003,0902332A30261018W004,0902332A30261106W001,0902332A30261112W003,0902332A30261112W005,0902332A30261215W001,0902332A30261215W002,0902332A30261222W001,0902332A30261222W002,0902332A30261225W001"
       }
     ],
     "listed": [],
     "queue": [],
-    "completed": 66,
-    "total": 66,
+    "completed": 68,
+    "total": 68,
     "failed": [],
-    "finishedAt": "2026-12-15T03:52:49.030Z"
+    "finishedAt": "2026-12-25T09:15:29.037Z"
   }
 }
