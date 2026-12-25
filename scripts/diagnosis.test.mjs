@@ -207,6 +207,22 @@ async function simulate(t, mode, scenario = "ok", input = four) {
         (scenario === "mixed" ? "静粛性は最高です。" : "実車で比べてください。");
     if (scenario === "priority") picks[0].reason = "EVを第一候補にしたいご希望に合います。";
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
+    if (scenario === "peerPower") {
+      const find = (power) => data.options.find(([, , , ids]) =>
+        data.specs[ids[0]][3] === power);
+      const ev = find("EV"), plug = find("PHEV");
+      const ordered = [ev, plug, ...data.options.filter((c) => c !== ev && c !== plug)];
+      for (const [i, p] of picks.entries()) p.id = ordered[i][0];
+      picks[0].reason = plug[2] + "のPHEVと違って給油はできないため充電場所を決めましょう。この車はPHEVです。";
+    }
+    if (scenario === "reserve") {
+      picks[1].reason = "99人定員です。";
+      picks.push({ ...picks[0], id: 5, score: 70, reason: "休日の使い方を優先した案です。" });
+    }
+    if (scenario === "wrongGeneration")
+      picks[0].reason = "確認できる世代は999系です。ほかの条件を優先しました。";
+    if (scenario === "capacity")
+      picks[0].reason = "99人定員です。ほかの条件を優先しました。";
     if (scenario === "powerMismatch") {
       const car = data.options.find(([, , , ids]) => data.specs[ids[0]][3] === "HV系");
       const j = picks.findIndex((v) => v.id === car[0]);
@@ -619,7 +635,7 @@ test("Responses caps, refusal and unknown usage fail closed", async () => {
     cfg = settings({});
   for (const [input, output] of [
     [60001, 1],
-    [10, 8193],
+    [10, cfg.rankingCap + 1],
     [1, 2],
     [10, 1],
   ]) {
@@ -700,7 +716,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
       assert.equal(b.text.format.strict, true);
       assert.equal(b.prompt_cache_options.mode, "explicit");
       const analysis = b.text.format.name === "analysis";
-      assert.equal(b.max_output_tokens, analysis ? 2048 : 8192);
+      assert.equal(b.max_output_tokens, analysis ? 2048 : 12288);
       const value = analysis
         ? {
             priorities: ["送迎"],
@@ -1083,4 +1099,47 @@ test("do not claim PHEV or charging for HV in a mixed family", async (t) => {
   assert.equal(log.omissions[0].code, "POWER");
   assert.equal(result.recommendations.length, 4);
   assert.doesNotMatch(result.recommendations.map((x) => x.reason).join(""), /給油|充電|PHEV/);
+});
+
+test("explicit power filters respect the requested propulsion", () => {
+  for (const [query, power] of [["EV","EV"],["PHEV","PHEV"],["HV","HV系"]]) {
+    const rows = match({ requiredSeats: 4, otherRequest: query + "限定" }).candidates;
+    assert.ok(rows.length);
+    assert.ok(rows.every((c) => c.options.every((v) => v.power === power)));
+  }
+  assert.ok(match({requiredSeats:4,otherRequest:"HV限定ではない"}).candidates
+    .some((c) => c.options.some((v) => v.power === "EV")));
+});
+
+for (const scenario of ["wrongGeneration", "capacity"])
+  test("retain independent sentences after " + scenario, async (t) => {
+    const { result } = await simulate(t, 1, scenario);
+    assert.equal(result.recommendations[0].reason, "ほかの条件を優先しました。");
+    assert.equal(result.recommendations.length, 5);
+  });
+
+test("official fuel figures retain their cycles and model boundaries", () => {
+  for (const [code, cycle] of [["6BA-JF5","JC08"],["5BA-LA650S","JC08"],
+    ["4BA-BB2A","JC08"],["5BA-GT1","WLTC"]]) {
+    const c = diagnosisRows.find(v => v.code === code);
+    const v = comparison(c).values;
+    assert.ok(v[cycle] > 0);
+    assert.equal(v[cycle === "WLTC" ? "JC08" : "WLTC"], undefined);
+    assert.equal(comparison({...c,code:"invalid"}).values[cycle], undefined);
+  }
+});
+
+test("one AI call can supply a verified replacement for a rejected reason", async (t) => {
+  const { result, requests } = await simulate(t, 1, "reserve");
+  assert.equal(requests.length, 1);
+  assert.equal(result.recommendations.length, 5);
+  assert.equal(result.recommendations[4].reason, "休日の使い方を優先した案です。");
+  assert.deepEqual(result.recommendations.map((v) => v.rank), [1,2,3,4,5]);
+});
+
+test("a verified peer comparison cannot authorize an unsupported power claim", async (t) => {
+  const { result, log } = await simulate(t, 1, "peerPower", { requiredSeats: 4 });
+  assert.match(result.recommendations[0].reason, /PHEVと違って/);
+  assert.doesNotMatch(result.recommendations[0].reason, /この車はPHEV/);
+  assert.equal(log.omissions[0].code, "POWER");
 });

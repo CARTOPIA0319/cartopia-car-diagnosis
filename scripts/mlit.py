@@ -212,6 +212,59 @@ def parse(path, stats):
             yield maker, model, code, int(seats), d, variant, sheet, i, hybrid
 
 
+def comparison_snapshot(data, previous):
+    """Refresh exact government rows only; preserve reviewed manufacturer evidence."""
+    targets = defaultdict(dict)
+    for _, _, code, seats, drive, _, _, refs in data["specs"]:
+        idx, sheet, number, variant = refs[-1]
+        url = data["sources"][idx]["url"]
+        if number and url.startswith("https://www.mlit.go.jp/") and url.endswith((".xls", ".xlsx")):
+            targets[url][sheet, number] = (code, seats, drive, variant)
+    readings = {}
+    for url, wanted in targets.items():
+        path = get(url)
+        for sheet, rows, merges in sheets(path):
+            if not rows:
+                continue
+            headers = [
+                "".join(norm(x) for x in col).replace(" ", "")
+                for col in zip(*rows[:8])
+            ]
+            def column(label):
+                return next((j for j, h in enumerate(headers) if label in h), None)
+            seat, drive = column("乗車定員"), column("駆動")
+            offset = int(len(headers) > 4 and "型式" not in headers[3] and "型式" in headers[4])
+            metric = next(((cycle, j) for cycle in ("WLTC", "JC08")
+                           for j,h in enumerate(headers)
+                           if cycle+"モード" in h and "燃費" in h and "km/L" in h), None)
+            if metric is None or seat is None or drive is None:
+                continue
+            cycle, j = metric
+            for top, end, col, right in merges:
+                if col + 1 == right and col in (seat, drive, 3+offset, 4+offset, j):
+                    for n in range(top+1, end):
+                        rows[n][col] = rows[top][col]
+            for (tab, number), (code, count, axle, variant) in wanted.items():
+                if tab != sheet:
+                    continue
+                row = rows[number-1]
+                value = row[j]
+                if (norm(row[3+offset]).replace(" ", "") != code
+                    or norm(row[seat]) != str(count) or norm(row[drive]) != axle
+                    or (variant and norm(row[4]) != variant)
+                    or type(value) not in (int, float) or not 3 < value < 55):
+                    continue
+                key = f"{path.name}|{sheet}|{number}"
+                readings[key] = [code, count, axle, value, cycle]
+    old = previous.get("fuel", previous.get("wltc", {}))
+    if not readings or len(readings) < len(old):
+        raise ValueError("comparison coverage decreased; keep previous snapshot")
+    for key in old.keys() & readings.keys():
+        if readings[key][:len(old[key])] != old[key]:
+            raise ValueError("changed comparison row requires review: " + key)
+    return {**{k:v for k,v in previous.items() if k != "wltc"}, "fuel": readings}
+
+
 def variants(text):
     # Compare overlapping type-designation subranges, including comma-separated groups.
     for a, b in re.findall(r"(?<!\d)(\d{4})(?:\s*[~〜-]\s*(\d{4}))?(?!\d)", text):
@@ -644,4 +697,11 @@ if __name__ == "__main__":
     )
     if json.loads(temp.read_text())["specs"] != data["specs"]:
         raise ValueError("serialization")
+    comparisons = dest.with_name("comparison.json")
+    updated = comparison_snapshot(data, json.loads(comparisons.read_text()))
+    staged = comparisons.with_suffix(".tmp")
+    staged.write_text(json.dumps(updated, ensure_ascii=False, separators=(",", ":")) + "\n")
+    if json.loads(staged.read_text()) != updated:
+        raise ValueError("invalid comparison snapshot")
     temp.replace(dest)
+    staged.replace(comparisons)

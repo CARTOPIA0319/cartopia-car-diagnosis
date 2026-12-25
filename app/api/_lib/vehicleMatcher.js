@@ -1268,9 +1268,10 @@ export function match(input, profile = {}, rows = diagnosisRows) {
     .replace(/\s/g, "");
   const requiredPower = powerRequest
     .match(
-      /(?:^|[^A-Z])((?:PHEV|EV)(?:(?:・|か|または|又は|もしくは|と|\/|、)(?:PHEV|EV))?)(?:が|は|に|の)?(?:必須|限定|のみ)(?!ではな|じゃな|でなく|以外|としない|ではあり|ならず)/,
+      /(?:^|[^A-Z])((?:PHEV|EV|HV)(?:(?:・|か|または|又は|もしくは|と|\/|、)(?:PHEV|EV|HV))?)(?:が|は|に|の)?(?:必須|限定|のみ)(?!ではな|じゃな|でなく|以外|としない|ではあり|ならず)/,
     )?.[1]
-    ?.match(/PHEV|EV/g);
+    ?.match(/PHEV|EV|HV/g)
+    ?.map((p) => p === "HV" ? "HV系" : p);
   const mustSlide = /スライドドア(?:が|は)?(?:必須|限定)/.test(
     input.otherRequest,
   );

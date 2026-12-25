@@ -27,5 +27,6 @@ jobs:
           name: reviewed-input-needed
           path: |
             data/vehicle-specs.json
+            data/comparison.json
             coverage.json
           retention-days: 14

@@ -1,4 +1,5 @@
 import { recommend, render, recordFailure } from "../_lib/diagnosisEngine.js";
+import comparison from "../../../data/comparison.json" with { type: "json" };
 import inventory from "../../../data/inventory.json" with { type: "json" };
 import { randomUUID, createHash } from "node:crypto";
 import { diagnosisRows as cars, match } from "../_lib/vehicleMatcher.js";
@@ -7,9 +8,9 @@ import { settings, authenticate, reserve } from "../_lib/diagnosisBudget.js";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const revision =
-  "mlit-prose1-" +
+  "mlit-compare2-" +
   createHash("sha256")
-    .update(JSON.stringify([cars, inventory.updatedAt, settings({}).model]))
+    .update(JSON.stringify([cars, comparison, inventory.updatedAt, settings({}).model]))
     .digest("hex")
     .slice(0, 12);
 const reply = (obj, status = 200) =>
