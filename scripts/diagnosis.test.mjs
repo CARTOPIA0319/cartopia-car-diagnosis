@@ -6,6 +6,7 @@ import {
   match,
   coverage,
   budgetFor,
+  isDomesticMaker,
 } from "../app/api/_lib/vehicleMatcher.js";
 import { POST } from "../app/api/diagnose/route.js";
 import {
@@ -57,12 +58,15 @@ test("minimum capacity and domestic AWD, no invented combinations", () => {
   const crown = selected.find((c) => c.model === "クラウン");
   assert.equal(crown.code, "6AA-AZSH21");
   assert.equal(crown.seats, 5);
-  for (const name of ["IS", "A4", "3シリーズ", "Cクラス"])
+  for (const name of ["IS"])
     assert.ok(
       selected.some((c) => c.model === name),
       name,
     );
   assert.ok(selected.every((c) => c.drive === "A" && c.seats >= 4));
+  assert.ok(selected.every(c => isDomesticMaker(c.maker)));
+  const foreign = match({...four, otherRequest:"外車も検討"}).candidates;
+  for (const name of ["A4", "3シリーズ", "Cクラス"]) assert.ok(foreign.some(c => c.model === name), name);
   assert.ok(cars.some((c) => c.model === "BRZ"));
   assert.equal(
     match({
@@ -345,9 +349,9 @@ test("active coverage excludes cross-brand data and supports overlapping variant
     ),
   );
   assert.ok(!cars.some((c) => c.tags.includes("普通車 undefined")));
-  const broad = match({ requiredSeats: 2 }).candidates;
+  const broad = match({ requiredSeats: 2, otherRequest:"外車も検討" }).candidates;
   assert.equal(
-    match({ requiredSeats: 2 }, {}, cars).candidates.length,
+    match({ requiredSeats: 2, otherRequest:"外車も検討" }, {}, cars).candidates.length,
     report.models,
   );
   assert.equal(broad.length, 441);
@@ -401,7 +405,7 @@ test("series join retains every original drivetrain and occupancy tuple", () => 
   );
   for (const c of cars)
     assert.ok(raw.has([c.maker, c.code, c.seats, c.drive, c.power].join("|")));
-  const options = match({ requiredSeats: 1 }, {}, cars).candidates.flatMap(
+  const options = match({ requiredSeats: 1, otherRequest:"外車も検討" }, {}, cars).candidates.flatMap(
     (c) => c.options,
   );
   assert.ok(options.length < cars.length);
@@ -480,7 +484,7 @@ for (const mode of [1, 2])
         retainedCars: [{ model: "ノート" }],
         replacementReasons: ["家族が増える"],
       },
-      otherRequest: "週末はキャンプに行く",
+      otherRequest: "週末はキャンプに行く。外車も検討",
     };
     const { result, requests, log } = await simulate(t, mode, "ok", input);
     assert.equal(result.mode, "ai");
@@ -628,7 +632,7 @@ test("budget affects only ordering and sends no raw inventory", async (t) => {
     JSON.stringify(sent),
     /stockId|editUrl|bodyPrice|sourcePageUrl/,
   );
-  assert.match(result.overview, /価格や在庫は別途/);
+  assert.match(result.overview, /実際の価格は年式・グレード/);
 });
 
 import { runSlot, trialPlan } from "./previewTrial.mjs";
@@ -1289,4 +1293,28 @@ test("reassemble a long cached result under the original diagnosis ID", t => {
 });
 test("logging failure must not prevent returning the diagnosis", () => {
   assert.doesNotThrow(()=>logDiagnosis({},NaN,{},{}));
+});
+
+
+test("domestic brand default respects explicit foreign requests and hard requirements", () => {
+  const input = {requiredSeats:4};
+  assert.ok(match(input).candidates.every(c => isDomesticMaker(c.maker)));
+  assert.ok(match({...input,otherRequest:"BMW希望"}).candidates.some(c => c.maker==="BMW"));
+  assert.ok(match({...input,otherRequest:"ゴルフが気になる"}).candidates.some(c => c.maker==="フォルクスワーゲン"));
+  assert.ok(match({...input,otherRequest:"BMWは不要"}).candidates.every(c => isDomesticMaker(c.maker)));
+  assert.ok(match({...input,otherRequest:"今のBMWから乗り換えたい"}).candidates.every(c => isDomesticMaker(c.maker)));
+  const rows=diagnosisRows.filter(c=>c.maker==="BMW");
+  assert.ok(match(input, {}, rows).candidates.length>0);
+});
+test("Goo-net photo must match model and authorized catalogue host", async () => {
+  const {extractCatalogPhotos,catalogPhotoFor}=await import("../app/api/_lib/vehiclePhoto.js");
+  const html = "<a href='/catalog/HONDA/NBOX/'><p class='model'>Ｎ−ＢＯＸ</p></a>" +
+    "<a href='/catalog/HONDA/NBOX/'><img data-original='https://catalogphoto.goo-net.com/catalog/photo/m/123_202607.jpg'></a>" +
+    "<a href='/catalog/HONDA/FIT/'><p class='model'>フィット</p><img data-original='https://invalid.example/fit.jpg'></a>";
+  const plus = "<a href='/catalog/HONDA/NBOX_PLUS/'><p class='model'>Ｎ−ＢＯＸ＋</p><img data-original='https://catalogphoto.goo-net.com/catalog/photo/m/456_202607.jpg'></a>";
+  const photos=extractCatalogPhotos(html+plus,"HONDA");
+  assert.equal(catalogPhotoFor(photos,"N-BOX").imageUrl,"https://catalogphoto.goo-net.com/catalog/photo/m/123_202607.jpg");
+  assert.equal(catalogPhotoFor(photos,"N-BOX+").imageUrl,"https://catalogphoto.goo-net.com/catalog/photo/m/456_202607.jpg");
+  assert.equal(catalogPhotoFor(photos,"N-BOXカスタム"),null);
+  assert.equal(catalogPhotoFor(photos,"フィット"),null);
 });

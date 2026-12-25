@@ -2,7 +2,7 @@ import inventory from "../../../data/inventory.json" with { type: "json" };
 import modelDoors from "../../../data/model-doors.json" with { type: "json" };
 import db from "../../../data/vehicle-specs.json" with { type: "json" };
 import { DOMESTIC_MODEL_DICTIONARY as dictionary } from "./domesticModelDictionary.js";
-import { getMakerByKey, resolveMakerName } from "./makerDictionary.js";
+import { MAKER_DICTIONARY, getMakerByKey, resolveMakerName } from "./makerDictionary.js";
 
 export const norm = (s) =>
   String(s ?? "")
@@ -1200,6 +1200,33 @@ export function coverage(inventory) {
 
 const strings = (a) =>
   Array.isArray(a) ? a.filter((x) => typeof x === "string" && norm(x)) : [];
+// Japanese brands, not the factory country. Imported Japanese-brand cars are
+// still domestic-brand candidates; the existing explicit import exclusion stays strict.
+const domesticMakers = new Set(["トヨタ","レクサス","日産","ホンダ","マツダ","スバル","スズキ","ダイハツ","三菱","光岡自動車","いすゞ","日野","三菱ふそう","UDトラックス"]);
+export const isDomesticMaker = (maker) => domesticMakers.has(makerOf(maker));
+function wantsForeign(input, groups) {
+  const preferred = strings(input.desired?.manufacturers);
+  const generic = /輸入車|外車|欧州車|ドイツ車|アメ車/;
+  const foreign = new Set(groups.filter(c => !isDomesticMaker(c.maker)).map(c => c.maker));
+  if (preferred.some(v => generic.test(v) || foreign.has(makerOf(v)))) return true;
+  const text = String(input.otherRequest ?? "").normalize("NFKC");
+  // A used car being replaced, or a car explicitly disliked, isn't a request.
+  for (const part of text.split(/[。！？、,\n]/)) {
+    if (/避け|不要|嫌|苦手|除外|以外|国産(?:車)?(?:のみ|限定|希望)|売却|手放|乗り換え元|乗換前|現在|今の|保有|残す|下取|から乗り換/.test(part)) continue;
+    if (generic.test(part) && !/ではな|じゃな|なくても|こだわらな/.test(part)) return true;
+    const name = norm(part);
+    if (MAKER_DICTIONARY.some(m => foreign.has(m.makerName) && m.aliases.some(a => {
+      const alias = norm(a);
+      return alias.length >= (/^[A-Z0-9]+$/.test(alias) ? 3 : 2) && name.includes(alias);
+    }))) return true;
+    // Model-only requests are recognized when the wording actually asks for it.
+    if (groups.some(c => !isDomesticMaker(c.maker) && norm(c.model).length >= 2 &&
+      new RegExp(norm(c.model).replace(/[.*+?^\$\{\}()|[\]\\]/g,"\\$&") +
+        "(?:が|を|も|で|に|の)?(?:希望|欲しい|ほしい|検討|気になる|候補|乗りたい|優先)").test(name))) return true;
+  }
+  return false;
+}
+
 // Only explicit, unambiguous purchase ceilings. Stock is a dated observation,
 // never evidence of a model's market price or the availability of a variant.
 export function budgetFor(input, stock = inventory.vehicles) {
@@ -1370,6 +1397,7 @@ export function match(input, profile = {}, rows = diagnosisRows, audit) {
     prefs.includes("スライドドア") && c.slide === true,
     preferred.includes(norm(c.maker)),
     request.includes(norm(c.model)),
+    isDomesticMaker(c.maker),
   ];
   function compare(a, b) {
     const x = priority(a),
@@ -1377,7 +1405,7 @@ export function match(input, profile = {}, rows = diagnosisRows, audit) {
     const i = x.findIndex((v, j) => v !== y[j]);
     return i < 0 ? 0 : Number(y[i]) - Number(x[i]);
   }
-  const candidates = Array.from(grouped.values(), (g) => {
+  const allCandidates = Array.from(grouped.values(), (g) => {
     g.sort(compare);
     const variants = new Map();
     for (const car of g) {
@@ -1395,5 +1423,28 @@ export function match(input, profile = {}, rows = diagnosisRows, audit) {
     }
     return { ...g[0], options: [...variants.values()] };
   }).sort(compare);
+  // Do not fill a list with foreign brands solely because they are first in
+  // the source file. When the customer has not asked for them, show Japanese
+  // brands if any meet all requirements. Never relax a hard condition.
+  const hasDomestic = allCandidates.some(c => isDomesticMaker(c.maker));
+  const foreignRequested = wantsForeign(input, allCandidates);
+  const domesticOnly = hasDomestic && !foreignRequested;
+  const candidates = domesticOnly
+    ? allCandidates.filter(c => isDomesticMaker(c.maker))
+    : allCandidates;
+  if (domesticOnly) {
+    for (const group of grouped.values()) {
+      if (isDomesticMaker(group[0].maker)) continue;
+      const why = "国産メーカーを優先";
+      reasons[why] = (reasons[why] ?? 0) + group.length;
+      if (audit) {
+        const excluded = audit.rejected[why] ??= {};
+        const name = group[0].maker + " " + group[0].model;
+        excluded[name] = group.length;
+      }
+    }
+  }
+  if (audit) audit.required.originPolicy = domesticOnly ? "domestic-first" : foreignRequested ? "explicit-foreign-interest" : "no-eligible-domestic";
   return { candidates, reasons, budget: budget?.ceiling ?? null };
 }
+
