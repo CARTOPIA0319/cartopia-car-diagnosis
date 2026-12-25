@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-25T16:42:36.413Z",
+  "updatedAt": "2026-12-25T16:42:41.462Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261225164218736-zek6d23j",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-25T16:42:20.513Z",
-    "finishedAt": "2026-12-25T16:42:36.413Z",
-    "durationSeconds": 16,
+    "finishedAt": "2026-12-25T16:42:41.462Z",
+    "durationSeconds": 21,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261225164055528-59z93umf",
       "phase": "details",
       "total": 68,
-      "completed": 26,
-      "remaining": 42,
+      "completed": 28,
+      "remaining": 40,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -1834,7 +1834,7 @@
       "displacement": "1.0L",
       "bodyPrice": "150.6万円",
       "totalPrice": "158.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg?1798216959",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260403W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260403001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1857,7 +1857,7 @@
         "コンパクトカー"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-25T09:12:52.276Z",
+      "updatedAt": "2026-12-25T16:42:41.462Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1877,8 +1877,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T16:41:05.357Z"
+      }
     },
     {
       "stockId": "0902332A30261116W001",
@@ -1897,7 +1896,7 @@
       "displacement": "660cc",
       "bodyPrice": "95.6万円",
       "totalPrice": "98.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg?1798216959",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261116001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -1922,7 +1921,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-25T09:12:52.276Z",
+      "updatedAt": "2026-12-25T16:42:41.462Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -1942,8 +1941,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-25T16:41:05.357Z"
+      }
     },
     {
       "stockId": "0902332A30260319W002",
@@ -4804,78 +4802,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30260403W001",
-          "title": "タンク カスタムＧ",
-          "description": "タンク カスタムＧ ４ＷＤ オプションツートンカラー 両側電動スライドドア ＬＥＤヘッドライト／フォグ 純正フルセグナビ Ｂｌｕｅｔｏｏｔｈ パノラミックビューモニター プリクラッシュセースティ シートヒーター ＥＴＣ",
-          "carName": "タンク",
-          "gradeName": "カスタムＧ",
-          "gradeExtraInfo": "",
-          "classificationName": "M910A",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "6.7万K",
-          "color": "パールホワイトＩＩＩ ／ブラックマイカメタリック",
-          "inspection": "車検整備付",
-          "displacement": "1.0L",
-          "bodyPrice": "150.6万円",
-          "totalPrice": "158.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260403/H/70009023323026040300100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260403W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260403W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260403001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261116W001",
-          "title": "タント Ｌ ＳＡＩＩＩ",
-          "description": "タント Ｌ ＳＡＩＩＩ ４ＷＤ 走行距離５万キロ台 防錆処理済み バックカメラ ディスプレイオーディオ Ｂｌｕｅｔｏｏｔｈ シートヒーター パワーモード スマートアシスト ステアリングスイッチ 後席ガラスシェード",
-          "carName": "タント",
-          "gradeName": "Ｌ ＳＡＩＩＩ",
-          "gradeExtraInfo": "",
-          "classificationName": "LA610S",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2017年",
-          "mileage": "5.4万K",
-          "color": "ブラックマイカメタリック",
-          "inspection": "検2028年10月",
-          "displacement": "660cc",
-          "bodyPrice": "95.6万円",
-          "totalPrice": "98.8万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261116/H/70009023323026111600100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261116W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261116W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261116001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260319W002",
           "title": "デリカＤ：５ アーバンギア Ｇ パワーパッケージ",
           "description": "デリカＤ：５ アーバンギア Ｇ パワーパッケージ 切替式４ＷＤ ワンオーナー ７人乗り 冬タイヤ＋ＡＷセット アルパイン製１１．５インチリアモニター 純正１０．１型ナビ 純正ＥＧスターター 前後ドラレコ パワーバックドア パドルシフト 両側パワスラ",
@@ -6455,7 +6381,7 @@
         "attempts": 0
       }
     ],
-    "completed": 26,
+    "completed": 28,
     "total": 68,
     "failed": []
   }
