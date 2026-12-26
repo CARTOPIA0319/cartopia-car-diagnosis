@@ -1360,7 +1360,9 @@ test("merged comfort and fuel options, mandatory impression response and child a
   assert.equal(form.impressionPriority,IMPRESSION_OPTIONS[1]);
   assert.deepEqual(form.avoidBodyTypes,[]);
   assert.match(familyFutureAdvice({passengerAges:["0歳","5歳","10歳","30〜49歳"]}), /0歳のお子さんは3〜5歳、5歳のお子さんは8〜10歳、10歳のお子さんは13〜15歳/);
-  assert.equal(familyFutureAdvice({passengerAges:["30〜49歳"]}),"");
+  assert.match(familyFutureAdvice({passengerAges:["30〜49歳"]}), /33〜54歳/);
+  assert.match(familyFutureAdvice({driverAges:["60〜69歳","70〜79歳"],passengerAges:["60〜69歳","70〜79歳"],desired:{impressionPriority:IMPRESSION_OPTIONS[0]}}), /63〜74歳.*73〜84歳.*乗り降り.*経済性/);
+  assert.match(familyFutureAdvice({passengerAges:["小学生（年齢未指定）","中学生","高校生"]}), /9〜17歳.*15〜20歳.*18〜23歳/);
 });
 test("impression preference reaches AI and the safe diagnostic log", async t => {
   const {IMPRESSION_OPTIONS}=await import("../app/diagnosisFormMigration.js");
@@ -1368,4 +1370,21 @@ test("impression preference reaches AI and the safe diagnostic log", async t => 
   const {requests,logs}=await simulate(t,1,"audit",input);
   assert.equal(JSON.parse(requests[0].input).answers.desired.impressionPriority,IMPRESSION_OPTIONS[2]);
   assert.equal(readSection(logs,"questions").Q3.impressionPriority,IMPRESSION_OPTIONS[2]);
+});
+
+test("two older drivers replacing Spacia receive life-stage context and current-car categories", async t => {
+  const {IMPRESSION_OPTIONS}=await import("../app/diagnosisFormMigration.js");
+  const input={requiredSeats:2,driverAges:["60〜69歳","70〜79歳"],passengerAges:["70〜79歳","60〜69歳"],
+    household:{replacementTarget:{model:"スペーシア"},retainedCars:[{model:"ジムニー"}],replacementReasons:["デザインに飽きた"],replacementReasonMemo:"色に飽きた"},
+    desired:{typeKeys:["特にこだわらない"],weightedPreferences:["運転しやすい","室内が広い","荷室が広い","安全性能","4WD","燃費が良い"].map(label=>({label})),impressionPriority:IMPRESSION_OPTIONS[0]},
+    avoid:{conditions:["商用車っぽい車","輸入車"]}};
+  const {requests,result,logs}=await simulate(t,1,"audit",input);
+  const payload=JSON.parse(requests[0].input);
+  assert.equal(payload.currentVehicles.replacing.model,"スペーシア");
+  assert.ok(payload.currentVehicles.replacing.categories.includes("軽自動車 スライドドア"));
+  assert.equal(payload.currentVehicles.keeping[0].model,"ジムニー");
+  assert.match(payload.lifeStage,/63〜74歳.*73〜84歳.*乗り降り.*経済性/);
+  assert.equal(result.futureAdvice,payload.lifeStage);
+  assert.equal(readSection(logs,"futureAdvice"),redact(result.futureAdvice));
+  assert.match(requests[0].instructions,/大型SUV等を広い・燃費が良いだけで首位に置かない/);
 });

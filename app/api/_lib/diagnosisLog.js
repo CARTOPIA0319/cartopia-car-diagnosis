@@ -143,6 +143,7 @@ export function logDiagnosis(meter, start, config, audit, response) {
       rank: r.rank, maker: r.maker, model: r.model, score: r.score,
       reason: redact(r.reason), futureFit: redact(r.futureFit),
     })));
+    if (response?.result?.futureAdvice) send("futureAdvice", redact(response.result.futureAdvice));
     // Same order as ranking input. A rejected variant need not exclude a family.
     send("eligible", audit.baseline.candidates.map(c => c.maker + " " + c.model));
     send("excludedVariants", audit.rejected);
