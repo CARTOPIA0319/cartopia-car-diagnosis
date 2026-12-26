@@ -1,12 +1,13 @@
 // Only log the fields used by the questionnaire. Never serialize the request,
 // LINE identity, raw AI input/output, inventory records or exception strings.
 import { diagnosisRows } from "./vehicleMatcher.js";
+import { IMPRESSION_OPTIONS } from "../../diagnosisFormMigration.js";
 
 const hidden = "［非表示］";
 const vehicles = new Set(diagnosisRows.flatMap(c => [c.maker, c.model]));
 const roles = new Set("自分 本人 妻 夫 父 母 子供 子ども 息子 娘 家族 夫婦 家族全員 祖父 祖母".split(" "));
 const choices = new Set([
-  ...vehicles, ...diagnosisRows.flatMap(c => c.tags),
+  ...vehicles, ...diagnosisRows.flatMap(c => c.tags), ...IMPRESSION_OPTIONS, "乗り心地・静粛性",
   ..."1〜2人 3〜4人 5人 6〜7人 8人以上 18〜29歳 30〜39歳 40〜49歳 30〜49歳 50〜59歳 60〜69歳 70〜79歳 80歳以上 小学生（年齢未指定） 中学生 高校生".split(" "),
   ...Array.from({ length: 12 }, (_, i) => i + "歳"),
   ..."乗り換え 増車・新規購入 特にこだわらない".split(" "),
@@ -85,7 +86,7 @@ function questions(a) {
       retainedCars: list(h.retainedCars, car), replacementReasons: list(h.replacementReasons),
       replacementReasonMemo: redact(h.replacementReasonMemo) },
     Q3: { manufacturers: list(d.manufacturers), typeKeys: list(d.typeKeys),
-      weightedPreferences: list(d.weightedPreferences, p => choice(p?.label)) },
+      weightedPreferences: list(d.weightedPreferences, p => choice(p?.label)), impressionPriority: choice(d.impressionPriority ?? "") },
     Q4: { none: flag(v.none), manufacturers: list(v.manufacturers), models: list(v.models),
       typeKeys: list(v.typeKeys), conditions: list(v.conditions),
       manufacturerReason: redact(v.manufacturerReason), modelReason: redact(v.modelReason) },

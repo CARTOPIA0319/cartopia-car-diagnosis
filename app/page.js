@@ -3,7 +3,7 @@
 import Script from "next/script";
 import { useEffect, useMemo, useState } from "react";
 import {
-  AGE_AND_EXTERIOR_REASON, SIMPLE_STYLE, LOW_FUEL_PREFERENCE,
+  AGE_AND_EXTERIOR_REASON, SIMPLE_STYLE, FUEL_PREFERENCE, COMFORT_PREFERENCE, IMPRESSION_OPTIONS,
   migrateDiagnosisForm, ownedCarsComplete,
 } from "./diagnosisFormMigration.js";
 
@@ -155,15 +155,13 @@ const WANTED_CONDITION_GROUPS = [
     options: [
       { label: "スライドドア", weight: 95 },
       { label: "運転しやすい", weight: 90 },
-      { label: "乗り心地が良い", weight: 90 },
+      { label: COMFORT_PREFERENCE, weight: 90 },
       { label: "室内が広い", weight: 85 },
-      { label: "静粛性が高い", weight: 85 },
       { label: "安全性能", weight: 80 },
       { label: "4WD", weight: 80 },
       { label: "荷室が広い", weight: 75 },
       { label: "加速・走り", weight: 75 },
-      { label: "燃費が良い", weight: 70 },
-      { label: LOW_FUEL_PREFERENCE, weight: 70 },
+      { label: FUEL_PREFERENCE, weight: 70 },
     ],
   },
 ];
@@ -204,6 +202,7 @@ function makeInitialForm() {
     desiredManufacturers: "",
     desiredBodyTypes: [],
     desiredConditions: [],
+    impressionPriority: "",
     otherRequest: "",
   };
 }
@@ -651,9 +650,6 @@ export default function Home() {
           form.avoidModelReason
             ? `車種を避けたい理由：${form.avoidModelReason}`
             : "",
-          form.avoidBodyTypes.length
-            ? `タイプ：${form.avoidBodyTypes.join("、")}`
-            : "",
           form.avoidConditions.length
             ? `条件：${form.avoidConditions.join("、")}`
             : "",
@@ -671,6 +667,7 @@ export default function Home() {
       form.desiredConditions.length
         ? `条件：${form.desiredConditions.join("、")}`
         : "",
+      form.impressionPriority ? `価値観：${form.impressionPriority}` : "",
     ]
       .filter(Boolean)
       .join("／");
@@ -1002,10 +999,13 @@ export default function Home() {
       };
     }
 
+    if (!IMPRESSION_OPTIONS.includes(form.impressionPriority)) {
+      return {message:"車の見られ方について、考えに近いものを1つ選択してください。",question:3};
+    }
+
     const hasAvoidInput =
       form.avoidManufacturers.trim() ||
       form.avoidModels.trim() ||
-      form.avoidBodyTypes.length > 0 ||
       form.avoidConditions.length > 0 ||
       form.avoidManufacturerReason.trim() ||
       form.avoidModelReason.trim();
@@ -1101,7 +1101,7 @@ export default function Home() {
           form.avoidManufacturers
         ),
         models: splitTokens(form.avoidModels),
-        typeKeys: form.avoidBodyTypes,
+        typeKeys: [],
         conditions: form.avoidConditions,
         manufacturerReason:
           form.avoidManufacturerReason.trim(),
@@ -1130,6 +1130,7 @@ export default function Home() {
               )
             : form.desiredBodyTypes,
         weightedPreferences: makeWeightedPreferences(),
+        impressionPriority: form.impressionPriority,
       },
 
       otherRequest: form.otherRequest.trim(),
@@ -1798,6 +1799,15 @@ export default function Home() {
                   />
                 </div>
               ))}
+
+              <div className="field-block">
+                <div className="field-heading">
+                  <p>周囲から、自分が乗っている車をどう見られるか気になりますか？</p>
+                  <span>1つ選択</span>
+                </div>
+                <ChoiceGrid options={IMPRESSION_OPTIONS} selected={form.impressionPriority}
+                  single onToggle={(value) => updateField("impressionPriority",value)} columns="one" />
+              </div>
             </section>
 
             <section
@@ -1880,19 +1890,6 @@ export default function Home() {
                       placeholder="理由があれば入力"
                     />
                   </label>
-
-                  <div className="field-block">
-                    <div className="field-heading">
-                      <p>避けたい車のタイプ</p>
-                      <span>複数選択可</span>
-                    </div>
-                    <TypeChoiceGrid
-                      selected={form.avoidBodyTypes}
-                      onToggle={(value) =>
-                        toggleArrayField("avoidBodyTypes", value)
-                      }
-                    />
-                  </div>
 
                   <div className="field-block">
                     <div className="field-heading">
@@ -2053,13 +2050,6 @@ export default function Home() {
               <section className="advice-box">
                 <strong>3〜5年後を考えると</strong>
                 <AdviceText text={diagnosis.futureAdvice} />
-              </section>
-            ) : null}
-
-            {diagnosis.consultationText ? (
-              <section className="advice-box">
-                <strong>お店で相談するときに</strong>
-                <AdviceText text={diagnosis.consultationText} />
               </section>
             ) : null}
 
