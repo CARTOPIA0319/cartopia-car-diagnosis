@@ -51,7 +51,8 @@ export function extractCatalogPhotos(html, slug) {
   const result = new Map();
   for (const [href, name] of names) {
     const imageUrl = images.get(href);
-    if (imageUrl) result.set(name, {imageUrl});
+    // A normalized name shared by different catalogue entries is ambiguous.
+    if (imageUrl) result.set(name, result.has(name) ? null : {imageUrl});
   }
   return result;
 }

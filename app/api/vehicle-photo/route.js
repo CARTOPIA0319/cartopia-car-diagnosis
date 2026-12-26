@@ -1,3 +1,4 @@
+import catalogIndex from "../../../data/catalog-photos.json" with { type: "json" };
 import { catalogMakers, extractCatalogPhotos, catalogPhotoFor } from "../_lib/vehiclePhoto.js";
 
 const cache = new Map();
@@ -15,10 +16,11 @@ async function photos(slug) {
     if (!response.ok) throw new Error("catalogue unavailable");
     const body = new Uint8Array(await response.arrayBuffer());
     if (body.length > 3_000_000) throw new Error("catalogue too large");
-    const header = (response.headers.get("content-type") ?? "") +
-      new TextDecoder("latin1").decode(body.slice(0, 4096));
-    const charset = /charset\s*=\s*["']?(?:utf-8|utf8)/i.test(header) ? "utf-8" :
-      /charset\s*=\s*["']?(?:shift_jis|shift-jis|sjis|windows-31j)/i.test(header) ? "shift_jis" : "euc-jp";
+    // A script's charset applies only to that script, never the catalogue.
+    const head = new TextDecoder("latin1").decode(body.subarray(0, 4096));
+    const charset = response.headers.get("content-type")?.match(/charset\s*=\s*["']?([\w-]+)/i)?.[1]
+      ?? head.match(/<meta\b[^>]*?charset\s*=\s*["']?([\w-]+)/i)?.[1]
+      ?? "euc-jp";
     return extractCatalogPhotos(new TextDecoder(charset).decode(body), slug);
   })();
   cache.set(slug, {until:Date.now()+ttl,promise});
@@ -36,6 +38,13 @@ export async function GET(request) {
   if (!Object.hasOwn(catalogMakers, maker) || !model || model.length > 100)
     return Response.json({imageUrl:null}, {status:400});
   try {
+    // Exact model URLs captured from the same maker indexes. The catalogue
+    // HTML can time out from Vercel even while the image CDN is reachable.
+    const entries = catalogIndex[maker];
+    if (entries && Object.hasOwn(entries, model)) {
+      return Response.json({imageUrl: "https://catalogphoto.goo-net.com/catalog/photo/m/" + entries[model]},
+        {headers: {"Cache-Control":"public, max-age=3600"}});
+    }
     const image = catalogPhotoFor(await photos(catalogMakers[maker]), model);
     return Response.json(image ?? {imageUrl:null}, {
       headers: {"Cache-Control":"public, max-age=3600"},

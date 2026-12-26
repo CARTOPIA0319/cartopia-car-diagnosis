@@ -9,7 +9,7 @@ import { settings, authenticate, reserve } from "../_lib/diagnosisBudget.js";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const revision =
-  "mlit-compare4-" +
+  "mlit-compare5-" +
   createHash("sha256")
     .update(JSON.stringify([cars, comparison, inventory.updatedAt, settings({}).model]))
     .digest("hex")
