@@ -14,7 +14,7 @@ const LAST_DIAGNOSIS_STORAGE_KEY =
 const LOADING_STEPS = [
   "いつもの使い方と、大切にしたい好みをもとに選びます。",
   "必要な乗車人数に加え、乗り降りや荷物の使い勝手も考えます。",
-  "今の暮らしだけでなく、3〜5年後の使い方も考えます。",
+  "今の暮らしだけでなく、3年後・5年後・10年後の使い方も考えます。",
   "おすすめの理由と、購入前に確かめたい点をお伝えします。",
 ];
 
@@ -418,7 +418,7 @@ function VehiclePhoto({ maker, model }) {
   if (!photo || failed) return null;
   return (
     <figure className="vehicle-photo">
-      <img src={photo} alt={maker + " " + model} loading="lazy" onError={() => setFailed(true)} />
+      <img src={photo} referrerPolicy="no-referrer" alt={maker + " " + model} loading="lazy" onError={() => setFailed(true)} />
       <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
     </figure>
   );
@@ -445,12 +445,6 @@ function RecommendationCard({ recommendation }) {
       </div>
       <h4>おすすめの理由</h4>
       <AdviceText text={recommendation.reason} />
-      {recommendation.futureFit ? (
-        <>
-          <h4>これからの暮らし</h4>
-          <AdviceText text={recommendation.futureFit} />
-        </>
-      ) : null}
     </article>
   );
 }
@@ -583,7 +577,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[234]-)?[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[2345]-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {
@@ -2048,7 +2042,7 @@ export default function Home() {
 
             {diagnosis.futureAdvice ? (
               <section className="advice-box">
-                <strong>3〜5年後を考えると</strong>
+                <strong>これからの暮らしを見据えて</strong>
                 <AdviceText text={diagnosis.futureAdvice} />
               </section>
             ) : null}

@@ -40,7 +40,8 @@ const ranking =
   `候補は[id,メーカー,車種,仕様番号一覧]。specs[仕様番号]は[タイプ番号,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア,世代番号,在庫参考](nullは不明)。types[タイプ番号]が車体分類、eras[世代番号]は[世代,概算販売時期]（生産は生産期間のみ）。variantは各候補の一覧内の位置で、仕様番号ではない。profileがあれば全回答と照合して優先順位・家族・不満・役割分担を比較に反映。budgetは明示された購入予算(万円)。在庫参考は同名車の参考例で仕様一致や相場を示さない。条件が同程度なら期間内の予算例を優先、予算超の例だけに偏らせない。予算内と断定しない。車種を推薦し、仕様は一例とする。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。希望メーカーは優先し、無指定なら日本メーカーの候補を基本とする。希望条件の「燃費が良い」は燃費を重視する希望で、HV・EV・PHEVの必須条件ではない。確認済み燃費と用途に合う低燃費ガソリン車も比較する。「乗り心地・静粛性」は両方の希望。「運転しやすい」は確認できる車幅・全長・最小回転半径などを利用目的と照合するが、根拠なく扱いやすさを断定しない。desired.impressionPriorityは周囲からの印象に対する本人の価値観。気にしない人には実用性・経済性を優先し、多少気になる人には両者のバランス、重視する人には確認できる車種カテゴリーと本人の見た目の好みを加味して順位を決める。高級車を押し付けず、他の希望や絶対条件を無視しない。社会的優劣や家庭の経済状況を推測せず、子どもや家族がどう感じるかを断定しない。車種名の並び順や候補IDの小ささを推薦根拠にしない。お客様の必要条件・現在の不満・現実の使い方を優先し、上位5車種と、文章の検証で欠けた場合に備えた次点1車種を選ぶ。picksは候補6車種以上で6件、未満なら全件。予備も独立した自然な理由を付け、「予備」「順位」「次点」や他の順位番号は書かない。idは候補の先頭の番号、variantはその候補内の0始まりの位置。先頭仕様なら0。選んだ仕様だけを根拠にする。scoreは相性の目安を0〜100の整数で降順。車種の重複禁止。
 factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。比較値がある場合、回答に即した違いを選び、例「【全幅】なので駐車枠の左右を…」のように【全幅】【全長】【室内高】【室内幅】【最小回転半径】【最大積載量】【WLTC】【JC08】【後席ステップ地上高】【乗り込み口地上高】【3列目格納時の荷室幅】【後席使用時の荷室長】から該当する記号だけを使う。プログラムが項目名・数値・単位を挿入する。数値や単位を自分で書かない。他車の値や別仕様の記号は禁止。記号は1文に1つ、順位を決めた違いに絞る。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
 買替時は残す車と替える車を区別し、残す車が担う用途を新車の選定理由にしない。買い替え理由が色・外観・デザインの不満だけなら、それを車格や大きさの不満と解釈しない。currentVehiclesは現在の車の確認済み分類。従来の使い勝手を維持できる近い車格・用途から比較し、車格を大きく変えるときは回答にある具体的な必要性と負担の両方を説明する。2人以下・車体指定なし・運転しやすさ重視なら、軽やコンパクトなど日常の取り回しと必要な広さを両立する車をまず検討し、大型SUV等を広い・燃費が良いだけで首位に置かない。現在の車の色だけで性別や嗜好を決めつけない。首位の理由では現在の不満をどう緩和し、何を新しい車に任せるかを明確に。予算があれば購入総額を優先し、価格不明なら予算内とは言わず、購入費と維持費を区別した選び方を一度だけ伝える。似た候補は生活場面・重視点を先に分け、例えば同じスライドドアでも、乗降の段差と車内で子どもを手伝う姿勢は別の観点。実際の回答と資料にある点だけを使う。比較可能な差がなければ無理に勝敗をつけない。
-reasonは販売店のスタッフがお客様と話すような、自然で簡潔な日本語（原則2文、60〜110字）。診断の説明ではなく、その車にすると暮らしの何がどう変わるか、なぜその車を選ぶとよいかを伝える。まず一番重要な悩みや希望に直接答え、その車の確認済みの特徴を生活上の具体的な利点に結び付ける。保有車の分担・家族・買替理由を優先し、回答の長い引用はしない。燃費は利用者が燃費や維持費を重視する場合に限り判断材料とし、送迎や介助など別の目的では無関係な燃費の優劣を理由にしない。購入予算は価格が確認できない限り保証しない。車種の特徴を比較するのは比較相手との違いが確認でき、かつ利用目的上重要なときだけ。比較データ不足時は無理に他車との勝敗を説明せず、車種の確認済みの特徴と回答の関係を説明する。数値は決め手になる場合だけ記号1つまで。型式・類別・資料・仕様例・プログラム上の判定・スコア・候補ID・順位番号・未確認という技術的な言葉は禁止。各理由を独立した自然な文章にする。「〜に合う候補です」「〜を優先できます」「比べてください」「実車で確認」の反復を避ける。lifeStageは回答から計算した3〜5年後の年齢と選び方。子どもだけでなく運転者・大人の同乗者にも適用し、順位と理由に反映する。子育てでは成長後の送迎・荷物・座席、年齢が高い方では長く運転する際の乗降・視界・取り回しを考慮（本人の能力や健康を決めつけない）。印象の希望も将来の暮らしに結び付けるが、子どもが恥ずかしがるといった決めつけはしない。車ごとに将来の使い方に関係する具体的な補足があればfutureFitに書く。首位は生活段階をreasonまたはfutureFitで必ず考慮する。確認できない性能は断定せず、他車との重複は避ける。
+reasonは販売店のスタッフがお客様と話すような、自然で簡潔な日本語（原則2文、50〜90字）。診断の説明ではなく、その車にすると暮らしの何がどう変わるか、なぜその車を選ぶとよいかを伝える。まず一番重要な悩みや希望に直接答え、その車の確認済みの特徴を生活上の具体的な利点に結び付ける。保有車の分担・家族・買替理由を優先し、回答の長い引用はしない。燃費は利用者が燃費や維持費を重視する場合に限り判断材料とし、送迎や介助など別の目的では無関係な燃費の優劣を理由にしない。購入予算は価格が確認できない限り保証しない。車種の特徴を比較するのは比較相手との違いが確認でき、かつ利用目的上重要なときだけ。比較データ不足時は無理に他車との勝敗を説明せず、車種の確認済みの特徴と回答の関係を説明する。数値は決め手になる場合だけ記号1つまで。型式・類別・資料・仕様例・プログラム上の判定・スコア・候補ID・順位番号・未確認という技術的な言葉は禁止。各理由を独立した自然な文章にする。「〜に合う候補です」「〜を優先できます」「比べてください」「実車で確認」の反復を避ける。lifeStageは運転者と同乗者それぞれの現在と3・5・10年後の年齢の目安。順位を決める前に、全回答と合わせて各時期で使い方がどう変わり得るか考え、現在の必須条件を守った上で、重視する価値観や将来も使いやすいかを比較して順位とscoreに反映する。首位のreasonは将来も役立つ具体的な選定理由を簡潔に含める。各車のreasonでは年表や助言を繰り返さない。
+futureAdviceは全車を紹介した後の一つの個別相談。in3、in5、in10にそれぞれ3年後、5年後、10年後の選び方を1〜2文ずつ書く（見出しは不要）。運転者と同乗者の年齢や世代の変化、保有を続ける車の役割、買替の理由、自由記述、見た目と実用性の価値観を回答がある範囲で織り込み、各時期で異なる具体的な判断や工夫を提案。年齢の羅列、同じ助言の反復、特定車の性能や装備・価格の断定は禁止。人数と年齢区分を混同せず、幅のある年齢や学齢から特定の年齢を断定しない。健康、運転能力、子どもの独立、進学、退職、家族構成等を決めつけず、変化は仮定で示す。
 動力は必ず選択したvariantに従う。EVとPHEVの比較希望なら外部充電可能な両方から選び、給油も使えるPHEVと充電だけのEVを区別。HV系は外部充電を前提にしない。選んだ車の動力と別の動力を同じ文に混ぜない。
 比較希望を特定の車種や動力の優先希望に読み替えない。AIの推薦順位を利用者の希望として書かない。一般的な用途を足さない。走行距離だけから通勤や帰省を想定しない。回答にない生活環境・雪道・用途・家族事情を加えない。氏名や連絡先、URL、型式は書かない。未確認の装備、寸法、荷室、乗り心地、安全性、燃費、静粛性、航続距離、維持費、価格の優劣や予算内購入を断言しない。車種の一般知識で補わず、差がない車は同じ長所を言い換えて並べず、同じ仕様でも役立つ場面や選ぶ条件を変える。EVは外部充電、PHEVは充電と給油の使い分けまで。HV系から充電可否を推測しない。EVとPHEVを比較したい人にはその両方を優先して選び、同名のHV系を代用しない。`;
 const str = { type: "string" },
@@ -66,13 +67,13 @@ const schemas = {
     }),
   }),
   ranking: object({
+    futureAdvice: object({ in3: str, in5: str, in10: str }),
     picks: array(
       object({
         id: int,
         variant: int,
         score: int,
         reason: str,
-        futureFit: str,
       }),
     ),
   }),
@@ -376,7 +377,8 @@ function checkPicks(picks, candidates, input, meter) {
     if (!car) throw Error("VARIANT");
     if (p.score < 0 || p.score > 100) throw Error("SCORE");
     if (i && picks[i - 1].score < p.score) throw Error("ORDER");
-    for (const field of ["reason", "futureFit"]) {
+    {
+      const field = "reason";
       let kept = false;
       p[field] = (p[field].match(/[^。！？!?]+[。！？!?]*/gu) ?? [])
         .filter((sentence, index) => {
@@ -393,7 +395,7 @@ function checkPicks(picks, candidates, input, meter) {
             // Never remove the only surviving sentence for style.
             const reminder = /(?:総額|予算内).{0,35}確認/.test(normalized);
             const filler = /車名(?:の好み|を基準|を選びたい|を変えること)|車種名だけで優劣/.test(normalized);
-            if (field === "reason" && kept && (filler || (reminder && priceReminder))) {
+            if (kept && (filler || (reminder && priceReminder))) {
               (meter.omissions ??= []).push({
                 position: i + 1, field, sentence: index + 1, code: "REPETITION",
               });
@@ -435,45 +437,38 @@ function checkPicks(picks, candidates, input, meter) {
   meter.stage = "render";
   return publishable.slice(0, 5);
 }
-export function familyFutureAdvice(input) {
-  const list = value => Array.isArray(value) ? value : [];
-  const children = [], adults = [], stages = [];
-  let senior = false, growing = false;
-  const labels = [...new Set([...list(input.passengerAges), ...list(input.driverAges)])];
-  const exact = labels.map(v => String(v).match(/^(\d{1,2})歳$/)?.[1])
-    .filter(v => v !== undefined).map(Number).filter(v => v <= 17).sort((a,b)=>a-b);
-  for (const age of exact) {
-    children.push(`${age}歳のお子さんは${age+3}〜${age+5}歳`);
-    growing = true;
-  }
-  const school = {"小学生（年齢未指定）":[6,12],"中学生":[12,15],"高校生":[15,18]};
-  for (const label of [...labels].sort((a,b)=>(parseInt(a,10)||0)-(parseInt(b,10)||0))) {
-    if (Object.hasOwn(school,label)) {
-      const [lo,hi] = school[label];
-      stages.push(`現在${label.replace("（年齢未指定）","")}のお子さんはおおむね${lo+3}〜${hi+5}歳`);
-      growing = true;
-      continue;
+const horizons = [3, 5, 10];
+const schoolAges = { "小学生（年齢未指定）": [6, 12], "中学生": [12, 15], "高校生": [15, 18] };
+
+export function lifeStage(input) {
+  function project(labels) {
+    const results = [];
+    for (const now of new Set(Array.isArray(labels) ? labels : [])) {
+      if (typeof now !== "string") continue;
+      const match = now.match(/^(\d{1,2})(?:[〜～](\d{1,2}))?歳(以上)?$/);
+      const school = Object.hasOwn(schoolAges, now);
+      if (!match && !school) continue;
+      const [low, high] = school ? schoolAges[now] : [Number(match[1]), Number(match[2] ?? match[1])];
+      const ages = { now };
+      for (const years of horizons) {
+        ages["in" + years] = (school ? "約" : "") + (low + years) +
+          (high === low ? "" : "〜" + (high + years)) + "歳" + (match?.[3] ?? "");
+      }
+      results.push(ages);
     }
-    const range = String(label).match(/^(\d{2})[〜～](\d{2})歳$/);
-    const plus = String(label).match(/^(\d{2})歳以上$/);
-    const min = Number(range?.[1] ?? plus?.[1]);
-    if (min >= 18) {
-      senior ||= min >= 60;
-      adults.push(range ? `現在${label}の方は${min+3}〜${Number(range[2])+5}歳` : `現在${label}の方は${min+3}歳以上`);
-    }
+    return results;
   }
-  const ages = [...children,...stages,...adults];
-  if (!ages.length) return "";
-  const advice = [];
-  if (growing) advice.push("お子さんの成長に伴い、送迎や荷物、座席の使い方が変わることも見据えましょう");
-  if (senior) advice.push("長く安心して使えるよう、乗り降りのしやすさや視界、日常の取り回しも大切にしたいところです");
-  if (!advice.length) advice.push("今後の生活でも無理なく使い続けられる車を選びましょう");
-  const impression = String(input.desired?.impressionPriority ?? "");
-  if (impression.startsWith("気にしない")) advice.push("周囲からの印象より、日々の使いやすさや経済性を大切にしましょう");
-  else if (impression.startsWith("多少気になる")) advice.push("使い勝手と、数年後も気に入って乗れる見た目のバランスも大切です");
-  else if (impression.startsWith("気になる")) advice.push("ご自身が納得できる見た目や印象も、数年先まで大切にしましょう");
-  return `3〜5年後には、${ages.join("、")}になります。${advice.map(v=>v+"。").join("")}`;
+  return { drivers: project(input.driverAges), passengers: project(input.passengerAges) };
 }
+
+function formatAdvice(advice) {
+  return horizons.flatMap(years => {
+    const text = advice["in" + years].trim().replace(/^【?\d+年後】?[：:、\s]*/, "");
+    if (!text || /https?:|[<>@]|\d{8}|【|】/.test(text)) return [];
+    return ["【" + years + "年後】", text];
+  }).join("\n");
+}
+
 function currentVehicleCategories(input, rows) {
   const normalize = v => String(v ?? "").normalize("NFKC").replace(/\s/g,"").toLowerCase();
   const describe = car => {
@@ -511,7 +506,6 @@ export function render(candidates, picks, input) {
       maxSeats: c.seats,
       score: p.score ?? null,
       reason: ai ? p.reason.trim() : fact,
-      futureFit: ai ? p.futureFit.trim() : "",
       caution:
         (c.doorScope === "model"
           ? "ドア形式は代表車の資料に基づきます。"
@@ -542,7 +536,7 @@ export function render(candidates, picks, input) {
           : ""),
       recommendations,
       currentAdvice: "",
-      futureAdvice: familyFutureAdvice(input),
+      futureAdvice: "",
       consultationText: "",
     },
     checks: {
@@ -631,11 +625,11 @@ export async function recommend(
     if (measurements.length) facts[id] = measurements;
     return [id, c.maker, c.model, [...numbers]];
   });
-  const { picks } = await ask(
+  const { picks, futureAdvice } = await ask(
     ranking,
     {
       answers,
-      lifeStage: familyFutureAdvice(answers),
+      lifeStage: lifeStage(answers),
       currentVehicles: currentVehicleCategories(answers, rows),
       profile,
       budget: ranked.budget,
@@ -649,6 +643,7 @@ export async function recommend(
   );
   const safe = checkPicks(picks, candidates, answers, meter);
   const response = render(candidates, safe, answers);
+  response.result.futureAdvice = formatAdvice(futureAdvice);
   meter.stage = meter.omissions?.length ? "filtered" : "completed";
   return response;
 }

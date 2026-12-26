@@ -15,10 +15,11 @@ async function photos(slug) {
     if (!response.ok) throw new Error("catalogue unavailable");
     const body = new Uint8Array(await response.arrayBuffer());
     if (body.length > 3_000_000) throw new Error("catalogue too large");
-    const header = (response.headers.get("content-type") ?? "") +
-      new TextDecoder("latin1").decode(body.slice(0, 4096));
-    const charset = /charset\s*=\s*["']?(?:utf-8|utf8)/i.test(header) ? "utf-8" :
-      /charset\s*=\s*["']?(?:shift_jis|shift-jis|sjis|windows-31j)/i.test(header) ? "shift_jis" : "euc-jp";
+    // A script's charset applies only to that script, never the catalogue.
+    const head = new TextDecoder("latin1").decode(body.subarray(0, 4096));
+    const charset = response.headers.get("content-type")?.match(/charset\s*=\s*["']?([\w-]+)/i)?.[1]
+      ?? head.match(/<meta\b[^>]*?charset\s*=\s*["']?([\w-]+)/i)?.[1]
+      ?? "euc-jp";
     return extractCatalogPhotos(new TextDecoder(charset).decode(body), slug);
   })();
   cache.set(slug, {until:Date.now()+ttl,promise});

@@ -18,6 +18,7 @@ import {
 import inv from "../data/inventory.json" with { type: "json" };
 import db from "../data/vehicle-specs.json" with { type: "json" };
 import { writeFileSync } from "node:fs";
+const futureAdvice = {in3:"今の車との役割を見直しましょう。",in5:"荷物の変化も考えましょう。",in10:"乗り降りのしやすさを大切に。"};
 const four = {
   requiredSeats: 4,
   desired: {
@@ -169,7 +170,6 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       variant: 0,
       score: 90 - id,
       reason: "今回の暮らしに合わせた提案" + id + "です。",
-      futureFit: "",
     }));
     if (scenario === "audit") picks[0].reason = "山田太郎さんの通勤に合います。家族4人で買い物に使えます。";
     const analyzing = scenario === "profile" || scenario === "electric";
@@ -252,7 +252,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     if (scenario === "repeat") picks[1].reason = picks[0].reason;
     if (scenario === "sameID") picks[2].id = picks[0].id;
     const value = data.options
-      ? { picks }
+      ? { picks, futureAdvice }
       : {
           family: "",
           lifestyle: "",
@@ -743,11 +743,11 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
             focus: ["room"],
           }
         : {
+            futureAdvice,
             picks: Array.from({ length: 5 }, (_, id) => ({
               id,
               variant: 0,
               reason: "提案" + id,
-              futureFit: "",
               score: 90 - id,
             })),
           };
@@ -1178,11 +1178,11 @@ test("a requested generation in a contrast cannot license a false generation", a
     const crown = options.find(o => o[2] === "クラウン");
     const variant = crown[3].findIndex(id => eras[specs[id][5]]?.[0] === "220系");
     const picks = [crown,...options.filter(o => o!==crown).slice(0,4)].map(([id],i) => ({
-      id, variant:i ? 0 : variant, score:95-i, futureFit:"",
+      id, variant:i ? 0 : variant, score:95-i,
       reason:i===1 ? "220系以外も候補にできます。この車は220系です。" : "選ぶ理由"+i+"です。購入総額は別途確認しましょう。",
     }));
     return {status:"completed",usage:{input_tokens:100,output_tokens:300},
-      output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify({picks})}]}]};
+      output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify({picks,futureAdvice})}]}]};
   });
   assert.equal(result.recommendations[1].reason,"220系以外も候補にできます。");
   assert.equal(result.recommendations.filter(v=>v.reason.includes("購入総額")).length,1);
@@ -1317,6 +1317,8 @@ test("Goo-net photo must match model and authorized catalogue host", async () =>
   assert.equal(catalogPhotoFor(photos,"N-BOX+").imageUrl,"https://catalogphoto.goo-net.com/catalog/photo/m/456_202607.jpg");
   assert.equal(catalogPhotoFor(photos,"N-BOXカスタム"),null);
   assert.equal(catalogPhotoFor(photos,"フィット"),null);
+  const conflict=extractCatalogPhotos(html+html.replaceAll("/NBOX/","/SECOND/").replace("123_","999_"),"HONDA");
+  assert.equal(catalogPhotoFor(conflict,"N-BOX"),null);
 });
 
 test("saved questionnaire migration combines choices and keeps old result answers editable", async () => {
@@ -1353,16 +1355,19 @@ test("fuel economy preference does not become a mandatory body or power type", (
 
 test("merged comfort and fuel options, mandatory impression response and child age projection", async () => {
   const {migrateDiagnosisForm, IMPRESSION_OPTIONS} = await import("../app/diagnosisFormMigration.js");
-  const {familyFutureAdvice} = await import("../app/api/_lib/diagnosisEngine.js");
+  const {lifeStage} = await import("../app/api/_lib/diagnosisEngine.js");
   assert.equal(IMPRESSION_OPTIONS.length, 3);
   const form=migrateDiagnosisForm({desiredConditions:["燃費が良い","低燃費・HV","乗り心地が良い","静粛性が高い"],impressionPriority:IMPRESSION_OPTIONS[1],avoidBodyTypes:["普通車 SUV"]});
   assert.deepEqual(form.desiredConditions,["燃費が良い","乗り心地・静粛性"]);
   assert.equal(form.impressionPriority,IMPRESSION_OPTIONS[1]);
   assert.deepEqual(form.avoidBodyTypes,[]);
-  assert.match(familyFutureAdvice({passengerAges:["0歳","5歳","10歳","30〜49歳"]}), /0歳のお子さんは3〜5歳、5歳のお子さんは8〜10歳、10歳のお子さんは13〜15歳/);
-  assert.match(familyFutureAdvice({passengerAges:["30〜49歳"]}), /33〜54歳/);
-  assert.match(familyFutureAdvice({driverAges:["60〜69歳","70〜79歳"],passengerAges:["60〜69歳","70〜79歳"],desired:{impressionPriority:IMPRESSION_OPTIONS[0]}}), /63〜74歳.*73〜84歳.*乗り降り.*経済性/);
-  assert.match(familyFutureAdvice({passengerAges:["小学生（年齢未指定）","中学生","高校生"]}), /9〜17歳.*15〜20歳.*18〜23歳/);
+  const {drivers,passengers} = lifeStage({driverAges:["60〜69歳","80歳以上"],passengerAges:["0歳","5歳","中学生","60〜69歳"]});
+  assert.deepEqual(drivers[0], {now:"60〜69歳",in3:"63〜72歳",in5:"65〜74歳",in10:"70〜79歳"});
+  assert.equal(drivers[1].in10,"90歳以上");
+  assert.equal(passengers[0].in3,"3歳");
+  assert.equal(passengers[1].in5,"10歳");
+  assert.equal(passengers[2].in10,"約22〜25歳");
+  assert.deepEqual(passengers[3],drivers[0]);
 });
 test("impression preference reaches AI and the safe diagnostic log", async t => {
   const {IMPRESSION_OPTIONS}=await import("../app/diagnosisFormMigration.js");
@@ -1383,8 +1388,26 @@ test("two older drivers replacing Spacia receive life-stage context and current-
   assert.equal(payload.currentVehicles.replacing.model,"スペーシア");
   assert.ok(payload.currentVehicles.replacing.categories.includes("軽自動車 スライドドア"));
   assert.equal(payload.currentVehicles.keeping[0].model,"ジムニー");
-  assert.match(payload.lifeStage,/63〜74歳.*73〜84歳.*乗り降り.*経済性/);
-  assert.equal(result.futureAdvice,payload.lifeStage);
+  assert.equal(payload.lifeStage.drivers[1].in10,"80〜89歳");
+  assert.equal(payload.lifeStage.passengers[0].in5,"75〜84歳");
+  assert.match(requests[0].instructions,/順位とscoreに反映/);
+  assert.equal(result.futureAdvice, "【3年後】\n"+futureAdvice.in3+"\n【5年後】\n"+futureAdvice.in5+"\n【10年後】\n"+futureAdvice.in10);
+  assert.ok(result.recommendations.every(r=>!("futureFit" in r)));
   assert.equal(readSection(logs,"futureAdvice"),redact(result.futureAdvice));
   assert.match(requests[0].instructions,/大型SUV等を広い・燃費が良いだけで首位に置かない/);
+});
+
+test("catalogue document charset wins over unrelated script charsets", async t=>{
+  const {GET}=await import("../app/api/vehicle-photo/route.js");
+  const url="https://catalogphoto.goo-net.com/catalog/photo/m/10101004_202609.jpg";
+  const html=Buffer.concat([
+    Buffer.from(`<meta http-equiv="Content-Type" content="text/html; charset=EUC-JP"><script charset="UTF-8"></script><script charset="Shift_JIS"></script><a href="/catalog/TOYOTA/CROWN/"><p class="model">`),
+    Buffer.from("a5afa5e9a5a6a5f3","hex"),
+    Buffer.from(`</p></a><a href="/catalog/TOYOTA/CROWN/"><img data-original="${url}"></a>`),
+  ]);
+  t.mock.method(globalThis,"fetch",async u=>u.endsWith("/TOYOTA/")?new Response(html):new Response(null,{status:503}));
+  const lookup=async(maker,model)=>(await GET(new Request("https://example.test/?"+new URLSearchParams({maker,model})))).json();
+  assert.equal((await lookup("トヨタ","クラウン")).imageUrl,url);
+  assert.equal((await lookup("トヨタ","クラウンクロスオーバー")).imageUrl,null);
+  assert.equal((await lookup("ホンダ","フリード")).imageUrl,null);
 });

@@ -141,7 +141,7 @@ export function logDiagnosis(meter, start, config, audit, response) {
     });
     if (response?.result) send("recommendations", response.result.recommendations.map(r => ({
       rank: r.rank, maker: r.maker, model: r.model, score: r.score,
-      reason: redact(r.reason), futureFit: redact(r.futureFit),
+      reason: redact(r.reason),
     })));
     if (response?.result?.futureAdvice) send("futureAdvice", redact(response.result.futureAdvice));
     // Same order as ranking input. A rejected variant need not exclude a family.
