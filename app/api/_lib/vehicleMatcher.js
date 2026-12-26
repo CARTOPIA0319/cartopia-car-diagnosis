@@ -1396,6 +1396,7 @@ export function match(input, profile = {}, rows = diagnosisRows, audit) {
     c.stockHint === "同名の予算例",
     prefs.includes("スライドドア") && c.slide === true,
     preferred.includes(norm(c.maker)),
+    prefs.includes("低燃費・HV") && ["EV", "PHEV", "HV系"].includes(c.power),
     request.includes(norm(c.model)),
     isDomesticMaker(c.maker),
   ];

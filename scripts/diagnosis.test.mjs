@@ -1318,3 +1318,35 @@ test("Goo-net photo must match model and authorized catalogue host", async () =>
   assert.equal(catalogPhotoFor(photos,"N-BOXカスタム"),null);
   assert.equal(catalogPhotoFor(photos,"フィット"),null);
 });
+
+test("saved questionnaire migration combines choices and keeps old result answers editable", async () => {
+  const {migrateDiagnosisForm, ownedCarsComplete} = await import("../app/diagnosisFormMigration.js");
+  const old = {
+    ownedCars: [{id:"car-1", model:"フィット", mainDriver:"自分", bodyType:"普通車 コンパクトカー"}],
+    replacementReasons: ["古くなった","塗装や外装の劣化","維持費が高い"],
+    desiredBodyTypes: ["普通車 EV・HV"],
+    desiredConditions: ["ノーマル系","シンプル","4WD"],
+    avoidBodyTypes: ["普通車 EV・HV","普通車 SUV"],
+    avoidConditions: ["ハイブリッド・EV"],
+  };
+  const migrated = migrateDiagnosisForm(old);
+  assert.deepEqual(migrated.ownedCars, [{id:"car-1", model:"フィット",mainDriver:"自分"}]);
+  assert.ok(ownedCarsComplete(migrated.ownedCars));
+  assert.equal(ownedCarsComplete([{model:"  "}]),false);
+  assert.deepEqual(migrated.replacementReasons, ["古くなった・外装の劣化","維持費が高い"]);
+  assert.deepEqual(migrated.desiredBodyTypes, ["特にこだわらない"]);
+  assert.deepEqual(migrated.desiredConditions, ["シンプル・ノーマル系","4WD","低燃費・HV"]);
+  assert.deepEqual(migrated.avoidBodyTypes, ["普通車 SUV"]);
+  assert.deepEqual(migrated.avoidConditions, ["ハイブリッド・EV"]);
+  assert.deepEqual(migrateDiagnosisForm(migrated), migrated);
+  assert.deepEqual(migrateDiagnosisForm({...old,desiredBodyTypes:["普通車 EV・HV","普通車 セダン"]}).desiredBodyTypes,["普通車 セダン"]);
+});
+
+test("low-emission preference does not become a mandatory body or power type", () => {
+  const input = {requiredSeats:4,desired:{typeKeys:["普通車 セダン"],weightedPreferences:[{label:"低燃費・HV",weight:70}]}};
+  const r=match(input).candidates;
+  const baseline=match({...input,desired:{typeKeys:["普通車 セダン"]}}).candidates;
+  assert.deepEqual(new Set(r.map(c=>c.maker+"|"+c.model)),new Set(baseline.map(c=>c.maker+"|"+c.model)));
+  assert.ok(r.some(c=>c.options.some(v=>["HV系","EV","PHEV"].includes(v.power))));
+  assert.ok(r.some(c=>c.options.some(v=>!["HV系","EV","PHEV"].includes(v.power))));
+});
