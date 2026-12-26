@@ -1335,18 +1335,37 @@ test("saved questionnaire migration combines choices and keeps old result answer
   assert.equal(ownedCarsComplete([{model:"  "}]),false);
   assert.deepEqual(migrated.replacementReasons, ["古くなった・外装の劣化","維持費が高い"]);
   assert.deepEqual(migrated.desiredBodyTypes, ["特にこだわらない"]);
-  assert.deepEqual(migrated.desiredConditions, ["シンプル・ノーマル系","4WD","低燃費・HV"]);
-  assert.deepEqual(migrated.avoidBodyTypes, ["普通車 SUV"]);
+  assert.deepEqual(migrated.desiredConditions, ["シンプル・ノーマル系","4WD","燃費が良い"]);
+  assert.deepEqual(migrated.avoidBodyTypes, []);
   assert.deepEqual(migrated.avoidConditions, ["ハイブリッド・EV"]);
   assert.deepEqual(migrateDiagnosisForm(migrated), migrated);
   assert.deepEqual(migrateDiagnosisForm({...old,desiredBodyTypes:["普通車 EV・HV","普通車 セダン"]}).desiredBodyTypes,["普通車 セダン"]);
 });
 
-test("low-emission preference does not become a mandatory body or power type", () => {
-  const input = {requiredSeats:4,desired:{typeKeys:["普通車 セダン"],weightedPreferences:[{label:"低燃費・HV",weight:70}]}};
+test("fuel economy preference does not become a mandatory body or power type", () => {
+  const input = {requiredSeats:4,desired:{typeKeys:["普通車 セダン"],weightedPreferences:[{label:"燃費が良い",weight:70}]}};
   const r=match(input).candidates;
   const baseline=match({...input,desired:{typeKeys:["普通車 セダン"]}}).candidates;
   assert.deepEqual(new Set(r.map(c=>c.maker+"|"+c.model)),new Set(baseline.map(c=>c.maker+"|"+c.model)));
   assert.ok(r.some(c=>c.options.some(v=>["HV系","EV","PHEV"].includes(v.power))));
   assert.ok(r.some(c=>c.options.some(v=>!["HV系","EV","PHEV"].includes(v.power))));
+});
+
+test("merged comfort and fuel options, mandatory impression response and child age projection", async () => {
+  const {migrateDiagnosisForm, IMPRESSION_OPTIONS} = await import("../app/diagnosisFormMigration.js");
+  const {familyFutureAdvice} = await import("../app/api/_lib/diagnosisEngine.js");
+  assert.equal(IMPRESSION_OPTIONS.length, 3);
+  const form=migrateDiagnosisForm({desiredConditions:["燃費が良い","低燃費・HV","乗り心地が良い","静粛性が高い"],impressionPriority:IMPRESSION_OPTIONS[1],avoidBodyTypes:["普通車 SUV"]});
+  assert.deepEqual(form.desiredConditions,["燃費が良い","乗り心地・静粛性"]);
+  assert.equal(form.impressionPriority,IMPRESSION_OPTIONS[1]);
+  assert.deepEqual(form.avoidBodyTypes,[]);
+  assert.match(familyFutureAdvice({passengerAges:["0歳","5歳","10歳","30〜49歳"]}), /0歳のお子さんは3〜5歳、5歳のお子さんは8〜10歳、10歳のお子さんは13〜15歳/);
+  assert.equal(familyFutureAdvice({passengerAges:["30〜49歳"]}),"");
+});
+test("impression preference reaches AI and the safe diagnostic log", async t => {
+  const {IMPRESSION_OPTIONS}=await import("../app/diagnosisFormMigration.js");
+  const input={...four, desired:{...four.desired,impressionPriority:IMPRESSION_OPTIONS[2]}};
+  const {requests,logs}=await simulate(t,1,"audit",input);
+  assert.equal(JSON.parse(requests[0].input).answers.desired.impressionPriority,IMPRESSION_OPTIONS[2]);
+  assert.equal(readSection(logs,"questions").Q3.impressionPriority,IMPRESSION_OPTIONS[2]);
 });
