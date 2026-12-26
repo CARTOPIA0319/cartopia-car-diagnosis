@@ -10,8 +10,8 @@ const choices = new Set([
   ..."1〜2人 3〜4人 5人 6〜7人 8人以上 18〜29歳 30〜39歳 40〜49歳 30〜49歳 50〜59歳 60〜69歳 70〜79歳 80歳以上 小学生（年齢未指定） 中学生 高校生".split(" "),
   ...Array.from({ length: 12 }, (_, i) => i + "歳"),
   ..."乗り換え 増車・新規購入 特にこだわらない".split(" "),
-  ..."大きすぎる 小さすぎる 運転しにくい 燃費が悪い 故障・不具合 古くなった 安全性能を上げたい 荷物が積みにくい 乗る人数が変わった デザインに飽きた 塗装や外装の劣化 維持費が高い".split(" "),
-  ..."高級感 かっこいい スポーティ かわいい アウトドア系 カスタム系 ノーマル系 シンプル スライドドア 運転しやすい 乗り心地が良い 室内が広い 静粛性が高い 安全性能 4WD 荷室が広い 加速・走り 燃費が良い".split(" "),
+  ..."大きすぎる 小さすぎる 運転しにくい 燃費が悪い 故障・不具合 古くなった・外装の劣化 古くなった 安全性能を上げたい 荷物が積みにくい 乗る人数が変わった デザインに飽きた 塗装や外装の劣化 維持費が高い".split(" "),
+  ..."高級感 かっこいい スポーティ かわいい アウトドア系 カスタム系 ノーマル系 シンプル シンプル・ノーマル系 低燃費・HV スライドドア 運転しやすい 乗り心地が良い 室内が広い 静粛性が高い 安全性能 4WD 荷室が広い 加速・走り 燃費が良い".split(" "),
   ..."大きい車 小さい車 車高が高い車 車高が低い車 商用車っぽい車 輸入車 ハイブリッド・EV".split(" "),
 ]);
 const choice = x => choices.has(x) ? x : x === "" ? "" : hidden;
@@ -75,7 +75,7 @@ export function redact(value) {
 function questions(a) {
   const h = a.household ?? {}, d = a.desired ?? {}, v = a.avoid ?? {};
   const car = c => c ? {
-    model: choice(c.model), bodyType: choice(c.bodyType), mainDriver: c.mainDriver && !roles.has(c.mainDriver) ? hidden : c.mainDriver || "",
+    model: choice(c.model), bodyType: choice(c.bodyType ?? ""), mainDriver: c.mainDriver && !roles.has(c.mainDriver) ? hidden : c.mainDriver || "",
   } : null;
   return {
     Q1: { requiredSeats: a.requiredSeats, maximumPassengersLabel: choice(a.maximumPassengersLabel),

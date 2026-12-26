@@ -2,6 +2,10 @@
 
 import Script from "next/script";
 import { useEffect, useMemo, useState } from "react";
+import {
+  AGE_AND_EXTERIOR_REASON, SIMPLE_STYLE, LOW_FUEL_PREFERENCE,
+  migrateDiagnosisForm, ownedCarsComplete,
+} from "./diagnosisFormMigration.js";
 
 const LIFF_ID = process.env.NEXT_PUBLIC_LIFF_ID || "";
 const LAST_DIAGNOSIS_STORAGE_KEY =
@@ -91,10 +95,6 @@ const TYPE_GROUPS = [
         value: "普通車 ステーションワゴン",
       },
       {
-        label: "低燃費・HV",
-        value: "普通車 EV・HV",
-      },
-      {
         label: "スポーティ",
         value: "普通車 スポーティ",
       },
@@ -110,10 +110,6 @@ const LIGHT_TYPE_KEYS =
   TYPE_GROUPS.find(
     (group) => group.title === "軽自動車"
   )?.options.map((option) => option.value) || [];
-
-const ALL_TYPE_OPTIONS = TYPE_GROUPS.flatMap(
-  (group) => group.options
-);
 
 const AVOID_CONDITION_OPTIONS = [
   "スライドドア",
@@ -133,12 +129,11 @@ const REPLACEMENT_REASON_OPTIONS = [
   "運転しにくい",
   "燃費が悪い",
   "故障・不具合",
-  "古くなった",
+  AGE_AND_EXTERIOR_REASON,
   "安全性能を上げたい",
   "荷物が積みにくい",
   "乗る人数が変わった",
   "デザインに飽きた",
-  "塗装や外装の劣化",
   "維持費が高い",
 ];
 
@@ -152,8 +147,7 @@ const WANTED_CONDITION_GROUPS = [
       { label: "かわいい", weight: 80 },
       { label: "アウトドア系", weight: 70 },
       { label: "カスタム系", weight: 60 },
-      { label: "ノーマル系", weight: 55 },
-      { label: "シンプル", weight: 45 },
+      { label: SIMPLE_STYLE, weight: 55 },
     ],
   },
   {
@@ -169,6 +163,7 @@ const WANTED_CONDITION_GROUPS = [
       { label: "荷室が広い", weight: 75 },
       { label: "加速・走り", weight: 75 },
       { label: "燃費が良い", weight: 70 },
+      { label: LOW_FUEL_PREFERENCE, weight: 70 },
     ],
   },
 ];
@@ -185,7 +180,6 @@ function makeOwnedCar(id = "car-1") {
     id,
     model: "",
     mainDriver: "",
-    bodyType: "",
   };
 }
 
@@ -490,8 +484,7 @@ export default function Home() {
   const validOwnedCars = form.ownedCars.filter(
     (car) =>
       car.model.trim() ||
-      car.mainDriver.trim() ||
-      car.bodyType
+      car.mainDriver.trim()
   );
 
   const replacementTarget = validOwnedCars.find(
@@ -584,10 +577,10 @@ export default function Home() {
         return;
       }
 
-      setForm({
+      setForm(migrateDiagnosisForm({
         ...makeInitialForm(),
         ...saved.form,
-      });
+      }));
 
       if (
         saved.revision === "candidate-catalog-v5" ||
@@ -614,7 +607,7 @@ export default function Home() {
         ownedCarsText =
           form.ownedCars
             .filter(
-              (car) => car.model.trim() || car.bodyType
+              (car) => car.model.trim()
             )
             .map((car) =>
               [
@@ -622,7 +615,6 @@ export default function Home() {
                 car.mainDriver
                   ? `主に${car.mainDriver}`
                   : "",
-                car.bodyType,
               ]
                 .filter(Boolean)
                 .join("／")
@@ -974,14 +966,11 @@ export default function Home() {
 
     if (
       form.purchasePlan === "乗り換え" &&
-      (form.ownedCars.length === 0 ||
-        form.ownedCars.some(
-          (car) => !car.model.trim() || !car.bodyType
-        ))
+      !ownedCarsComplete(form.ownedCars)
     ) {
       return {
         message:
-          "現在の車種名と車のタイプを入力してください。",
+          "現在の車種名を入力してください。",
         question: 2,
       };
     }
@@ -1656,39 +1645,7 @@ export default function Home() {
                         />
                       </label>
 
-                      <label>
-                        <span>車のタイプ</span>
-                        <select
-                          value={car.bodyType}
-                          onChange={(event) =>
-                            updateOwnedCar(
-                              car.id,
-                              "bodyType",
-                              event.target.value
-                            )
-                          }
-                        >
-                          <option value="">選択</option>
 
-                          {ALL_TYPE_OPTIONS.map(
-                            (option) => (
-                              <option
-                                key={option.value}
-                                value={option.value}
-                              >
-                                {option.value.replace(
-                                  " ",
-                                  "・"
-                                )}
-                              </option>
-                            )
-                          )}
-
-                          <option value="その他・分からない">
-                            その他・分からない
-                          </option>
-                        </select>
-                      </label>
                     </div>
                   ))}
 
