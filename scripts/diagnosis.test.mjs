@@ -1407,7 +1407,9 @@ test("catalogue document charset wins over unrelated script charsets", async t=>
   ]);
   t.mock.method(globalThis,"fetch",async u=>u.endsWith("/TOYOTA/")?new Response(html):new Response(null,{status:503}));
   const lookup=async(maker,model)=>(await GET(new Request("https://example.test/?"+new URLSearchParams({maker,model})))).json();
-  assert.equal((await lookup("トヨタ","クラウン")).imageUrl,url);
-  assert.equal((await lookup("トヨタ","クラウンクロスオーバー")).imageUrl,null);
-  assert.equal((await lookup("ホンダ","フリード")).imageUrl,null);
+  assert.equal((await lookup("トヨタ","クラウン　")).imageUrl,url);
+  assert.equal((await lookup("トヨタ","クラウン架空")).imageUrl,null);
+  assert.equal((await lookup("ホンダ","フリード架空")).imageUrl,null);
+  assert.match((await lookup("ホンダ","フリード")).imageUrl,/\/10202030_\d+\.jpg$/);
+  assert.equal((await lookup("トヨタ","フリード")).imageUrl,null);
 });

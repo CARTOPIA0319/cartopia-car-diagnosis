@@ -1,3 +1,4 @@
+import catalogIndex from "../../../data/catalog-photos.json" with { type: "json" };
 import { catalogMakers, extractCatalogPhotos, catalogPhotoFor } from "../_lib/vehiclePhoto.js";
 
 const cache = new Map();
@@ -37,6 +38,13 @@ export async function GET(request) {
   if (!Object.hasOwn(catalogMakers, maker) || !model || model.length > 100)
     return Response.json({imageUrl:null}, {status:400});
   try {
+    // Exact model URLs captured from the same maker indexes. The catalogue
+    // HTML can time out from Vercel even while the image CDN is reachable.
+    const entries = catalogIndex[maker];
+    if (entries && Object.hasOwn(entries, model)) {
+      return Response.json({imageUrl: "https://catalogphoto.goo-net.com/catalog/photo/m/" + entries[model]},
+        {headers: {"Cache-Control":"public, max-age=3600"}});
+    }
     const image = catalogPhotoFor(await photos(catalogMakers[maker]), model);
     return Response.json(image ?? {imageUrl:null}, {
       headers: {"Cache-Control":"public, max-age=3600"},
