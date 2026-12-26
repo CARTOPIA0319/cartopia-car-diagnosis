@@ -1407,9 +1407,37 @@ test("catalogue document charset wins over unrelated script charsets", async t=>
   ]);
   t.mock.method(globalThis,"fetch",async u=>u.endsWith("/TOYOTA/")?new Response(html):new Response(null,{status:503}));
   const lookup=async(maker,model)=>(await GET(new Request("https://example.test/?"+new URLSearchParams({maker,model})))).json();
-  assert.equal((await lookup("トヨタ","クラウン　")).imageUrl,url);
+  assert.equal((await lookup("トヨタ","クラウン！")).imageUrl,url);
   assert.equal((await lookup("トヨタ","クラウン架空")).imageUrl,null);
   assert.equal((await lookup("ホンダ","フリード架空")).imageUrl,null);
   assert.match((await lookup("ホンダ","フリード")).imageUrl,/\/10202030_\d+\.jpg$/);
   assert.equal((await lookup("トヨタ","フリード")).imageUrl,null);
+});
+
+test("catalog fuel displays only the selected specification and cycle", async () => {
+  const {render} = await import("../app/api/_lib/diagnosisEngine.js");
+  const car = code => diagnosisRows.find(v => v.code === code);
+  const options = [car("6AA-AZSH21"), car("6BA-JF5"), {...car("6BA-JF5"), seats: 8}];
+  const display = variant => render([{options}], [{id:0,variant,reason:"比較"}], {requiredSeats:2}).result.recommendations[0].catalogFuel;
+  assert.equal(display(0),"WLTC 18.2 km/L");
+  assert.match(display(1),/^JC08 [0-9.]+ km\/L$/);
+  assert.equal(display(2),"");
+});
+
+test("additional dimensions do not cross generations or related models", () => {
+  const values = (model, code) => comparison({model,code}).values;
+  assert.equal(values("セレナ","6AA-GC28").全幅,1695);
+  assert.equal(values("セレナ","6AA-GFC28").全幅,1715);
+  assert.equal(values("セレナ","DAA-HC27").全幅,undefined);
+  assert.equal(values("アルファード","6AA-AAHH40W").室内幅,1660);
+  assert.equal(values("ヤリス","5BA-KSP210").全長,3950);
+  assert.equal(values("ノート","6AA-E13").最小回転半径,4.9);
+  assert.equal(values("MAZDA2","5BA-DJLFS").室内高,1210);
+  assert.equal(values("デミオ","5BA-DJLFS").室内高,undefined);
+});
+
+test("catalogue spacing variations retain manufacturer and exact model", async () => {
+  const {GET}=await import("../app/api/vehicle-photo/route.js");
+  const result = await GET(new Request("https://test.invalid/?maker=マツダ&model=MAZDA2"));
+  assert.match((await result.json()).imageUrl,/\/10252032_202512\.jpg$/);
 });

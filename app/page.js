@@ -402,12 +402,26 @@ function customerModel(recommendation) {
 
 function VehiclePhoto({ maker, model }) {
   const [photo, setPhoto] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const [large, setLarge] = useState(null);
+  const [size, setSize] = useState(0);
+  useEffect(() => {
+    if (!photo) return;
+    // Load the gallery independently. A stalled original must not hide
+    // an available catalogue image or delay the diagnostic result.
+    const original = new Image();
+    original.referrerPolicy = "no-referrer";
+    original.onload = () => {
+      if (original.naturalWidth > 250) setLarge(original.src);
+    };
+    original.src = photo.replace("/catalog/photo/m/", "/carphoto/");
+    return () => { original.onload = null; };
+  }, [photo]);
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
     setPhoto(null);
-    setFailed(false);
+    setSize(0);
+    setLarge(null);
     fetch("/api/vehicle-photo?" + new URLSearchParams({ maker, model }), {
       signal: controller.signal,
     }).then(r => r.ok ? r.json() : null)
@@ -415,10 +429,11 @@ function VehiclePhoto({ maker, model }) {
       .catch(() => {});
     return () => { active = false; controller.abort(); };
   }, [maker, model]);
-  if (!photo || failed) return null;
+  if (!photo || (!large && size > 1)) return null;
+  const src = large || (size === 0 ? photo.replace("/catalog/photo/m/", "/catalog/photo/l/") : photo);
   return (
     <figure className="vehicle-photo">
-      <img src={photo} referrerPolicy="no-referrer" alt={maker + " " + model} loading="lazy" onError={() => setFailed(true)} />
+      <img key={src} src={src} referrerPolicy="no-referrer" alt={maker + " " + model} loading="lazy" onError={() => large ? setLarge(null) : setSize(size + 1)} />
       <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
     </figure>
   );
@@ -443,6 +458,7 @@ function RecommendationCard({ recommendation }) {
         {recommendation.driveLabel ? <span>{recommendation.driveLabel}</span> : null}
         {recommendation.powerLabel ? <span>{recommendation.powerLabel}</span> : null}
       </div>
+      <p className="catalog-fuel"><strong>カタログ燃費</strong>　{recommendation.catalogFuel ? recommendation.catalogFuel + "（仕様例）" : "確認済みの値なし"}</p>
       <h4>おすすめの理由</h4>
       <AdviceText text={recommendation.reason} />
     </article>
@@ -577,7 +593,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[2345]-)?[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[23456]-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {
@@ -2123,7 +2139,7 @@ export default function Home() {
         .advice-text p:last-child { margin-bottom: 0; }
         .advice-box > .advice-text, .result-intro > .advice-text { margin-top: 14px; }
         .vehicle-photo { margin: 8px 0 14px; }
-        .vehicle-photo img { display: block; width: 100%; max-height: 230px; object-fit: contain; aspect-ratio: 4/3; background: #fff; border-radius: 10px; }
+        .vehicle-photo img { display: block; margin: auto; max-width: 100%; height: auto; max-height: 230px; object-fit: contain; background: #fff; border-radius: 10px; }
         .vehicle-photo figcaption { color: rgba(255,255,255,.58); text-align: right; font-size: 10px; margin-top: 5px; }
         .recommendation-card h3 { overflow-wrap: anywhere; line-height: 1.5; }
         .shell > .info-strip { margin-bottom: 16px; }

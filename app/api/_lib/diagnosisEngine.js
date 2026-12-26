@@ -38,10 +38,11 @@ const analysis =
 const ranking =
   instructions +
   `候補は[id,メーカー,車種,仕様番号一覧]。specs[仕様番号]は[タイプ番号,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア,世代番号,在庫参考](nullは不明)。types[タイプ番号]が車体分類、eras[世代番号]は[世代,概算販売時期]（生産は生産期間のみ）。variantは各候補の一覧内の位置で、仕様番号ではない。profileがあれば全回答と照合して優先順位・家族・不満・役割分担を比較に反映。budgetは明示された購入予算(万円)。在庫参考は同名車の参考例で仕様一致や相場を示さない。条件が同程度なら期間内の予算例を優先、予算超の例だけに偏らせない。予算内と断定しない。車種を推薦し、仕様は一例とする。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。希望メーカーは優先し、無指定なら日本メーカーの候補を基本とする。希望条件の「燃費が良い」は燃費を重視する希望で、HV・EV・PHEVの必須条件ではない。確認済み燃費と用途に合う低燃費ガソリン車も比較する。「乗り心地・静粛性」は両方の希望。「運転しやすい」は確認できる車幅・全長・最小回転半径などを利用目的と照合するが、根拠なく扱いやすさを断定しない。desired.impressionPriorityは周囲からの印象に対する本人の価値観。気にしない人には実用性・経済性を優先し、多少気になる人には両者のバランス、重視する人には確認できる車種カテゴリーと本人の見た目の好みを加味して順位を決める。高級車を押し付けず、他の希望や絶対条件を無視しない。社会的優劣や家庭の経済状況を推測せず、子どもや家族がどう感じるかを断定しない。車種名の並び順や候補IDの小ささを推薦根拠にしない。お客様の必要条件・現在の不満・現実の使い方を優先し、上位5車種と、文章の検証で欠けた場合に備えた次点1車種を選ぶ。picksは候補6車種以上で6件、未満なら全件。予備も独立した自然な理由を付け、「予備」「順位」「次点」や他の順位番号は書かない。idは候補の先頭の番号、variantはその候補内の0始まりの位置。先頭仕様なら0。選んだ仕様だけを根拠にする。scoreは相性の目安を0〜100の整数で降順。車種の重複禁止。
-factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。比較値がある場合、回答に即した違いを選び、例「【全幅】なので駐車枠の左右を…」のように【全幅】【全長】【室内高】【室内幅】【最小回転半径】【最大積載量】【WLTC】【JC08】【後席ステップ地上高】【乗り込み口地上高】【3列目格納時の荷室幅】【後席使用時の荷室長】から該当する記号だけを使う。プログラムが項目名・数値・単位を挿入する。数値や単位を自分で書かない。他車の値や別仕様の記号は禁止。記号は1文に1つ、順位を決めた違いに絞る。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
+factKeysがあれば比較項目の略号→正式名。本文の記号には正式名だけ使用。factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。比較値がある場合、回答に即した違いを選び、必要なときだけ【全幅】【全長】【室内高】【室内幅】【最小回転半径】【最大積載量】【後席ステップ地上高】【乗り込み口地上高】【3列目格納時の荷室幅】【後席使用時の荷室長】から該当する記号だけを使う。プログラムが項目名・数値・単位を挿入する。数値や単位を自分で書かない。他車の値や別仕様の記号は禁止。記号は1文に1つ、順位を決めた違いに絞る。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
 買替時は残す車と替える車を区別し、残す車が担う用途を新車の選定理由にしない。買い替え理由が色・外観・デザインの不満だけなら、それを車格や大きさの不満と解釈しない。currentVehiclesは現在の車の確認済み分類。従来の使い勝手を維持できる近い車格・用途から比較し、車格を大きく変えるときは回答にある具体的な必要性と負担の両方を説明する。2人以下・車体指定なし・運転しやすさ重視なら、軽やコンパクトなど日常の取り回しと必要な広さを両立する車をまず検討し、大型SUV等を広い・燃費が良いだけで首位に置かない。現在の車の色だけで性別や嗜好を決めつけない。首位の理由では現在の不満をどう緩和し、何を新しい車に任せるかを明確に。予算があれば購入総額を優先し、価格不明なら予算内とは言わず、購入費と維持費を区別した選び方を一度だけ伝える。似た候補は生活場面・重視点を先に分け、例えば同じスライドドアでも、乗降の段差と車内で子どもを手伝う姿勢は別の観点。実際の回答と資料にある点だけを使う。比較可能な差がなければ無理に勝敗をつけない。
-reasonは販売店のスタッフがお客様と話すような、自然で簡潔な日本語（原則2文、50〜90字）。診断の説明ではなく、その車にすると暮らしの何がどう変わるか、なぜその車を選ぶとよいかを伝える。まず一番重要な悩みや希望に直接答え、その車の確認済みの特徴を生活上の具体的な利点に結び付ける。保有車の分担・家族・買替理由を優先し、回答の長い引用はしない。燃費は利用者が燃費や維持費を重視する場合に限り判断材料とし、送迎や介助など別の目的では無関係な燃費の優劣を理由にしない。購入予算は価格が確認できない限り保証しない。車種の特徴を比較するのは比較相手との違いが確認でき、かつ利用目的上重要なときだけ。比較データ不足時は無理に他車との勝敗を説明せず、車種の確認済みの特徴と回答の関係を説明する。数値は決め手になる場合だけ記号1つまで。型式・類別・資料・仕様例・プログラム上の判定・スコア・候補ID・順位番号・未確認という技術的な言葉は禁止。各理由を独立した自然な文章にする。「〜に合う候補です」「〜を優先できます」「比べてください」「実車で確認」の反復を避ける。lifeStageは運転者と同乗者それぞれの現在と3・5・10年後の年齢の目安。順位を決める前に、全回答と合わせて各時期で使い方がどう変わり得るか考え、現在の必須条件を守った上で、重視する価値観や将来も使いやすいかを比較して順位とscoreに反映する。首位のreasonは将来も役立つ具体的な選定理由を簡潔に含める。各車のreasonでは年表や助言を繰り返さない。
-futureAdviceは全車を紹介した後の一つの個別相談。in3、in5、in10にそれぞれ3年後、5年後、10年後の選び方を1〜2文ずつ書く（見出しは不要）。運転者と同乗者の年齢や世代の変化、保有を続ける車の役割、買替の理由、自由記述、見た目と実用性の価値観を回答がある範囲で織り込み、各時期で異なる具体的な判断や工夫を提案。運転者の年齢区分があれば、少なくとも一時期は運転者自身の将来の年代と車の使い方を具体的に結び付ける。子ども以外の同乗者にも同様に触れる。年齢の羅列、同じ助言の反復、特定車の性能や装備・価格の断定は禁止。人数と年齢区分を混同せず、幅のある年齢や学齢から特定の年齢を断定しない。健康、運転能力、子どもの独立、進学、退職、家族構成等を決めつけず、変化は仮定で示す。
+reasonは車名を隠しても区別できる短い接客文。選ぶ仕様はできるだけ寸法等のfactsが豊富なもの。回答の悩みに対して「どの車との、どんな差が、どこで効くのか」を冒頭の一文で言い切る。二文目は別の具体的な利点または弱点があるときだけ。合計45〜95字程度。5台を横に並べ、全長・車幅・頭上空間・小回り・乗降・乗員の余裕・動力・経済性等から各車別々の決め手を配分。相手も表示上位5台の選択仕様に限る。比較できる数値が両車にあり大小が正しい時だけ比較。例「○○より車体が短く、奥行きの限られた車庫でも前後に余白を残せます」。逆に長い車なら、その弱点を許容してでも選ぶ理由まで示す。外寸から室内の広さや走行性能を推測しない。数値は原則省略。燃費は最も重視する一台だけ生活上の効果に触れてよいが、測定方式・数値は専用欄のみ。資料や数値の有無は車の特徴ではない。ガソリン区分から純ガソリン車・HVと断定しない。
+「は」で始まる文、同じ決め手の反復、共通条件や回答の復唱、「選択例」「仕様例」「比較軸」「分かれ目」「動力区分」「資料」「検討できます」「候補になります」などの説明調は禁止。どの車にも言える二文目は削る。価格保証、型式、候補ID、順位番号は禁止。lifeStageは運転者と同乗者それぞれの現在と3・5・10年後の年齢の目安。順位を決める前に、全回答と合わせて各時期で使い方がどう変わり得るか考え、現在の必須条件を守った上で、重視する価値観や将来も使いやすいかを比較して順位とscoreに反映する。首位のreasonは将来も役立つ具体的な選定理由を簡潔に含める。各車のreasonでは年表や助言を繰り返さない。
+futureAdviceは全車を紹介した後の一つの個別相談。in3、in5、in10にそれぞれ3年後、5年後、10年後の選び方を1〜2文ずつ書く（見出しは不要）。運転者と同乗者の年齢や世代の変化、保有を続ける車の役割、買替の理由、自由記述、見た目と実用性の価値観を回答がある範囲で織り込み、各時期で異なる具体的な判断や工夫を提案。年齢計算は内部判断専用。本文に年齢、年代、学年や「〜歳になる頃」を出さない。新車購入を前提にせず、測定方式やカタログの話は不要。3年後は日々の使い方、5年後は暮らしが変わった時の工夫、10年後は保有・買替の分岐を各80文字以内で書く。各時期で起こり得る生活の変化を一つ挙げ、その場合どんな使い分け、座席配置、サイズや買替判断を勧めるか理由とともに具体的に言い切る。「確認しましょう」「見直しましょう」「検討してください」など判断の丸投げ禁止。年齢の羅列、同じ助言の反復、特定車の性能や装備・価格の断定は禁止。人数と年齢区分を混同せず、幅のある年齢や学齢から特定の年齢を断定しない。健康、運転能力、子どもの独立、進学、退職、家族構成等を決めつけず、変化は仮定で示す。
 動力は必ず選択したvariantに従う。EVとPHEVの比較希望なら外部充電可能な両方から選び、給油も使えるPHEVと充電だけのEVを区別。HV系は外部充電を前提にしない。選んだ車の動力と別の動力を同じ文に混ぜない。
 比較希望を特定の車種や動力の優先希望に読み替えない。AIの推薦順位を利用者の希望として書かない。一般的な用途を足さない。走行距離だけから通勤や帰省を想定しない。回答にない生活環境・雪道・用途・家族事情を加えない。氏名や連絡先、URL、型式は書かない。未確認の装備、寸法、荷室、乗り心地、安全性、燃費、静粛性、航続距離、維持費、価格の優劣や予算内購入を断言しない。車種の一般知識で補わず、差がない車は同じ長所を言い換えて並べず、同じ仕様でも役立つ場面や選ぶ条件を変える。EVは外部充電、PHEVは充電と給油の使い分けまで。HV系から充電可否を推測しない。EVとPHEVを比較したい人にはその両方を優先して選び、同名のHV系を代用しない。`;
 const str = { type: "string" },
@@ -230,6 +231,7 @@ export function recordFailure(meter, error) {
 }
 // Exclude unsupported prose without replacing it with a template or retrying.
 function sentenceIssue(text, car, context, selected) {
+  if (/WLTC|JC08/i.test(text)) return "FUEL_IN_PROSE";
   if (/[【】]/.test(expandFacts(text, car)) ||
       /\d(?:\.\d+)?(?:mm|cm|kg|km\s*\/\s*L|m(?![a-z])|ミリ|メートル)/i.test(text))
     return "UNVERIFIED_MEASURE";
@@ -318,6 +320,7 @@ function sentenceIssue(text, car, context, selected) {
   )
     return "DOOR";
   // No charging advice for an example without confirmed plug-in capability.
+  if (car.power !== "HV系" && car.power !== "PHEV" && /ハイブリッド|(?<![A-Z])HV(?![A-Z])/i.test(compact)) return "POWER";
   const powerClaim = compact.replace(/外部充電を前提としない/g, "");
   if (!["EV", "PHEV"].includes(car.power) &&
       /充電|プラグイン|PHEV|(?<![A-Z])EV(?![A-Z])/i.test(powerClaim))
@@ -387,7 +390,7 @@ function checkPicks(picks, candidates, input, meter) {
             selected.some((other) => other && other.seats !== car.seats &&
               other.model.length > 1 && !car.model.includes(other.model) &&
               normalized.includes(other.model.normalize("NFKC")));
-          const code = mixedSeats ? "SEAT_COMPARISON"
+          const code = /^\s*は(?!じめ|っきり|み出|かど)/.test(normalized) ? "DANGLING_PARTICLE" : mixedSeats ? "SEAT_COMPARISON"
             : i === 0 && /上位車|上位の車/.test(sentence)
             ? "RANK"
             : sentenceIssue(normalized, car, context, selected);
@@ -504,6 +507,10 @@ export function render(candidates, picks, input) {
       powerLabel: ({ EV: "電気自動車", PHEV: "PHEV", "HV系": "ハイブリッド" })[c.power] ?? null,
       typeKey: c.typeKey,
       maxSeats: c.seats,
+      catalogFuel: ["WLTC", "JC08"].flatMap(mode =>
+        Number.isFinite(info.values[mode]) && info.values[mode] > 0
+          ? [mode + " " + info.values[mode] + " km/L"] : []
+      ).join(" / "),
       score: p.score ?? null,
       reason: ai ? p.reason.trim() : fact,
       caution:
@@ -516,7 +523,7 @@ export function render(candidates, picks, input) {
       sources: [
         c.source, c.doorSource,
         info.url && info.url !== c.source.url
-          ? { title: c.model + " メーカー主要諸元", url: info.url }
+          ? { title: c.model + (info.url.startsWith("https://ja.wikipedia.org/") ? " 世代別寸法（日本語版Wikipedia）" : " メーカー主要諸元"), url: info.url }
           : null,
         info.interior
           ? { title: c.model + " 乗降・荷室の測定条件", url: info.interior }
@@ -579,6 +586,7 @@ export async function recommend(
     .test(String(answers.otherRequest ?? "").normalize("NFKC").replace(/\s/g, ""));
   const options = ranked.candidates.map((c, id) => {
     const numbers = new Set();
+    const positions = new Map();
     const variants = comparePlugIns
       ? [...c.options].sort((a, b) =>
           Number(["EV", "PHEV"].includes(b.power)) -
@@ -609,7 +617,20 @@ export async function recommend(
       const key = JSON.stringify(tuple);
       if (!indices.has(key)) indices.set(key, specs.push(tuple) - 1);
       const number = indices.get(key);
-      if (!numbers.has(number)) candidates[id].options.push(v);
+      // Keep one complete source row for each equivalent tuple. Never
+      // combine dimensions and fuel readings from different variants.
+      const choices = candidates[id].options;
+      if (!positions.has(number)) {
+        positions.set(number, choices.length);
+        choices.push(v);
+      } else {
+        const pos = positions.get(number);
+        const before = comparison(choices[pos]).values;
+        const after = comparison(v).values;
+        if (Object.keys(after).length > Object.keys(before).length &&
+            (!(before.WLTC || before.JC08) || after.WLTC || after.JC08))
+          choices[pos] = v;
+      }
       numbers.add(number);
     }
     const measurements = candidates[id].options.map((v) => {
@@ -625,6 +646,26 @@ export async function recommend(
     if (measurements.length) facts[id] = measurements;
     return [id, c.maker, c.model, [...numbers]];
   });
+  // Compact repeated measurement names only for large candidate sets.
+  // Keep all values, variant positions and families under the same input cap.
+  let factKeys;
+  if (options.length > 100) {
+    factKeys = {};
+    const keys = new Map();
+    for (const list of Object.values(facts)) {
+      list.forEach((value, index) => {
+        if (!value || typeof value !== "object") return;
+        list[index] = Object.fromEntries(Object.entries(value).map(([name, n]) => {
+          if (!keys.has(name)) {
+            const alias = String.fromCharCode(97 + keys.size);
+            keys.set(name, alias);
+            factKeys[alias] = name;
+          }
+          return [keys.get(name), n];
+        }));
+      });
+    }
+  }
   const { picks, futureAdvice } = await ask(
     ranking,
     {
@@ -637,6 +678,7 @@ export async function recommend(
       eras,
       options,
       specs,
+      factKeys,
       facts,
     },
     config.rankingCap,
