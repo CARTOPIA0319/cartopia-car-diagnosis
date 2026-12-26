@@ -583,7 +583,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[23]-)?[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[234]-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {
@@ -1496,7 +1496,7 @@ export default function Home() {
                 </div>
 
                 <p className="helper-text">
-                  子どもの成長や、将来の使い方も診断に反映。
+                  お子さんの成長や大人の年齢、数年後の使い方も診断に反映。
                 </p>
 
                 <ChoiceGrid
