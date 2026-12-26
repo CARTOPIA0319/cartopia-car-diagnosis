@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-26T19:49:34.758Z",
+  "updatedAt": "2026-12-26T19:49:45.202Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261226194919090-unrk4bmo",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-26T19:49:20.849Z",
-    "finishedAt": "2026-12-26T19:49:34.758Z",
-    "durationSeconds": 14,
+    "finishedAt": "2026-12-26T19:49:45.202Z",
+    "durationSeconds": 24,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261226194607448-kxoybhx5",
       "phase": "details",
       "total": 67,
-      "completed": 56,
-      "remaining": 11,
+      "completed": 58,
+      "remaining": 9,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3811,7 +3811,7 @@
     },
     {
       "stockId": "0902332A30261225W001",
-      "title": "ヴォクシー",
+      "title": "ヴォクシー ＺＳ 煌ＩＩ",
       "description": "ヴォクシー",
       "carName": "ヴォクシー",
       "gradeName": "ＺＳ 煌ＩＩ",
@@ -3819,14 +3819,14 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "トヨタ",
       "seatCapacity": 7,
-      "year": "2020年",
+      "year": "2026年",
       "mileage": "32.0万K",
-      "color": "2020年",
+      "color": "カタログカラー ホワイトパールクリスタルシャイン｜10 ブラッキッシュアゲハガラスフレーク｜25 ブラック｜30 ボルドーマイカメタリック｜37 ボルドーマイカメタリック｜37 シルバーメタリック｜4",
       "inspection": "2026(令和8)",
       "displacement": "2020cc",
       "bodyPrice": "1万円",
       "totalPrice": "",
-      "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122500100.jpg?1798314377",
+      "imageUrl": "https://picture1.goo-net.com/090/0902332/H/0902332A30261225W00179.jpg?1798314576",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261225W001&ScreenId=SIH_001",
       "gooUrl": "",
       "sourceStatus": "一時保存",
@@ -3851,7 +3851,7 @@
         "imageUrl": true,
         "priceCandidates": []
       },
-      "updatedAt": "2026-12-26T15:48:54.838Z",
+      "updatedAt": "2026-12-26T19:49:45.202Z",
       "typeResult": {
         "status": 200,
         "success": false,
@@ -3871,12 +3871,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-26T19:46:17.866Z"
+      }
     },
     {
       "stockId": "0902332A30261222W002",
-      "title": "クラウンハイブリッド",
+      "title": "クラウンハイブリッド Ｇ－エグゼクティブ Ｆｏｕｒ",
       "description": "クラウンハイブリッド",
       "carName": "クラウンハイブリッド",
       "gradeName": "Ｇ－エグゼクティブ Ｆｏｕｒ",
@@ -3884,9 +3883,9 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "トヨタ",
       "seatCapacity": 5,
-      "year": "2019年",
+      "year": "2026年",
       "mileage": "6.8万K",
-      "color": "2019年",
+      "color": "プレシャスシルバー",
       "inspection": "2028",
       "displacement": "2019cc",
       "bodyPrice": "328.6万円",
@@ -3931,7 +3930,7 @@
           "328.6万円"
         ]
       },
-      "updatedAt": "2026-12-26T15:48:54.838Z",
+      "updatedAt": "2026-12-26T19:49:45.202Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3951,8 +3950,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-26T19:46:17.866Z"
+      }
     },
     {
       "stockId": "0902332A30261222W001",
@@ -4709,101 +4707,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261225W001",
-          "title": "ヴォクシー",
-          "description": "ヴォクシー",
-          "carName": "ヴォクシー",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2020年",
-          "mileage": "",
-          "color": "2020年",
-          "inspection": "",
-          "displacement": "2020cc",
-          "bodyPrice": "",
-          "totalPrice": "",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122500100.jpg?1798314377",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261225W001&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261225W001&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261225W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": false,
-            "bodyPrice": false,
-            "totalPrice": false,
-            "imageUrl": true,
-            "priceCandidates": []
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261222W002",
-          "title": "クラウンハイブリッド",
-          "description": "クラウンハイブリッド",
-          "carName": "クラウンハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2019年",
-          "mileage": "6.8万K",
-          "color": "2019年",
-          "inspection": "",
-          "displacement": "2019cc",
-          "bodyPrice": "328.6万円",
-          "totalPrice": "333.3万円",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122200200.jpg?1798314377",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261222W002&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261222W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "333.3万円",
-              "328.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261222W001",
           "title": "カローラツーリング",
           "description": "カローラツーリング",
@@ -5244,7 +5147,7 @@
         "attempts": 0
       }
     ],
-    "completed": 56,
+    "completed": 58,
     "total": 67,
     "failed": []
   }
