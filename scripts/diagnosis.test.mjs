@@ -496,11 +496,11 @@ for (const mode of [1, 2])
     assert.equal(result.mode, "ai");
     const {
       options,
-      specs,
+      specs, makerNames,
       answers: sentAnswers,
     } = JSON.parse(requests.at(-1).input);
     assert.deepEqual(
-      new Set(options.map(([, maker, model]) => maker + "|" + model)),
+      new Set(options.map(([, maker, model]) => (makerNames?.[maker] ?? maker) + "|" + model)),
       new Set(diagnosisRows.map((c) => c.maker + "|" + c.model)),
     );
     assert.ok(
@@ -1463,4 +1463,36 @@ test("validate the comparison and the benefit before combining them", async t =>
   const {result} = await simulate(t, 1, "opening");
   assert.equal(result.recommendations[0].reason,"同じ人数でも運転の場面で選び方が変わります。毎日の使い方に合わせます。");
   assert.doesNotMatch(result.recommendations[1].reason,/99人/);
+});
+
+test("manufacturer knowledge is scoped to model, generation, seats and drive", async () => {
+  const {vehicleKnowledge} = await import("../app/api/_lib/diagnosisEngine.js");
+  const rows = (await import("../data/vehicle-knowledge.json",{with:{type:"json"}})).default;
+  const matched = new Set(diagnosisRows.flatMap(vehicleKnowledge));
+  assert.equal(matched.size,rows.length);
+  for (const row of rows) {
+    assert.match(row.url,/^https:\/\//);
+    assert.ok(row.codes.every(code=>diagnosisRows.some(car=>car.code===code && vehicleKnowledge(car).includes(row))));
+  }
+  const notes = car => vehicleKnowledge(car).map(r=>r.note).join("");
+  const noah = diagnosisRows.find(c=>c.model==="ノア" && c.code==="6AA-ZWR90W" && c.seats===7);
+  assert.match(notes(noah),/停車中/);
+  for (const patch of [{seats:8},{model:"ヴォクシー"},{maker:"ホンダ"},{code:"DAA-ZWR80G"}])
+    assert.doesNotMatch(notes({...noah,...patch}),/停車中/);
+  const hustler = diagnosisRows.find(c=>c.model==="ハスラー" && c.drive==="A" && /MR52S/.test(c.code));
+  assert.match(notes(hustler),/スノーモード/);
+  assert.doesNotMatch(notes({...hustler,drive:"F"}),/スノーモード/);
+  assert.doesNotMatch(notes(diagnosisRows.find(c=>c.code==="6AA-MXWH60")),/回生ブースト/);
+});
+
+test("knowledge is shared across matching variants and sent without URLs or tools", async t => {
+  const {requests,result}=await simulate(t,1,"ok",{requiredSeats:7,desired:{typeKeys:["普通車 ミニバン"]}});
+  assert.equal(result.mode,"ai");
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].tools,undefined);
+  const {insights,options,specs}=JSON.parse(requests[0].input);
+  const entry=insights.find(([id,,text])=>options[id][2]==="ノア" && text.includes("停車中"));
+  assert.ok(entry);
+  assert.ok(entry[1].every(i=>specs[options[entry[0]][3][i]][1]===7));
+  assert.ok(insights.every(([id,variants,note])=>variants.every(i=>options[id][3][i]!==undefined) && !note.includes("https://")));
 });
