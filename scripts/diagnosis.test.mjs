@@ -168,6 +168,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     const picks = Array.from({ length: 5 }, (_, id) => ({
       id: scenario === "invalid" ? 999 : id,
       variant: 0,
+      decidingFactor: "車幅",
       score: 90 - id,
       reason: "今回の暮らしに合わせた提案" + id + "です。",
     }));
@@ -747,6 +748,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
             picks: Array.from({ length: 5 }, (_, id) => ({
               id,
               variant: 0,
+              decidingFactor: "室内高",
               reason: "提案" + id,
               score: 90 - id,
             })),
@@ -1179,6 +1181,7 @@ test("a requested generation in a contrast cannot license a false generation", a
     const variant = crown[3].findIndex(id => eras[specs[id][5]]?.[0] === "220系");
     const picks = [crown,...options.filter(o => o!==crown).slice(0,4)].map(([id],i) => ({
       id, variant:i ? 0 : variant, score:95-i,
+      decidingFactor: "全長",
       reason:i===1 ? "220系以外も候補にできます。この車は220系です。" : "選ぶ理由"+i+"です。購入総額は別途確認しましょう。",
     }));
     return {status:"completed",usage:{input_tokens:100,output_tokens:300},
@@ -1440,4 +1443,13 @@ test("catalogue spacing variations retain manufacturer and exact model", async (
   const {GET}=await import("../app/api/vehicle-photo/route.js");
   const result = await GET(new Request("https://test.invalid/?maker=マツダ&model=MAZDA2"));
   assert.match((await result.json()).imageUrl,/\/10252032_202512\.jpg$/);
+});
+
+test("second-row layouts follow generation and capacity", () => {
+  const row = (model, code, seats) => comparison({model,code,seats}).values["2列目"];
+  assert.match(row("フリード","5BA-GT1",7),/ベンチ/);
+  assert.match(row("フリード","5BA-GT1",6),/独立/);
+  assert.match(row("ステップワゴン","6AA-RP8",7),/独立/);
+  assert.match(row("ステップワゴン","5BA-RP6",8),/ベンチ/);
+  assert.equal(row("ステップワゴン","DBA-RP1",7),undefined);
 });
