@@ -174,7 +174,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     }));
     if (scenario === "opening") {
       picks[0].decidingFactor = "同じ人数でも運転の場面で選び方が変わります";
-      picks[0].reason = "は便利です。毎日の使い方に合わせます。";
+      picks[0].reason = "選んだマツダ2より短いです。は便利です。毎日の使い方に合わせます。";
       picks[1].decidingFactor = "99人乗り仕様です。";
     }
     if (scenario === "audit") picks[0].reason = "山田太郎さんの通勤に合います。家族4人で買い物に使えます。";
