@@ -168,10 +168,15 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     const picks = Array.from({ length: 5 }, (_, id) => ({
       id: scenario === "invalid" ? 999 : id,
       variant: 0,
-      decidingFactor: "車幅",
+      decidingFactor: "",
       score: 90 - id,
       reason: "今回の暮らしに合わせた提案" + id + "です。",
     }));
+    if (scenario === "opening") {
+      picks[0].decidingFactor = "同じ人数でも運転の場面で選び方が変わります";
+      picks[0].reason = "は便利です。毎日の使い方に合わせます。";
+      picks[1].decidingFactor = "99人乗り仕様です。";
+    }
     if (scenario === "audit") picks[0].reason = "山田太郎さんの通勤に合います。家族4人で買い物に使えます。";
     const analyzing = scenario === "profile" || scenario === "electric";
     const profile = analyzing
@@ -748,7 +753,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
             picks: Array.from({ length: 5 }, (_, id) => ({
               id,
               variant: 0,
-              decidingFactor: "室内高",
+              decidingFactor: "",
               reason: "提案" + id,
               score: 90 - id,
             })),
@@ -1181,7 +1186,7 @@ test("a requested generation in a contrast cannot license a false generation", a
     const variant = crown[3].findIndex(id => eras[specs[id][5]]?.[0] === "220系");
     const picks = [crown,...options.filter(o => o!==crown).slice(0,4)].map(([id],i) => ({
       id, variant:i ? 0 : variant, score:95-i,
-      decidingFactor: "全長",
+      decidingFactor: "",
       reason:i===1 ? "220系以外も候補にできます。この車は220系です。" : "選ぶ理由"+i+"です。購入総額は別途確認しましょう。",
     }));
     return {status:"completed",usage:{input_tokens:100,output_tokens:300},
@@ -1452,4 +1457,10 @@ test("second-row layouts follow generation and capacity", () => {
   assert.match(row("ステップワゴン","6AA-RP8",7),/独立/);
   assert.match(row("ステップワゴン","5BA-RP6",8),/ベンチ/);
   assert.equal(row("ステップワゴン","DBA-RP1",7),undefined);
+});
+
+test("validate the comparison and the benefit before combining them", async t => {
+  const {result} = await simulate(t, 1, "opening");
+  assert.equal(result.recommendations[0].reason,"同じ人数でも運転の場面で選び方が変わります。毎日の使い方に合わせます。");
+  assert.doesNotMatch(result.recommendations[1].reason,/99人/);
 });
