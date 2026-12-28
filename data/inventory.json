@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-28T01:24:36.949Z",
+  "updatedAt": "2026-12-28T01:24:41.889Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261228012426423-ksqjn0rg",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-28T01:24:28.209Z",
-    "finishedAt": "2026-12-28T01:24:36.949Z",
-    "durationSeconds": 9,
+    "finishedAt": "2026-12-28T01:24:41.889Z",
+    "durationSeconds": 14,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261228012032842-bj4sbcxm",
       "phase": "details",
       "total": 65,
-      "completed": 54,
-      "remaining": 11,
+      "completed": 56,
+      "remaining": 9,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -3694,7 +3694,7 @@
       "displacement": "2.5L",
       "bodyPrice": "606.7万円",
       "totalPrice": "615.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg?1798421079",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -3723,7 +3723,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-27T21:10:31.491Z",
+      "updatedAt": "2026-12-28T01:24:41.889Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3743,12 +3743,11 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-28T01:21:33.570Z"
+      }
     },
     {
       "stockId": "0902332A30261222W002",
-      "title": "クラウンハイブリッド",
+      "title": "クラウンハイブリッド Ｇ－エグゼクティブ Ｆｏｕｒ",
       "description": "クラウンハイブリッド",
       "carName": "クラウンハイブリッド",
       "gradeName": "Ｇ－エグゼクティブ Ｆｏｕｒ",
@@ -3756,9 +3755,9 @@
       "classificationName": "型式指定番号（5桁） 類別区分番号（4桁） 検索",
       "makerName": "トヨタ",
       "seatCapacity": 5,
-      "year": "2019年",
+      "year": "2026年",
       "mileage": "6.8万K",
-      "color": "2019年",
+      "color": "プレシャスシルバー",
       "inspection": "2028",
       "displacement": "2019cc",
       "bodyPrice": "328.6万円",
@@ -3803,7 +3802,7 @@
           "328.6万円"
         ]
       },
-      "updatedAt": "2026-12-27T21:10:35.886Z",
+      "updatedAt": "2026-12-28T01:24:41.889Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -3823,8 +3822,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-28T01:21:33.571Z"
+      }
     },
     {
       "stockId": "0902332A30261222W001",
@@ -4581,91 +4579,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261206W002",
-          "title": "ヴェルファイアハイブリッド Ｚ プレミア",
-          "description": "ヴェルファイアハイブリッド Ｚ プレミア ４ＷＤ ＧＲパフォーマンスダンパー ＧＲメンバーブレース Ａｐｐｌｅカープレイ パノラミックビュー ＥＴＣ パワーシート シートメモリー パワーバックドア １・２列目シートヒーター＋ベンチレーション",
-          "carName": "ヴェルファイアハイブリッド",
-          "gradeName": "Ｚ プレミア",
-          "gradeExtraInfo": "",
-          "classificationName": "AAHH45W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2023年",
-          "mileage": "4.9万K",
-          "color": "プラチナホワイトパールマイカ",
-          "inspection": "車検整備付",
-          "displacement": "2.5L",
-          "bodyPrice": "606.7万円",
-          "totalPrice": "615.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261206/H/70009023323026120600200.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261206W002",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261206W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261206002&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261222W002",
-          "title": "クラウンハイブリッド",
-          "description": "クラウンハイブリッド",
-          "carName": "クラウンハイブリッド",
-          "gradeName": "",
-          "gradeExtraInfo": "",
-          "classificationName": "",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2019年",
-          "mileage": "6.8万K",
-          "color": "2019年",
-          "inspection": "",
-          "displacement": "2019cc",
-          "bodyPrice": "328.6万円",
-          "totalPrice": "333.3万円",
-          "imageUrl": "https://picture-referrer.goo-net.com/storage-motorgate-preview-product/70009023323026122200200.jpg?1798420893",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261222W002&ScreenId=SIH_001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/newregist/register?kbn=1&client_id=0902332&StockStatus=00180002&StockId=0902332A30261222W002&ScreenId=SIH_001",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261222W002&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "",
-          "sourceStatus": "一時保存",
-          "sourcePageUrl": "https://motorgate.jp/stock/savelist/index/2",
-          "types": [],
-          "typeKeys": [],
-          "listResult": {
-            "carName": true,
-            "gradeName": false,
-            "year": true,
-            "displacement": true,
-            "color": true,
-            "mileage": true,
-            "bodyPrice": true,
-            "totalPrice": true,
-            "imageUrl": true,
-            "priceCandidates": [
-              "333.3万円",
-              "328.6万円"
-            ]
-          }
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261222W001",
           "title": "カローラツーリング",
           "description": "カローラツーリング",
@@ -5106,7 +5019,7 @@
         "attempts": 0
       }
     ],
-    "completed": 54,
+    "completed": 56,
     "total": 65,
     "failed": []
   }
