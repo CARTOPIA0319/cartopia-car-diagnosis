@@ -5,27 +5,13 @@
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
-    "statusText": "分割更新中",
+    "statusText": "更新失敗・保存済み分を保持",
     "runId": "20261228012032842-bj4sbcxm",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-28T01:20:34.759Z",
-    "finishedAt": "2026-12-28T01:20:39.980Z",
-    "durationSeconds": 5,
-    "error": "",
-    "timeout": false,
-    "progress": {
-      "cycleId": "20261228012032842-bj4sbcxm",
-      "phase": "listing",
-      "total": 0,
-      "completed": 0,
-      "remaining": 0,
-      "failed": 0,
-      "failedStockIds": [],
-      "savedPagesRead": 1,
-      "finishedAt": ""
-    },
-    "typeFailed": 1,
-    "typeTimeout": 0
+    "finishedAt": "2026-12-28T01:21:11.585Z",
+    "error": "一時保存一覧2ページ取得: motorgate.jp/stock/savelist/index/2: timeout",
+    "timeout": true
   },
   "counts": {
     "publicVehicles": 55,
@@ -4600,7 +4586,7 @@
       }
     }
   ],
-  "lastFailedAt": "2026-12-11T03:37:28.945Z",
+  "lastFailedAt": "2026-12-28T01:21:11.585Z",
   "revision": "batch-v15-compatibility-fix",
   "syncState": {
     "version": 2,
