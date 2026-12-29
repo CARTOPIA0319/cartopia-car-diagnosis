@@ -1,24 +1,24 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-29T19:16:40.264Z",
+  "updatedAt": "2026-12-29T19:16:57.565Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
     "success": false,
     "statusText": "分割更新中",
-    "runId": "20261229191612736-imo29l50",
+    "runId": "20261229191651054-r5ktlm7k",
     "trigger": "GitHub Actions自動更新",
-    "startedAt": "2026-12-29T19:16:14.676Z",
-    "finishedAt": "2026-12-29T19:16:40.264Z",
-    "durationSeconds": 26,
+    "startedAt": "2026-12-29T19:16:53.077Z",
+    "finishedAt": "2026-12-29T19:16:57.565Z",
+    "durationSeconds": 4,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261229191402108-h0eo3kfp",
       "phase": "details",
       "total": 65,
-      "completed": 40,
-      "remaining": 25,
+      "completed": 42,
+      "remaining": 23,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -2760,7 +2760,7 @@
       "displacement": "1.5L",
       "bodyPrice": "21.2万円",
       "totalPrice": "24.8万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261223/H/70009023323026122300100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261223/H/70009023323026122300100.jpg?1798571814",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261223W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261223001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2787,7 +2787,7 @@
         "EV・HV"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-29T11:20:59.851Z",
+      "updatedAt": "2026-12-29T19:16:57.565Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2807,8 +2807,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-29T19:14:15.954Z"
+      }
     },
     {
       "stockId": "0902332A30261022W001",
@@ -2827,7 +2826,7 @@
       "displacement": "1.8L",
       "bodyPrice": "162.8万円",
       "totalPrice": "167.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg?1798571814",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261022001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -2858,7 +2857,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-29T11:20:59.851Z",
+      "updatedAt": "2026-12-29T19:16:57.565Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -2878,8 +2877,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-29T19:14:15.954Z"
+      }
     },
     {
       "stockId": "0902332A30260907W001",
@@ -4595,78 +4593,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261223W001",
-          "title": "フィット １５ＸＨ ファインスタイル",
-          "description": "フィット １５ＸＨ ファインスタイル ４ＷＤ スタッドレスタイヤ装着 サマータイヤ付き（純正アルミホイール組） ＥＴＣ 純正ナビ バックカメラ ハーフレザーシート 買取車 車検付き 買取車",
-          "carName": "フィット",
-          "gradeName": "１５ＸＨ ファインスタイル",
-          "gradeExtraInfo": "",
-          "classificationName": "GE9",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2013年",
-          "mileage": "10.8万K",
-          "color": "ポリッシュドメタルメタリック",
-          "inspection": "検2027年12月",
-          "displacement": "1.5L",
-          "bodyPrice": "21.2万円",
-          "totalPrice": "24.8万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261223/H/70009023323026122300100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261223W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261223W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261223001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30261022W001",
-          "title": "プリウス Ａ",
-          "description": "プリウス Ａ ４ＷＤ ハイブリッド メッキ加飾 冬タイヤ＋純正ＡＷ組セット Ｆワイパーデアイサー モデリスタ１７インチＡＷ パーキングアシスト クルコン 純正フルセグナビ Ｂｌｕｅｔｏｏｔｈ バックカメラ ＥＴＣ",
-          "carName": "プリウス",
-          "gradeName": "Ａ",
-          "gradeExtraInfo": "",
-          "classificationName": "ZVW55",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2016年",
-          "mileage": "8.5万K",
-          "color": "アティチュードブラックマイカ",
-          "inspection": "検2027年05月",
-          "displacement": "1.8L",
-          "bodyPrice": "162.8万円",
-          "totalPrice": "167.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261022/H/70009023323026102200100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261022W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261022W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261022001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30260907W001",
           "title": "ミニキャブトラック ダンプ",
           "description": "ミニキャブトラック ダンプ 切替式４ＷＤ 電動式ダンプ 走行距離７０００キロ台 下廻り防錆処理施工済 社外１２インチアルミホイール フォグ エアコン パワーウィンドウ パワステ",
@@ -5624,7 +5550,7 @@
         "attempts": 0
       }
     ],
-    "completed": 40,
+    "completed": 42,
     "total": 65,
     "failed": []
   }
