@@ -321,6 +321,13 @@ function sentenceIssue(text, car, context, selected) {
       /\d(?:\.\d+)?(?:mm|cm|kg|km\s*\/\s*L|m(?![a-z])|ミリ|メートル)/i.test(text))
     return "UNVERIFIED_MEASURE";
   const compact = text.replace(/\s/g, "");
+  if (/(?:車種区分|希望の.{1,15}タイプ).{0,5}(?:異な|違い)/.test(compact))
+    return "TYPE_CONTRADICTION";
+  // These designations must be supported by this exact variant, not a peer.
+  const claims = [/5ナンバー|五ナンバー/, /デフロック/, /ターボ/, /強化リヤサスペンション/];
+  for (const expression of claims)
+    if (expression.test(compact) && !vehicleKnowledge(car).some(x=>expression.test(x.note)))
+      return "UNSUPPORTED_VARIANT";
   const row = comparison(car).values["2列目"] ?? "";
   if (/全員乗車|満席/.test(compact) && /まま.{0,12}(?:3列目|後席).{0,12}(?:倒せ|格納でき)/.test(compact))
     return "SEAT_LAYOUT";
@@ -560,7 +567,20 @@ function checkPicks(picks, candidates, input, meter) {
   if (!publishable.length) throw Error("EMPTY_REASON");
   delete meter.position;
   meter.stage = "render";
-  return publishable.slice(0, 5);
+  const cards = publishable.slice(0, 5);
+  const openings = new Set();
+  for (const [i, p] of cards.entries()) {
+    const parts = p.reason.match(/^([^。！？!?]+[。！？!?]+)(.+)$/su);
+    if (!parts) continue;
+    const key = normalize(parts[1]).replace(/[0-9０-９]/g,n=>"〇一二三四五六七八九"[Number(n)]);
+    if (openings.has(key) && !/^(?:その|この|は|また|これに)/.test(parts[2]) &&
+        !cards.some(other=>other!==p && other.reason===parts[2])) {
+      p.reason = parts[2];
+      (meter.omissions ??= []).push({position:i+1,field:"reason",code:"REPEATED_OPENING"});
+    }
+    openings.add(key);
+  }
+  return cards;
 }
 const horizons = [3, 5, 10];
 const schoolAges = { "小学生（年齢未指定）": [6, 12], "中学生": [12, 15], "高校生": [15, 18] };
@@ -588,7 +608,10 @@ export function lifeStage(input) {
 
 function formatAdvice(advice) {
   return horizons.flatMap(years => {
-    const text = advice["in" + years].trim().replace(/^【\d+年後】[：:、\s]*|^\d+年後[：:、\s]+/, "");
+    const text = advice["in" + years].trim()
+      .replace(/予算内とは断定しないでください/g,"諸費用を含む見積額で比べてください")
+      .replace(/購入額が予算内とは断定せず/g,"購入額は諸費用を含めて比べ")
+      .replace(/^【\d+年後】[：:、\s]*|^\d+年後[：:、\s]+/, "");
     if (!text || /https?:|[<>@]|\d{8}|【|】/.test(text)) return [];
     return ["【" + years + "年後】", text];
   }).join("\n");

@@ -172,6 +172,12 @@ async function simulate(t, mode, scenario = "ok", input = four) {
       score: 90 - id,
       reason: "今回の暮らしに合わせた提案" + id + "です。",
     }));
+    if (scenario === "crossModel") {
+      picks[0].decidingFactor = picks[1].decidingFactor = "同じ条件を満たす構成です。";
+      picks[2].decidingFactor = "5ナンバーの個人利用を考えたワゴンです。";
+      picks[3].decidingFactor = "希望の車種区分が異なります。";
+      picks[4].decidingFactor = "後席を荷室側に寄せてください。";
+    }
     if (scenario === "opening") {
       picks[0].decidingFactor = "同じ人数でも運転の場面で選び方が変わります";
       picks[0].reason = "選んだマツダ2より短いです。は便利です。毎日の使い方に合わせます。";
@@ -1551,4 +1557,13 @@ test("broad selection sends no vehicle points or unrelated power specs",async t=
   assert.deepEqual(payload.answers.desired.weightedPreferences,[{label:"室内が広い"}]);
   assert.ok(payload.guide.some(t=>t.includes("最後列")));
   assert.ok(payload.guide.some(t=>t.includes("介助")));
+});
+
+test("cross-model claims, repeated openings and seat directions are isolated", async t=>{
+  const {result}=await simulate(t,1,"crossModel");
+  assert.equal(result.mode,"ai");
+  assert.equal(result.recommendations.length,5);
+  assert.match(result.recommendations[0].reason,/同じ条件/);
+  for(const car of result.recommendations.slice(1))
+    assert.doesNotMatch(car.reason,/同じ条件|5ナンバー|車種区分|荷室側/);
 });
