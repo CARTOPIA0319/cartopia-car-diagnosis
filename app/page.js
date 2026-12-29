@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AGE_AND_EXTERIOR_REASON, SIMPLE_STYLE, FUEL_PREFERENCE, COMFORT_PREFERENCE, IMPRESSION_OPTIONS,
   migrateDiagnosisForm, ownedCarsComplete,
@@ -429,11 +429,21 @@ function VehiclePhoto({ maker, model }) {
       .catch(() => {});
     return () => { active = false; controller.abort(); };
   }, [maker, model]);
+  // A stalled large catalogue request may never fire onError. Keep the
+  // independent gallery request alive while the smaller image takes over.
+  const photoRef = useRef(null);
+  useEffect(() => {
+    if (!photo || large || size !== 0) return;
+    const timer = setTimeout(() => {
+      if (!photoRef.current?.naturalWidth) setSize(1);
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [photo, large, size]);
   if (!photo || (!large && size > 1)) return null;
   const src = large || (size === 0 ? photo.replace("/catalog/photo/m/", "/catalog/photo/l/") : photo);
   return (
     <figure className="vehicle-photo">
-      <img key={src} src={src} referrerPolicy="no-referrer" alt={maker + " " + model} loading="lazy" onError={() => large ? setLarge(null) : setSize(size + 1)} />
+      <img ref={photoRef} key={src} src={src} referrerPolicy="no-referrer" alt={maker + " " + model} loading="eager" onError={() => large ? setLarge(null) : setSize(size + 1)} />
       <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
     </figure>
   );

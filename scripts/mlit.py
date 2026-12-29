@@ -75,7 +75,7 @@ def sheets(path):
             ]
 
 
-def historical_pdf(path, stats):
+def historical_pdf(path, stats, details=None):
     # 2009–12. Require the model, code, seat count and drive on the same baseline.
     import pymupdf as pdf
 
@@ -141,6 +141,13 @@ def historical_pdf(path, stats):
                     t for xx, t in line if abs(xx - drive) < 6 and t in ("A", "F", "R")
                 ]
                 if len(names) == len(seats) == len(drives) == 1:
+                    if details is not None:
+                        def value(header):
+                            pos = axis(header)
+                            found = {t for xx,t in line if pos and abs(xx-pos)<6}
+                            return next(iter(found)) if len(found)==1 else ""
+                        key = f"{path.name}|PDFページ|{page.number+1}|{modelcode}|{seats[0]}|{drives[0]}"
+                        details[key].append(mechanics(value("車両重量"), value("総排"), value("変速装置")))
                     yield maker, names[0], modelcode, seats[0], drives[
                         0
                     ], "", "PDFページ", page.number + 1, False
@@ -212,15 +219,43 @@ def parse(path, stats):
             yield maker, model, code, int(seats), d, variant, sheet, i, hybrid
 
 
+def mechanics(kg, disp, gear):
+    if re.fullmatch(r"[1-9],\d{3}", kg):
+        kg = kg.replace(",", "")
+    facts = {}
+    if kg.isdigit() and 350 <= int(kg) <= 4500:
+        facts["車両重量kg"] = int(kg)
+    if re.fullmatch(r"\d(?:[.]\d{1,3})?", disp) and 0.3 <= float(disp) <= 9:
+        facts["排気量L"] = float(disp)
+    if re.fullmatch(r"(?:CVT(?:[(]E[)])?|[4-9]M?T|10AT|[3-9]AT|[5-9]DCT)", gear):
+        facts["変速機"] = gear
+    return facts
+
+
 def comparison_snapshot(data, previous):
     """Refresh exact government rows only; preserve reviewed manufacturer evidence."""
     targets = defaultdict(dict)
+    pdfs = defaultdict(set)
     for _, _, code, seats, drive, _, _, refs in data["specs"]:
         idx, sheet, number, variant = refs[-1]
         url = data["sources"][idx]["url"]
+        if sheet == "PDFページ" and url.startswith("https://www.mlit.go.jp/") and url.endswith(".pdf"):
+            pdfs[url].add(f"{Path(url).name}|PDFページ|{number}|{code}|{seats}|{drive}")
         if number and url.startswith("https://www.mlit.go.jp/") and url.endswith((".xls", ".xlsx")):
             targets[url][sheet, number] = (code, seats, drive, variant)
     readings = {}
+    engineering = {}
+    for url, keys in pdfs.items():
+        details = defaultdict(list)
+        for _ in historical_pdf(get(url), defaultdict(int), details):
+            pass
+        for key in sorted(keys):
+            variants = details[key]
+            if variants:
+                # Do not infer a trim when a PDF contains multiple rows.
+                common = {k:v for k,v in variants[0].items() if all(x.get(k)==v for x in variants)}
+                if common:
+                    engineering[key] = common
     for url, wanted in targets.items():
         path = get(url)
         for sheet, rows, merges in sheets(path):
@@ -232,37 +267,49 @@ def comparison_snapshot(data, previous):
             ]
             def column(label):
                 return next((j for j, h in enumerate(headers) if label in h), None)
+            # Take only single values on the same verified row as the fuel figure.
+            mass, litres, gearbox = (column(k) for k in ("車両重量(kg)", "総排気量(L)", "変速装置"))
             seat, drive = column("乗車定員"), column("駆動")
             offset = int(len(headers) > 4 and "型式" not in headers[3] and "型式" in headers[4])
             metric = next(((cycle, j) for cycle in ("WLTC", "JC08")
                            for j,h in enumerate(headers)
                            if cycle+"モード" in h and "燃費" in h and "km/L" in h), None)
-            if metric is None or seat is None or drive is None:
+            if seat is None or drive is None:
                 continue
-            cycle, j = metric
+            cycle, j = metric or (None, None)
             for top, end, col, right in merges:
-                if col + 1 == right and col in (seat, drive, 3+offset, 4+offset, j):
+                if col + 1 == right and col in (seat, drive, 3+offset, 4+offset, j, mass, litres, gearbox):
                     for n in range(top+1, end):
                         rows[n][col] = rows[top][col]
             for (tab, number), (code, count, axle, variant) in wanted.items():
                 if tab != sheet:
                     continue
                 row = rows[number-1]
-                value = row[j]
+                value = row[j] if metric else None
                 if (norm(row[3+offset]).replace(" ", "") != code
                     or norm(row[seat]) != str(count) or norm(row[drive]) != axle
                     or (variant and norm(row[4]) != variant)
-                    or type(value) not in (int, float) or not 3 < value < 55):
+                    ):
                     continue
                 key = f"{path.name}|{sheet}|{number}"
-                readings[key] = [code, count, axle, value, cycle]
+                if type(value) in (int, float) and 3 < value < 55:
+                    readings[key] = [code, count, axle, value, cycle]
+                def cell(col):
+                    return norm(row[col]).replace(" ", "") if col is not None and col < seat else ""
+                kg, disp, gear = cell(mass), cell(litres), cell(gearbox).upper()
+                facts = mechanics(kg, disp, gear)
+                if facts:
+                    engineering[key if key in readings else f"{key}|{code}|{count}|{axle}"] = facts
     old = previous.get("fuel", previous.get("wltc", {}))
     if not readings or len(readings) < len(old):
         raise ValueError("comparison coverage decreased; keep previous snapshot")
     for key in old.keys() & readings.keys():
         if readings[key][:len(old[key])] != old[key]:
             raise ValueError("changed comparison row requires review: " + key)
-    return {**{k:v for k,v in previous.items() if k != "wltc"}, "fuel": readings}
+    for key, old_values in previous.get("engineering", {}).items():
+        if engineering.get(key) != old_values:
+            raise ValueError("engineering data needs review: " + key)
+    return {**{k:v for k,v in previous.items() if k != "wltc"}, "fuel": readings, "engineering": engineering}
 
 
 def variants(text):

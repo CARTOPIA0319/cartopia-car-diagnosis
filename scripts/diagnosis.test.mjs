@@ -1496,3 +1496,59 @@ test("knowledge is shared across matching variants and sent without URLs or tool
   assert.ok(entry[1].every(i=>specs[options[entry[0]][3][i]][1]===7));
   assert.ok(insights.every(([id,variants,note])=>variants.every(i=>options[id][3][i]!==undefined) && !note.includes("https://")));
 });
+
+test("engineering figures require the precise source row and drivetrain", async () => {
+  const {engineering}=await import("../app/api/_lib/diagnosisEngine.js");
+  const kei=diagnosisRows.find(c=>c.model==="Kei" && c.code==="CBA-HN22S");
+  assert.equal(engineering(kei)["車両重量kg"],760);
+  assert.equal(engineering({...kei,drive:"A"}),undefined);
+  const yaris=diagnosisRows.find(c=>c.model==="ヤリス" && c.code==="5BA-KSP210");
+  assert.equal(engineering(yaris)["最大トルクNm"],92);
+  assert.equal(engineering({...yaris,model:"ヤリスクロス"})?.["最大トルクNm"],undefined);
+  assert.equal(engineering({...yaris,code:"unknown"}),undefined);
+});
+
+test("multiple wishes and free text select evidence without ranking points", async () => {
+  const {consultation}=await import("../app/api/_lib/diagnosisEngine.js");
+  const a=consultation({otherRequest:"坂道での合流と保育園送迎",desired:{weightedPreferences:[{label:"荷室が広い"}]}});
+  assert.ok(a.mechanical && a.relevant("乗降グリップ") && a.relevant("荷室") && a.relevant("ターボ"));
+  assert.equal(consultation({otherRequest:"送迎"}).mechanical,false);
+});
+
+test("equivalent variants retain Corolla evidence without borrowing from another code",async()=>{
+  const {vehicleKnowledge}=await import("../app/api/_lib/diagnosisEngine.js");
+  const all=match({requiredSeats:1,otherRequest:"外車も検討"}).candidates;
+  for(const name of ["カローラスポーツ","カローラツーリング"])
+    assert.ok(all.find(c=>c.model===name).options.some(c=>vehicleKnowledge(c).length));
+});
+
+test("school run catalogue lookup does not require maker HTML",async()=>{
+  const {GET}=await import("../app/api/vehicle-photo/route.js");
+  for (const [maker,model,id] of [["スズキ","エブリイワゴン","10552011"],["ダイハツ","タント","10502014"]]) {
+    const {imageUrl}=await (await GET(new Request("https://test.invalid/?"+new URLSearchParams({maker,model})))).json();
+    assert.ok(imageUrl.includes("/"+id+"_"));
+  }
+});
+
+test("all manufacturer power ratings resolve only on documented vehicles", async () => {
+  const {ratings}= (await import("../data/comparison.json",{with:{type:"json"}})).default;
+  const {engineering}=await import("../app/api/_lib/diagnosisEngine.js");
+  for (const entry of ratings) for (const code of entry.codes) {
+    const row=diagnosisRows.find(c=>c.maker===entry.maker&&c.model===entry.model&&c.code===code);
+    assert.ok(row);
+    assert.equal(engineering(row)["最高出力kW"],entry.values["最高出力kW"]);
+    assert.ok(entry.values["最大トルクNm"]>0);
+    assert.match(entry.url,/^https:\/\//);
+    assert.equal(engineering({...row,maker:"不一致"})?.["最高出力kW"],undefined);
+  }
+});
+
+test("broad selection sends no vehicle points or unrelated power specs",async t=>{
+  const {requests,result}=await simulate(t,1,"ok",{requiredSeats:4,otherRequest:"保育園の送迎",desired:{weightedPreferences:[{label:"室内が広い",weight:85}]}});
+  const payload=JSON.parse(requests.at(-1).input);
+  assert.equal(result.mode,"ai");
+  assert.ok(payload.insights.every(x=>!x[2].startsWith("engine ")));
+  assert.deepEqual(payload.answers.desired.weightedPreferences,[{label:"室内が広い"}]);
+  assert.ok(payload.guide.some(t=>t.includes("最後列")));
+  assert.ok(payload.guide.some(t=>t.includes("介助")));
+});
