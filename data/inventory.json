@@ -1,6 +1,6 @@
 {
   "codeVersion": "resumable-batch-v14",
-  "updatedAt": "2026-12-30T17:40:33.016Z",
+  "updatedAt": "2026-12-30T17:40:38.601Z",
   "source": "motorgate",
   "updateMode": "resumable-batch",
   "lastUpdateStatus": {
@@ -9,16 +9,16 @@
     "runId": "20261230174003004-61t0y2zl",
     "trigger": "GitHub Actions自動更新",
     "startedAt": "2026-12-30T17:40:05.003Z",
-    "finishedAt": "2026-12-30T17:40:33.016Z",
-    "durationSeconds": 28,
+    "finishedAt": "2026-12-30T17:40:38.601Z",
+    "durationSeconds": 34,
     "error": "",
     "timeout": false,
     "progress": {
       "cycleId": "20261230174003004-61t0y2zl",
       "phase": "details",
       "total": 65,
-      "completed": 8,
-      "remaining": 57,
+      "completed": 10,
+      "remaining": 55,
       "failed": 0,
       "failedStockIds": [],
       "savedPagesRead": 2,
@@ -634,7 +634,7 @@
       "displacement": "660cc",
       "bodyPrice": "138.5万円",
       "totalPrice": "142.3万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30261102/H/70009023323026110200100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30261102/H/70009023323026110200100.jpg?1798652436",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261102W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261102001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -661,7 +661,7 @@
         "特にこだわりはない"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-30T08:00:54.181Z",
+      "updatedAt": "2026-12-30T17:40:38.601Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -681,8 +681,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-30T17:40:12.261Z"
+      }
     },
     {
       "stockId": "0902332A30260604W001",
@@ -701,7 +700,7 @@
       "displacement": "2.0L",
       "bodyPrice": "312.5万円",
       "totalPrice": "321.2万円",
-      "imageUrl": "https://picture1.goo-net.com/7000902332/30260604/H/70009023323026060400100.jpg",
+      "imageUrl": "https://picture1.goo-net.com/7000902332/30260604/H/70009023323026060400100.jpg?1798652435",
       "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260604W001",
       "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260604001&area_cd=11",
       "sourceStatus": "掲載在庫",
@@ -728,7 +727,7 @@
         "スポーティ"
       ],
       "listResult": null,
-      "updatedAt": "2026-12-30T08:00:54.181Z",
+      "updatedAt": "2026-12-30T17:40:38.601Z",
       "typeResult": {
         "status": 200,
         "success": true,
@@ -748,8 +747,7 @@
         "mileage": true,
         "color": true,
         "imageUrl": true
-      },
-      "listUpdatedAt": "2026-12-30T17:40:12.261Z"
+      }
     },
     {
       "stockId": "0902332A30261015W003",
@@ -4627,78 +4625,6 @@
     "queue": [
       {
         "vehicle": {
-          "stockId": "0902332A30261102W001",
-          "title": "Ｎ－ＶＡＮ＋スタイル ファン・ターボ",
-          "description": "Ｎ－ＶＡＮ＋スタイル ファン・ターボ ４ＷＤ ターボ ルーフキャリア 純正エンジンスターター アダプティブクルーズコントロール 純正８インチナビ フルセグ Ｂｌｕｅｔｏｏｔｈ バックカメラ パーキングソナー ＬＥＤヘッドライト・フォグ",
-          "carName": "Ｎ－ＶＡＮ＋スタイル",
-          "gradeName": "ファン・ターボ",
-          "gradeExtraInfo": "",
-          "classificationName": "JJ2",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2022年",
-          "mileage": "7万K",
-          "color": "ナイトホークブラックパール",
-          "inspection": "車検整備付",
-          "displacement": "660cc",
-          "bodyPrice": "138.5万円",
-          "totalPrice": "142.3万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30261102/H/70009023323026110200100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30261102W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261102W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261102W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261102W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261102W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30261102W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230261102001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
-          "stockId": "0902332A30260604W001",
-          "title": "ＲＸ ＲＸ２００ｔ Ｆスポーツ",
-          "description": "ＲＸ ＲＸ２００ｔ Ｆスポーツ ４ＷＤ ターボ サンルーフ パワーバックドア 純正ＥＧスターター 純正１２．３インチワイドナビ ＨＵＤ サイド・バックカメラ シートベンチレーション ハンドルヒーター パドルシフト クリアランスソナー",
-          "carName": "ＲＸ",
-          "gradeName": "ＲＸ２００ｔ Ｆスポーツ",
-          "gradeExtraInfo": "",
-          "classificationName": "AGL25W",
-          "makerName": "",
-          "seatCapacity": null,
-          "year": "2015年",
-          "mileage": "7.4万K",
-          "color": "ホワイトノーヴァガラスフレーク",
-          "inspection": "車検整備付",
-          "displacement": "2.0L",
-          "bodyPrice": "312.5万円",
-          "totalPrice": "321.2万円",
-          "imageUrl": "https://picture1.goo-net.com/7000902332/30260604/H/70009023323026060400100.jpg",
-          "detailUrl": "https://motorgate.jp/stock/detail?ClientId=0902332&StockId=0902332A30260604W001",
-          "editUrl": "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260604W001&StockStatus=00180002&ScreenId=CB101GR",
-          "editUrls": [
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260604W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260604W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260604W001&StockStatus=00180002&ScreenId=CB101GR",
-            "https://motorgate.jp/car/edit/new?kbn=1&ClientId=0902332&StockId=0902332A30260604W001&StockStatus=00180002&ScreenId=CB101GR"
-          ],
-          "gooUrl": "http://www.goo-net.com/php/search/spread.php?goo_car_id=700090233230260604001&area_cd=11",
-          "sourceStatus": "掲載在庫",
-          "sourcePageUrl": "",
-          "types": [],
-          "typeKeys": [],
-          "listResult": null
-        },
-        "attempts": 0
-      },
-      {
-        "vehicle": {
           "stockId": "0902332A30261015W003",
           "title": "ＸＶ アドバンス",
           "description": "ＸＶ アドバンス ４ＷＤ ネイビーレザーシート 前席ヒーター付きメモリーパワーシート 純正ナビ サイド／バックカメラ ＥＴＣ２．０ アイサイト ＢＳＭ クルーズコントロール Ｘ－ＭＯＤＥ パドルシフト ＵＳＢポート",
@@ -6808,7 +6734,7 @@
         "attempts": 0
       }
     ],
-    "completed": 8,
+    "completed": 10,
     "total": 65,
     "failed": []
   }
