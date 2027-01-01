@@ -1,10 +1,86 @@
+import { DOMESTIC_MODEL_DICTIONARY } from "./domesticModelDictionary.js";
 import { diagnosisRows as cars, match, budgetFor } from "./vehicleMatcher.js";
 import evidence from "../../../data/comparison.json" with { type: "json" };
 
+import { vehicleKnowledge } from "./vehicleMatcher.js";
+export { vehicleKnowledge };
+
+// Match topics, never score cars. Free text may request several unrelated themes.
+const themes = [
+  [/加速|走り|合流|高速|坂道|スポーティ|追越|ターボ/, /加速|駆動|低回転|ターボ|操縦|応答|重心|モーター|トルク/, "発進応答は停止から低速まで。高速合流・追越しの余力は別の根拠が必要。排気量や重量だけで速さを断定しない"],
+  [/乗り心地|静粛|長距離|旅行|酔い|疲れ/, /振動|静か|静粛|シート|姿勢|背もたれ|視界|車酔い|遮音|防音|乗り心地/, "同乗者の視界・姿勢と遮音対策を区別"],
+  [/運転しにくい|運転しやすい|小回り|狭い|駐車|大きすぎ|大きい車|交代|コンパクトカー|スタンダード/, /視界|見通し|窓柱|運転|操舵|回り|取り回し|ハンドル/, "死角・切り返し・運転姿勢のどれが課題か。同一条件の寸法だけ比較"],
+  [/スライド|送迎|乗降|介助|乗り降り|幼児|子ども|通院|保育|乗せ降ろし/, /乗降|開口|段差|床|グリップ|持ち手|世話|乗り口|乗り降り/, "誰がどの側から手を添えるか。年齢だけで介助の要否を決めない"],
+  [/人数|室内|小さすぎ|小さい車|ミニバン|後席|3列|三列/, /席|列目|室内|空間|床|天井/, "定員を満たした上で最後列の使い方を区別"],
+  [/買い物|荷物|荷室|積載|農作業|トラック|ステーションワゴン|キャンプ|アウトドア|車中泊/, /荷|収納|格納|積|床|収納|倒し|かご|長物/, "全員が乗る時の積載と空席が使える時を分ける"],
+  [/安全|事故|ブレーキ/, /軽減ブレーキ|運転支援|踏み間違い|衝突/, "年式と標準装備の範囲が不明なら優劣不明"],
+  [/4WD|四駆|積雪|雪道|SUV|悪路/, /四輪|全輪|駆動|スノー|悪路|フレーム/, "駆動制御と路面用途を対応させ、制動の優位は断定しない"],
+  [/維持費|燃費|ガソリン|経済性|充電|EV|HV|電気|ハイブリッド/i, /電気|充電|回生|電動|ハイブリッド|燃料|発電|軽油/, "外部充電の可否と用途を区別。維持費は燃費単独で決めない"],
+  [/高級感|かっこいい|かわいい|デザイン|シンプル|ノーマル|カスタム|商用車|見栄え|車高|セダン|外装/, /デザイン|外観|仕立て|丸み|装飾|素材|シルエット|造形/, "外観の好みと実用性の優先度は本人の印象回答に従う"],
+  [/故障|不具合|古くなった|劣化|予算|万円/, /世代|保証|整備/, "個体の故障・外装状態や市場価格は不明。在庫例から予算内としない"],
+];
+export function consultation(input) {
+  const h = input.household ?? {}, d = input.desired ?? {};
+  const text = [input.otherRequest, h.replacementReasons, h.replacementReasonMemo,
+    d.typeKeys, d.weightedPreferences?.map(p=>p.label), d.impressionPriority,
+    input.avoid?.none ? "" : [input.avoid?.conditions,input.avoid?.reason,input.avoid?.manufacturerReason,input.avoid?.modelReason]].join(" ").normalize("NFKC");
+  const active = themes.filter(([pattern]) => pattern.test(text));
+  return {
+    relevant: note => active.some(([,pattern])=>pattern.test(note)),
+    guide: active.map(([, , guide])=>guide),
+    merging: /合流|追越|追い越|高速域/.test(text) && !/発進|出足|低速/.test(text),
+    mechanical: /加速|走り|高速|合流|坂道|ターボ|変速|車重|排気量|トルク|出力|スポーティ/.test(text),
+    powerData: /過給|自然吸気|スーパーチャージャー|馬力|車両重量|モーター性能|システム総合/.test(text),
+    economy: /燃費|維持費|ガソリン|経済性|給油|電費/.test(text),
+  };
+}
+function publishedRating(car) {
+  return evidence.ratings.find(row => row.maker === car.maker &&
+    row.model === car.model && row.codes.includes(car.code));
+}
+// Reject a changed drivetrain, source row or power classification even when
+// the same type code also occurs on a different variant.
+function engineeringKey(c) {
+  return JSON.stringify([c.maker,c.model,c.code,c.drive,c.power,c.seats,c.variant,
+    c.source?.url,c.source?.title]);
+}
+const verifiedExamples = new Set(cars.map(engineeringKey));
+export function engineering(car) {
+  if (!verifiedExamples.has(engineeringKey(car))) return;
+  const rating = publishedRating(car);
+  const base = publishedRow(car);
+  const detail = evidence.powerDetails.find(row =>
+    row.maker === car.maker && row.model === car.model && row.code === car.code &&
+    row.variants.includes(car.drive + "|" + car.power));
+  return rating || detail ? {...base, ...rating?.values, ...detail?.values} : base;
+}
+// Keep each unit and power source explicit, including the torque speed band.
+function mechanicalLine(e) {
+  const values = [
+    e.車両重量kg || e.車両重量範囲kg ? (e.車両重量kg || e.車両重量範囲kg)+"kg" : "",
+    e.排気量L && e.排気量L+"L", e.変速機?.replace(/\(.*LTC\)$/, ""), e.吸気,
+    e.動力部 && e.動力部+e.最高出力kW+"kW/"+e.最大トルクNm+"Nm"+
+      (e.最大トルクrpm ? "@"+e.最大トルクrpm+"rpm" : ""),
+    e.モーター出力kW && (e.後モーター出力kW?"前":"")+"モーター"+e.モーター出力kW+"kW/"+e.モータートルクNm+"Nm",
+    e.後モーター出力kW && "後モーター"+e.後モーター出力kW+"kW/"+e.後モータートルクNm+"Nm",
+    e.システム最高出力kW && "システム最高"+e.システム最高出力kW+"kW",
+    e.別グレード例_重量等と結合不可 && "別グレード例(重量等と結合不可):"+e.別グレード例_重量等と結合不可,
+  ];
+  return "engine " + values.filter(Boolean).join(" ");
+}
+function publishedRow(car) {
+  const ref = car.source?.title.match(/加工・(.+) (\d+)行?$/);
+  if (!ref) return;
+  const key = [car.source.url.split("/").pop(), ref[1], ref[2]].join("|");
+  const fuel = evidence.fuel[key];
+  if (fuel && fuel[0] === car.code && fuel[1] === car.seats && fuel[2] === car.drive)
+    return evidence.engineering?.[key];
+  return evidence.engineering?.[[key, car.code, car.seats, car.drive].join("|")];
+}
 // Only the exact published example; no lookup by family or production year alone.
 export function comparison(car) {
   const sheet = evidence.dimensions.find(
-    (s) => s.model === car.model && s.codes.includes(car.code),
+    (s) => (!s.maker || s.maker === car.maker) && s.model === car.model && s.codes.includes(car.code),
   );
   const source = car.source;
   const row = source?.title.match(/加工・(.+) (\d+)行$/);
@@ -24,7 +100,7 @@ const units = { 最小回転半径: "m", 最大積載量: "kg", WLTC: "km/L", JC
 function expandFacts(sentence, car) {
   const { values } = comparison(car);
   return sentence.replaceAll("】【", "】、【").replace(/【([^】]+)】/g, (token, field) =>
-    Object.hasOwn(values, field)
+    Number.isFinite(values[field])
       ? field + (["WLTC", "JC08"].includes(field) ? "モード燃費" : "") + values[field] + (units[field] ?? "mm")
       : token,
   );
@@ -38,10 +114,18 @@ const analysis =
 const ranking =
   instructions +
   `候補は[id,メーカー,車種,仕様番号一覧]。specs[仕様番号]は[タイプ番号,定員,駆動(A全輪/F前輪/R後輪),資料区分,スライドドア,世代番号,在庫参考](nullは不明)。types[タイプ番号]が車体分類、eras[世代番号]は[世代,概算販売時期]（生産は生産期間のみ）。variantは各候補の一覧内の位置で、仕様番号ではない。profileがあれば全回答と照合して優先順位・家族・不満・役割分担を比較に反映。budgetは明示された購入予算(万円)。在庫参考は同名車の参考例で仕様一致や相場を示さない。条件が同程度なら期間内の予算例を優先、予算超の例だけに偏らせない。予算内と断定しない。車種を推薦し、仕様は一例とする。資料区分のガソリン、ディーゼルはハイブリッドを含み得る。希望メーカーは優先し、無指定なら日本メーカーの候補を基本とする。希望条件の「燃費が良い」は燃費を重視する希望で、HV・EV・PHEVの必須条件ではない。確認済み燃費と用途に合う低燃費ガソリン車も比較する。「乗り心地・静粛性」は両方の希望。「運転しやすい」は確認できる車幅・全長・最小回転半径などを利用目的と照合するが、根拠なく扱いやすさを断定しない。desired.impressionPriorityは周囲からの印象に対する本人の価値観。気にしない人には実用性・経済性を優先し、多少気になる人には両者のバランス、重視する人には確認できる車種カテゴリーと本人の見た目の好みを加味して順位を決める。高級車を押し付けず、他の希望や絶対条件を無視しない。社会的優劣や家庭の経済状況を推測せず、子どもや家族がどう感じるかを断定しない。車種名の並び順や候補IDの小ささを推薦根拠にしない。お客様の必要条件・現在の不満・現実の使い方を優先し、上位5車種と、文章の検証で欠けた場合に備えた次点1車種を選ぶ。picksは候補6車種以上で6件、未満なら全件。予備も独立した自然な理由を付け、「予備」「順位」「次点」や他の順位番号は書かない。idは候補の先頭の番号、variantはその候補内の0始まりの位置。先頭仕様なら0。選んだ仕様だけを根拠にする。scoreは相性の目安を0〜100の整数で降順。車種の重複禁止。
-factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。比較値がある場合、回答に即した違いを選び、例「【全幅】なので駐車枠の左右を…」のように【全幅】【全長】【室内高】【室内幅】【最小回転半径】【最大積載量】【WLTC】【JC08】【後席ステップ地上高】【乗り込み口地上高】【3列目格納時の荷室幅】【後席使用時の荷室長】から該当する記号だけを使う。プログラムが項目名・数値・単位を挿入する。数値や単位を自分で書かない。他車の値や別仕様の記号は禁止。記号は1文に1つ、順位を決めた違いに絞る。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
+factKeysがあれば比較項目の略号→正式名。本文の記号には正式名だけ使用。factsは候補idをキーとし、facts[id][variant]がその仕様の比較値。nullは未確認。数値のみはWLTC、Jで始まる値はJC08。測定方式が異なる燃費を比べない。比較値は選択した仕様例限定。寸法mm、最小回転半径m、最大積載量kg、WLTCは国交省の例のカタログ燃費km/Lで実燃費ではない。数値・記号は本文に転記しない。比較には「全幅が狭い」「天井が高い」等の自然な日本語を使う。2列目の情報は記載のある仕様だけ使用。全員乗車時に3列目を格納できると扱わない。後席ステップと乗り込み口は測定箇所が違うので直接比較しない。寸法から乗降性や荷室、取り回しの優劣を断定しない。記録がない車を劣ると扱わない。同条件なら重視する場面と妥協点を車ごとに変える。
 買替時は残す車と替える車を区別し、残す車が担う用途を新車の選定理由にしない。買い替え理由が色・外観・デザインの不満だけなら、それを車格や大きさの不満と解釈しない。currentVehiclesは現在の車の確認済み分類。従来の使い勝手を維持できる近い車格・用途から比較し、車格を大きく変えるときは回答にある具体的な必要性と負担の両方を説明する。2人以下・車体指定なし・運転しやすさ重視なら、軽やコンパクトなど日常の取り回しと必要な広さを両立する車をまず検討し、大型SUV等を広い・燃費が良いだけで首位に置かない。現在の車の色だけで性別や嗜好を決めつけない。首位の理由では現在の不満をどう緩和し、何を新しい車に任せるかを明確に。予算があれば購入総額を優先し、価格不明なら予算内とは言わず、購入費と維持費を区別した選び方を一度だけ伝える。似た候補は生活場面・重視点を先に分け、例えば同じスライドドアでも、乗降の段差と車内で子どもを手伝う姿勢は別の観点。実際の回答と資料にある点だけを使う。比較可能な差がなければ無理に勝敗をつけない。
-reasonは販売店のスタッフがお客様と話すような、自然で簡潔な日本語（原則2文、50〜90字）。診断の説明ではなく、その車にすると暮らしの何がどう変わるか、なぜその車を選ぶとよいかを伝える。まず一番重要な悩みや希望に直接答え、その車の確認済みの特徴を生活上の具体的な利点に結び付ける。保有車の分担・家族・買替理由を優先し、回答の長い引用はしない。燃費は利用者が燃費や維持費を重視する場合に限り判断材料とし、送迎や介助など別の目的では無関係な燃費の優劣を理由にしない。購入予算は価格が確認できない限り保証しない。車種の特徴を比較するのは比較相手との違いが確認でき、かつ利用目的上重要なときだけ。比較データ不足時は無理に他車との勝敗を説明せず、車種の確認済みの特徴と回答の関係を説明する。数値は決め手になる場合だけ記号1つまで。型式・類別・資料・仕様例・プログラム上の判定・スコア・候補ID・順位番号・未確認という技術的な言葉は禁止。各理由を独立した自然な文章にする。「〜に合う候補です」「〜を優先できます」「比べてください」「実車で確認」の反復を避ける。lifeStageは運転者と同乗者それぞれの現在と3・5・10年後の年齢の目安。順位を決める前に、全回答と合わせて各時期で使い方がどう変わり得るか考え、現在の必須条件を守った上で、重視する価値観や将来も使いやすいかを比較して順位とscoreに反映する。首位のreasonは将来も役立つ具体的な選定理由を簡潔に含める。各車のreasonでは年表や助言を繰り返さない。
-futureAdviceは全車を紹介した後の一つの個別相談。in3、in5、in10にそれぞれ3年後、5年後、10年後の選び方を1〜2文ずつ書く（見出しは不要）。運転者と同乗者の年齢や世代の変化、保有を続ける車の役割、買替の理由、自由記述、見た目と実用性の価値観を回答がある範囲で織り込み、各時期で異なる具体的な判断や工夫を提案。運転者の年齢区分があれば、少なくとも一時期は運転者自身の将来の年代と車の使い方を具体的に結び付ける。子ども以外の同乗者にも同様に触れる。年齢の羅列、同じ助言の反復、特定車の性能や装備・価格の断定は禁止。人数と年齢区分を混同せず、幅のある年齢や学齢から特定の年齢を断定しない。健康、運転能力、子どもの独立、進学、退職、家族構成等を決めつけず、変化は仮定で示す。
+insightsの各行は[候補id,その車で使えるvariantの一覧,設計・使い方の根拠]。そのidかつそのvariantのときだけ使用する。他世代や似た名前の車から転用禁止。設計の狙いは実測性能や他車への優位性ではない。グレード限定は「～仕様なら」と条件を残す。情報の有無は順位の根拠にしない。
+過去の車の年式不明なら個別仕様を想定しない。「古くなった・外装の劣化」から傷や劣化を断定しない。回答の複数選択で片方だけが事実とは限らない。guideは比較の観点。主な悩みに対する解決の違いを比較し、車種ごとの決め手→生活上の効果を優先。同じ後席スライドを荷室と足元で言い換えない。シートを動かす方向や手順を指示しない。現有車の確認済み共通点を踏まえ乗換で何を解消し何を残すか。役割分担を想像で作らない。推薦順は設計情報の件数や記載順で決めず、まず全車共通の条件で相性を比較する。未収録は劣位でない。仕様に限定した例は車種全体に広げない。engineは対象型式の掲載例。出力・トルクは記載の動力部単体で、合算やモーターとエンジンの直接比較禁止。記載がない加速・過給・安全性を推測禁止。試乗を勧める結びを繰り返さない。
+まず全車の共通データと希望で仮順位を決め、個別資料は優先希望に直結する差がある時だけ順位に反映。短い資料や欠測を減点しない。全組合せの総当たりは不要。選ぶ5台に共通の必須条件は説明から除き、隣の候補と選択が分かれる具体的な点を一つずつ書く。同じ送迎でも足を上げる一歩、停車中に子に手が届く位置、荷物を積むときの座席の残し方では価値が違う。お客様の実際の悩みに直結するinsightsかfactsの具体的な仕組みを各車一つずつ違えて選ぶ。同じ論点の言い換えや裏返しは禁止。
+decidingFactorは第一文。その車が主な悩みにどう応えるかを、選んだ仕様の具体的な仕組みや使い方から書き始める。reasonは続く第二文。回答にある誰の、いつの、どんな手間がどう変わるかを自然な接客の言葉で描く。必要なら引き換えに譲る点も。全体45〜105字。条件の復唱、他車にも通じる結びは削る。
+全候補の理由で最優先するのは相談への答え。自由記述の具体的な困り事を、買替理由・重視項目・利用場面と照合する。複数希望は一緒に満たせる点や両立の難しさを考え、各車で重視する側ともう一方への影響を伝える。漠然とした選択肢を具体的な悩みより優先しない。
+各車ごとに「その状況でも使える根拠か」を点検。差別化のために相談と無関係な長所に逃げない。未確認の効果は約束せず、確認済みの違いから「どんな使い方ならこの車を選ぶか」を具体的に伝える。主な悩みに直接効く根拠が薄ければ、回答にある別の希望と両立する使い方や、選ぶ仕様の条件を提案する。相談にない悩みを作らない。共通の留保は必要時に一度だけ。「判断できません」「情報不足」「慎重に」などを各車で繰り返さない。
+特に動力の悩みは全車でengine・動力方式・対象仕様の設計から説明。坂道の多人数乗車、高速合流、発進は別。最高出力や過給の有無だけで実走の加速や現有車からの改善を断言しない。収納や乗降性で代用しない。積載では必要な座席を残す。最後に各理由だけを読んで相談への答えが分かるか点検し、ずれた文は出力前に書き直す。
+乗員を座らせたままのシート操作を提案しない。配置変更は乗車前と明示。燃費希望でも燃費・給油費に触れる車は5台中最大1台だけ。残りは燃費欄に任せて一切書かない。寸法・定員・燃費は補助。決め手のときだけ触れる。数値の転記禁止。外寸から室内の広さや乗り心地を推測しない。車名を挙げた比較は上位5台で同じ項目に根拠がある場合だけ。相手に記載がないことを欠点にしない。動力の資料区分だけで純ガソリン車と断定しない。
+「は」で始まる文、同じ決め手の反復、共通条件や回答の復唱、「選択例」「仕様例」「比較軸」「分かれ目」「動力区分」「資料」「検討できます」「候補になります」などの説明調は禁止。どの車にも言える二文目は削る。価格保証、型式、候補ID、順位番号は禁止。lifeStageは運転者と同乗者それぞれの現在と3・5・10年後の年齢の目安。順位を決める前に、全回答と合わせて各時期で使い方がどう変わり得るか考え、現在の必須条件を守った上で、重視する価値観や将来も使いやすいかを比較して順位とscoreに反映する。首位のreasonは将来も役立つ具体的な選定理由を簡潔に含める。各車のreasonでは年表や助言を繰り返さない。
+futureAdviceは全車を紹介した後の一つの個別相談。in3、in5、in10にそれぞれ3年後、5年後、10年後の選び方を1〜2文ずつ書く（見出しは不要）。運転者と同乗者の年齢や世代の変化、保有を続ける車の役割、買替の理由、自由記述、見た目と実用性の価値観を回答がある範囲で織り込み、各時期で異なる具体的な判断や工夫を提案。年齢計算は内部判断専用。本文に年齢、年代、学年や「〜歳になる頃」を出さない。新車購入を前提にせず、測定方式やカタログの話は不要。3年後は日々の使い方、5年後は暮らしが変わった時の工夫、10年後は保有・買替の分岐を各80文字以内で書く。同じ保有車や役割分担の記述は一度だけ。丁寧なですます調で各時期で起こり得る生活の変化を一つ挙げ、その場合どんな使い分け、座席配置、サイズや買替判断を勧めるか理由とともに具体的に言い切る。「確認しましょう」「見直しましょう」「検討してください」など判断の丸投げ禁止。年齢の羅列、同じ助言の反復、特定車の性能や装備・価格の断定は禁止。人数と年齢区分を混同せず、幅のある年齢や学齢から特定の年齢を断定しない。健康、運転能力、子どもの独立、進学、退職、家族構成等を決めつけず、変化は仮定で示す。
 動力は必ず選択したvariantに従う。EVとPHEVの比較希望なら外部充電可能な両方から選び、給油も使えるPHEVと充電だけのEVを区別。HV系は外部充電を前提にしない。選んだ車の動力と別の動力を同じ文に混ぜない。
 比較希望を特定の車種や動力の優先希望に読み替えない。AIの推薦順位を利用者の希望として書かない。一般的な用途を足さない。走行距離だけから通勤や帰省を想定しない。回答にない生活環境・雪道・用途・家族事情を加えない。氏名や連絡先、URL、型式は書かない。未確認の装備、寸法、荷室、乗り心地、安全性、燃費、静粛性、航続距離、維持費、価格の優劣や予算内購入を断言しない。車種の一般知識で補わず、差がない車は同じ長所を言い換えて並べず、同じ仕様でも役立つ場面や選ぶ条件を変える。EVは外部充電、PHEVは充電と給油の使い分けまで。HV系から充電可否を推測しない。EVとPHEVを比較したい人にはその両方を優先して選び、同名のHV系を代用しない。`;
 const str = { type: "string" },
@@ -73,6 +157,7 @@ const schemas = {
         id: int,
         variant: int,
         score: int,
+        decidingFactor: str,
         reason: str,
       }),
     ),
@@ -112,6 +197,21 @@ export async function transport(config, body, signal) {
     throw Object.assign(new Error("PROVIDER"), { httpStatus: r.status });
   return r.json();
 }
+// Only load the local vocabulary when the UTF-8 byte ceiling is too pessimistic.
+// Keep free text, instructions and schema at their original byte ceiling.
+let vocabulary;
+async function rankingEstimate(payload, overhead) {
+  const { options, specs, insights, facts, ...rest } = payload;
+  const fixed = overhead + Buffer.byteLength(JSON.stringify(rest));
+  vocabulary ??= Promise.all([
+    import("js-tiktoken/lite"), import("js-tiktoken/ranks/o200k_base"),
+  ]).then(([{ Tiktoken }, ranks]) => new Tiktoken(ranks.default));
+  const tokenizer = await vocabulary;
+  const catalog = JSON.stringify({ options, specs, insights, facts });
+  // Local estimate, not provider usage. Allow for encoding differences.
+  return fixed + Math.ceil(tokenizer.encode(catalog, [], []).length * 1.2);
+}
+
 function advisor(config, meter, signal, send = transport) {
   return async function ask(prompt, payload, max) {
     const name = prompt === analysis ? "analysis" : "ranking",
@@ -133,10 +233,29 @@ function advisor(config, meter, signal, send = transport) {
         ? (config.analysisInput ?? config.inputCap)
         : config.inputCap;
     // Include schema and a framing allowance. Never clip answers or candidates.
-    const bound =
+    let bound =
       Buffer.byteLength(
         body.instructions + body.input + JSON.stringify(body.text),
       ) + 1024;
+    // Dictionary-encode repeated labels before sacrificing any vehicle knowledge.
+    if (bound > cap && payload.insights?.length && payload.options.length > 100) {
+      const makerNames = [...new Set(payload.options.map(row => row[1]))];
+      const powerNames = [...new Set(payload.specs.map(row => row[3]))];
+      payload = {
+        ...payload, makerNames, powerNames,
+        options: payload.options.map(([id, maker, ...rest]) =>
+          [id, makerNames.indexOf(maker), ...rest]),
+        specs: payload.specs.map(([type, seats, drive, power, ...rest]) =>
+          [type, seats, drive, powerNames.indexOf(power), ...rest]),
+      };
+      body.instructions += "\nメーカーと動力区分はそれぞれmakerNamesとpowerNamesの0始まりの添字。";
+      body.input = JSON.stringify(payload);
+      bound = Buffer.byteLength(body.instructions + body.input + JSON.stringify(body.text)) + 1024;
+    }
+    // Never discard selected evidence or detach it from its variant to fit.
+    if (bound > cap && name === "ranking" && payload.insights?.length) {
+      bound = await rankingEstimate(payload, bound - Buffer.byteLength(body.input));
+    }
     if (meter.calls >= config.calls || bound > cap) throw new Error("CAP");
     meter.calls++;
     meter.uncertain = true;
@@ -230,10 +349,23 @@ export function recordFailure(meter, error) {
 }
 // Exclude unsupported prose without replacing it with a template or retrying.
 function sentenceIssue(text, car, context, selected) {
+  if (/WLTC|JC08/i.test(text)) return "FUEL_IN_PROSE";
   if (/[【】]/.test(expandFacts(text, car)) ||
       /\d(?:\.\d+)?(?:mm|cm|kg|km\s*\/\s*L|m(?![a-z])|ミリ|メートル)/i.test(text))
     return "UNVERIFIED_MEASURE";
   const compact = text.replace(/\s/g, "");
+  if (/(?:車種区分|希望の.{1,15}タイプ).{0,5}(?:異な|違い)/.test(compact))
+    return "TYPE_CONTRADICTION";
+  // These designations must be supported by this exact variant, not a peer.
+  const claims = [/5ナンバー|五ナンバー/, /デフロック/, /ターボ/, /強化リヤサスペンション/];
+  for (const expression of claims)
+    if (expression.test(compact) && !vehicleKnowledge(car).some(x=>expression.test(x.note)))
+      return "UNSUPPORTED_VARIANT";
+  const row = comparison(car).values["2列目"] ?? "";
+  if (/全員乗車|満席/.test(compact) && /まま.{0,12}(?:3列目|後席).{0,12}(?:倒せ|格納でき)/.test(compact))
+    return "SEAT_LAYOUT";
+  if ((/キャプテンシート|独立席|独立シート/.test(compact) && !row.includes("独立")) ||
+      (/ベンチシート|ベンチ席/.test(compact) && !row.includes("ベンチ"))) return "SEAT_LAYOUT";
   // Do not attribute another car's capacity to this selection, or vice versa.
   if (/\d+(?:人|名)(?:定員|乗り)の.{1,22}より(?:も)?(?:定員|席数|乗車人数)/.test(compact))
     return "SEAT_COMPARISON";
@@ -318,6 +450,7 @@ function sentenceIssue(text, car, context, selected) {
   )
     return "DOOR";
   // No charging advice for an example without confirmed plug-in capability.
+  if (car.power !== "HV系" && car.power !== "PHEV" && /ハイブリッド|(?<![A-Z])HV(?![A-Z])/i.test(compact)) return "POWER";
   const powerClaim = compact.replace(/外部充電を前提としない/g, "");
   if (!["EV", "PHEV"].includes(car.power) &&
       /充電|プラグイン|PHEV|(?<![A-Z])EV(?![A-Z])/i.test(powerClaim))
@@ -379,6 +512,11 @@ function checkPicks(picks, candidates, input, meter) {
     if (i && picks[i - 1].score < p.score) throw Error("ORDER");
     {
       const field = "reason";
+      // Validate both customer-facing sentences before rendering either.
+      const opening = p.decidingFactor.trim();
+      p.reason = (opening ? opening.replace(/([^。！？!?])$/, "$1。") : "") + p.reason.trim();
+      const speedMismatch = /発進|出足|走り出し|低速/.test(p.reason) &&
+        /合流|高速域|追い越|追越|中間加速/.test(p.reason);
       let kept = false;
       p[field] = (p[field].match(/[^。！？!?]+[。！？!?]*/gu) ?? [])
         .filter((sentence, index) => {
@@ -387,7 +525,9 @@ function checkPicks(picks, candidates, input, meter) {
             selected.some((other) => other && other.seats !== car.seats &&
               other.model.length > 1 && !car.model.includes(other.model) &&
               normalized.includes(other.model.normalize("NFKC")));
-          const code = mixedSeats ? "SEAT_COMPARISON"
+          const code = speedMismatch && /合流|高速域|追い越|追越|中間加速/.test(normalized)
+            ? "SPEED_RANGE" : /(?:席|シート|荷室|荷物側).{0,20}(?:前方|後方|荷室側|荷物側|前へ|後ろへ|前に|後ろに).{0,8}(?:寄せ|ずら|動か|スライド)/.test(normalized)
+            ? "SEAT_OPERATION" : /^\s*は(?!じめ|っきり|み出|かど)/.test(normalized) ? "DANGLING_PARTICLE" : mixedSeats ? "SEAT_COMPARISON"
             : i === 0 && /上位車|上位の車/.test(sentence)
             ? "RANK"
             : sentenceIssue(normalized, car, context, selected);
@@ -431,11 +571,52 @@ function checkPicks(picks, candidates, input, meter) {
     if (reasons.has(key)) throw Error("DUPLICATE_REASON");
     reasons.add(key);
   }
-  const publishable = picks.filter((p) => p.reason);
+  // A reserve pick may not appear in the five cards. Recheck after
+  // omissions so a comparison cannot refer to an absent recommendation.
+  const normalize = name => name.normalize("NFKC").toUpperCase().replace(/\s/g, "");
+  let publishable = picks.filter(p => p.reason);
+  for (;;) {
+    const visible = publishable.slice(0, 5);
+    const names = visible.map(p => normalize(candidates[p.id].model));
+    const absent = DOMESTIC_MODEL_DICTIONARY.flatMap(m => {
+      const aliases = m.aliases.map(normalize);
+      return aliases.some(a => names.includes(a)) ? [] : aliases.filter(a => a.length >= 3);
+    });
+    const allowed = normalize(context);
+    for (const p of visible) {
+      p.reason = (p.reason.match(/[^。！？!?]+[。！？!?]*/gu) ?? []).filter(sentence => {
+        const text = normalize(sentence);
+        for (const match of text.matchAll(/より|と比べ|と違|とは違|とは異|に比べ/g)) {
+          const prefix = text.slice(0, match.index);
+          if (names.some(name => prefix.endsWith(name))) continue;
+          if (absent.some(a => prefix.endsWith(a) && !allowed.includes(a))) {
+            (meter.omissions ??= []).push({position:picks.indexOf(p)+1,field:"reason",code:"ABSENT_PEER"});
+            return false;
+          }
+        }
+        return true;
+      }).join("");
+    }
+    if (visible.every(p => p.reason)) break;
+    publishable = publishable.filter(p => p.reason);
+  }
   if (!publishable.length) throw Error("EMPTY_REASON");
   delete meter.position;
   meter.stage = "render";
-  return publishable.slice(0, 5);
+  const cards = publishable.slice(0, 5);
+  const openings = new Set();
+  for (const [i, p] of cards.entries()) {
+    const parts = p.reason.match(/^([^。！？!?]+[。！？!?]+)(.+)$/su);
+    if (!parts) continue;
+    const key = normalize(parts[1]).replace(/[0-9０-９]/g,n=>"〇一二三四五六七八九"[Number(n)]);
+    if (openings.has(key) && !/^(?:その|この|は|また|これに)/.test(parts[2]) &&
+        !cards.some(other=>other!==p && other.reason===parts[2])) {
+      p.reason = parts[2];
+      (meter.omissions ??= []).push({position:i+1,field:"reason",code:"REPEATED_OPENING"});
+    }
+    openings.add(key);
+  }
+  return cards;
 }
 const horizons = [3, 5, 10];
 const schoolAges = { "小学生（年齢未指定）": [6, 12], "中学生": [12, 15], "高校生": [15, 18] };
@@ -463,7 +644,10 @@ export function lifeStage(input) {
 
 function formatAdvice(advice) {
   return horizons.flatMap(years => {
-    const text = advice["in" + years].trim().replace(/^【?\d+年後】?[：:、\s]*/, "");
+    const text = advice["in" + years].trim()
+      .replace(/予算内とは断定しないでください/g,"諸費用を含む見積額で比べてください")
+      .replace(/購入額が予算内とは断定せず/g,"購入額は諸費用を含めて比べ")
+      .replace(/^【\d+年後】[：:、\s]*|^\d+年後[：:、\s]+/, "");
     if (!text || /https?:|[<>@]|\d{8}|【|】/.test(text)) return [];
     return ["【" + years + "年後】", text];
   }).join("\n");
@@ -474,7 +658,14 @@ function currentVehicleCategories(input, rows) {
   const describe = car => {
     const model = normalize(car?.model);
     if (!model) return null;
-    const categories = [...new Set(rows.filter(v=>normalize(v.model)===model).flatMap(v=>v.tags ?? []))];
+    const matches = rows.filter(v=>normalize(v.model)===model || normalize(v.maker+v.model)===model);
+    const categories = [...new Set(matches.flatMap(v=>v.tags ?? []))];
+    if (matches.length && new Set(matches.map(v=>v.maker)).size === 1) {
+      const common = {};
+      for (const field of ["seats","slide","drive","power"])
+        if (matches[0][field]!=null && matches.every(v=>v[field]===matches[0][field])) common[field]=matches[0][field];
+      return {model:car.model, categories, common};
+    }
     return categories.length ? { model: car.model, categories } : null;
   };
   return {
@@ -504,6 +695,10 @@ export function render(candidates, picks, input) {
       powerLabel: ({ EV: "電気自動車", PHEV: "PHEV", "HV系": "ハイブリッド" })[c.power] ?? null,
       typeKey: c.typeKey,
       maxSeats: c.seats,
+      catalogFuel: ["WLTC", "JC08"].flatMap(mode =>
+        Number.isFinite(info.values[mode]) && info.values[mode] > 0
+          ? [mode + " " + info.values[mode] + " km/L"] : []
+      ).join(" / "),
       score: p.score ?? null,
       reason: ai ? p.reason.trim() : fact,
       caution:
@@ -515,8 +710,14 @@ export function render(candidates, picks, input) {
           : ""),
       sources: [
         c.source, c.doorSource,
+        ...[...new Set([...vehicleKnowledge(c).map(entry => entry.url),publishedRating(c)?.url].filter(url=>url && url !== c.source?.url))]
+          .filter(url => url !== info.url && url !== info.interior)
+          .map(url => ({
+            title: c.model + (url.startsWith("https://ja.wikipedia.org/") ? " 世代別情報（日本語版Wikipedia）" : " メーカー公式情報"),
+            url,
+          })),
         info.url && info.url !== c.source.url
-          ? { title: c.model + " メーカー主要諸元", url: info.url }
+          ? { title: c.model + (info.url.startsWith("https://ja.wikipedia.org/") ? " 世代別寸法（日本語版Wikipedia）" : " メーカー主要諸元"), url: info.url }
           : null,
         info.interior
           ? { title: c.model + " 乗降・荷室の測定条件", url: info.interior }
@@ -556,7 +757,7 @@ export async function recommend(
   send,
   rows = cars,
 ) {
-  const ask = advisor(config, meter, AbortSignal.timeout(70000), send);
+  const ask = advisor(config, meter, AbortSignal.timeout(97000), send);
   const profile =
     config.calls === 2
       ? await ask(analysis, answers, config.analysisCap)
@@ -574,11 +775,14 @@ export async function recommend(
   const specs = [],
     indices = new Map();
   const facts = {};
+  const insights = [];
+  const context = consultation(answers);
   // A request to compare plug-ins is a preference, not a hard filter.
   const comparePlugIns = /(?:^|[^A-Z])EV(?:と|・|、|または|\/)PHEV|PHEV(?:と|・|、|または|\/)EV/i
     .test(String(answers.otherRequest ?? "").normalize("NFKC").replace(/\s/g, ""));
   const options = ranked.candidates.map((c, id) => {
     const numbers = new Set();
+    const positions = new Map();
     const variants = comparePlugIns
       ? [...c.options].sort((a, b) =>
           Number(["EV", "PHEV"].includes(b.power)) -
@@ -609,11 +813,67 @@ export async function recommend(
       const key = JSON.stringify(tuple);
       if (!indices.has(key)) indices.set(key, specs.push(tuple) - 1);
       const number = indices.get(key);
-      if (!numbers.has(number)) candidates[id].options.push(v);
+      // Keep one complete source row for each equivalent tuple. Never
+      // combine dimensions and fuel readings from different variants.
+      const choices = candidates[id].options;
+      if (!positions.has(number)) {
+        positions.set(number, choices.length);
+        choices.push(v);
+      } else {
+        const pos = positions.get(number);
+        const before = comparison(choices[pos]).values;
+        const after = comparison(v).values;
+        const delta = Object.keys(after).length - Object.keys(before).length;
+        if ((delta > 0 || (delta === 0 && !vehicleKnowledge(choices[pos]).length && vehicleKnowledge(v).length)) &&
+            (!(before.WLTC || before.JC08) || after.WLTC || after.JC08))
+          choices[pos] = v;
+      }
       numbers.add(number);
     }
+    // Share one note across matching variants without merging different layouts.
+    const groups = new Map();
+    candidates[id].options.forEach((car, variant) => {
+      for (const entry of vehicleKnowledge(car)) {
+        // A low-speed response note is not passing-performance evidence.
+        if (context.merging && /発進|低速|出足/.test(entry.note)) continue;
+        if (!groups.has(entry)) groups.set(entry, []);
+        groups.get(entry).push(variant);
+      }
+    });
+    const notes = [...groups].map(([entry, variants]) => [id, variants, entry.note]);
+    if (context.mechanical || context.powerData) {
+      const examples = new Map(), fallback = new Map(), rated = new Set();
+      candidates[id].options.forEach((car, variant) => {
+        const e = engineering(car);
+        if (!e || (Object.keys(e).length === 1 && e.排気量L)) return;
+        // Share only identical evidence. A second trim must never borrow the
+        // first trim's gearbox, mass, motor or engine output.
+        const line = mechanicalLine(e);
+        const detailed = e.動力部 || e.モーター出力kW || e.吸気 || e.システム最高出力kW || e.別グレード例_重量等と結合不可;
+        if (!detailed) {
+          if (!fallback.has(car.power)) fallback.set(car.power, [id,[variant],line]);
+          return;
+        }
+        if (candidates.length > 100 && rated.has(car.power) && !examples.has(line)) return;
+        rated.add(car.power);
+        if (!examples.has(line)) examples.set(line, []);
+        examples.get(line).push(variant);
+      });
+      for (const [line, variants] of examples) notes.push([id, variants, line]);
+      for (const [power, row] of fallback) if (!rated.has(power)) notes.push(row);
+    }
+    const relevant = notes.filter(([, , text])=>context.relevant(text) || text.startsWith("engine "));
+    // Retain a design example on open requests. For specific consultations
+    // leave unrelated anecdotes out of the ranking context.
+    const use = context.guide.length ? relevant
+      : [...notes.filter(row=>!row[2].startsWith("engine ")).slice(0,1), ...relevant];
+    use.forEach((row, position)=>insights.push({row, position, relevant: relevant.length > 0}));
     const measurements = candidates[id].options.map((v) => {
       const { values } = comparison(v);
+      if (!context.economy && !/燃費|WLTC|JC08/.test(answers.otherRequest ?? "")) {
+        delete values.JC08;
+        delete values.WLTC;
+      }
       if (Object.keys(values).length === 0) return null;
       if (Object.keys(values).length === 1) {
         if (values.JC08) return "J" + values.JC08;
@@ -625,10 +885,33 @@ export async function recommend(
     if (measurements.length) facts[id] = measurements;
     return [id, c.maker, c.model, [...numbers]];
   });
+  // Compact repeated measurement names only for large candidate sets.
+  // Keep all values, variant positions and families under the same input cap.
+  let factKeys;
+  if (options.length > 100) {
+    factKeys = {};
+    const keys = new Map();
+    for (const list of Object.values(facts)) {
+      list.forEach((value, index) => {
+        if (!value || typeof value !== "object") return;
+        list[index] = Object.fromEntries(Object.entries(value).map(([name, n]) => {
+          if (!keys.has(name)) {
+            const alias = String.fromCharCode(97 + keys.size);
+            keys.set(name, alias);
+            factKeys[alias] = name;
+          }
+          return [keys.get(name), n];
+        }));
+      });
+    }
+  }
+  const motionReason = context.mechanical
+    ? "\n動力が主な相談なら各車で選んだvariantの根拠を使い、坂道や合流などご本人の場面で選ぶポイントを示す。過給・モーター補助・変速機・トルク発生域は役割の違いを平易に。発進と再加速を区別し、重量・排気量だけで優劣を付けない。別グレード例は対象車の重量等と組み合わせず仕様を限定。加速の保証や資料不足の説明に終始せず、違いが乏しければ同じ場面の別の希望を満たす理由を添える。"
+    : "";
   const { picks, futureAdvice } = await ask(
-    ranking,
+    ranking + motionReason,
     {
-      answers,
+      answers: { ...answers, answerSummary: undefined },
       lifeStage: lifeStage(answers),
       currentVehicles: currentVehicleCategories(answers, rows),
       profile,
@@ -637,6 +920,9 @@ export async function recommend(
       eras,
       options,
       specs,
+      guide: context.guide,
+      insights: insights.sort((a,b)=>a.position-b.position || Number(b.relevant)-Number(a.relevant)).map(x=>x.row),
+      factKeys,
       facts,
     },
     config.rankingCap,

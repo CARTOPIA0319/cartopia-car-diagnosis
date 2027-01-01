@@ -168,9 +168,21 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     const picks = Array.from({ length: 5 }, (_, id) => ({
       id: scenario === "invalid" ? 999 : id,
       variant: 0,
+      decidingFactor: "",
       score: 90 - id,
       reason: "今回の暮らしに合わせた提案" + id + "です。",
     }));
+    if (scenario === "crossModel") {
+      picks[0].decidingFactor = picks[1].decidingFactor = "同じ条件を満たす構成です。";
+      picks[2].decidingFactor = "5ナンバーの個人利用を考えたワゴンです。";
+      picks[3].decidingFactor = "希望の車種区分が異なります。";
+      picks[4].decidingFactor = "後席を荷室側に寄せてください。";
+    }
+    if (scenario === "opening") {
+      picks[0].decidingFactor = "同じ人数でも運転の場面で選び方が変わります";
+      picks[0].reason = "選んだマツダ2より短いです。は便利です。毎日の使い方に合わせます。";
+      picks[1].decidingFactor = "99人乗り仕様です。";
+    }
     if (scenario === "audit") picks[0].reason = "山田太郎さんの通勤に合います。家族4人で買い物に使えます。";
     const analyzing = scenario === "profile" || scenario === "electric";
     const profile = analyzing
@@ -221,7 +233,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
     if (scenario === "peerPower") {
       const find = (power) => data.options.find(([, , , ids]) =>
-        data.specs[ids[0]][3] === power);
+        (data.powerNames ? data.powerNames[data.specs[ids[0]][3]] : data.specs[ids[0]][3]) === power);
       const ev = find("EV"), plug = find("PHEV");
       const ordered = [ev, plug, ...data.options.filter((c) => c !== ev && c !== plug)];
       for (const [i, p] of picks.entries()) p.id = ordered[i][0];
@@ -490,11 +502,11 @@ for (const mode of [1, 2])
     assert.equal(result.mode, "ai");
     const {
       options,
-      specs,
+      specs, makerNames,
       answers: sentAnswers,
     } = JSON.parse(requests.at(-1).input);
     assert.deepEqual(
-      new Set(options.map(([, maker, model]) => maker + "|" + model)),
+      new Set(options.map(([, maker, model]) => (makerNames?.[maker] ?? maker) + "|" + model)),
       new Set(diagnosisRows.map((c) => c.maker + "|" + c.model)),
     );
     assert.ok(
@@ -747,6 +759,7 @@ test("14 isolated fixtures keep all families; no tools, no retries, token costs 
             picks: Array.from({ length: 5 }, (_, id) => ({
               id,
               variant: 0,
+              decidingFactor: "",
               reason: "提案" + id,
               score: 90 - id,
             })),
@@ -1179,6 +1192,7 @@ test("a requested generation in a contrast cannot license a false generation", a
     const variant = crown[3].findIndex(id => eras[specs[id][5]]?.[0] === "220系");
     const picks = [crown,...options.filter(o => o!==crown).slice(0,4)].map(([id],i) => ({
       id, variant:i ? 0 : variant, score:95-i,
+      decidingFactor: "",
       reason:i===1 ? "220系以外も候補にできます。この車は220系です。" : "選ぶ理由"+i+"です。購入総額は別途確認しましょう。",
     }));
     return {status:"completed",usage:{input_tokens:100,output_tokens:300},
@@ -1407,9 +1421,182 @@ test("catalogue document charset wins over unrelated script charsets", async t=>
   ]);
   t.mock.method(globalThis,"fetch",async u=>u.endsWith("/TOYOTA/")?new Response(html):new Response(null,{status:503}));
   const lookup=async(maker,model)=>(await GET(new Request("https://example.test/?"+new URLSearchParams({maker,model})))).json();
-  assert.equal((await lookup("トヨタ","クラウン　")).imageUrl,url);
+  assert.equal((await lookup("トヨタ","クラウン！")).imageUrl,url);
   assert.equal((await lookup("トヨタ","クラウン架空")).imageUrl,null);
   assert.equal((await lookup("ホンダ","フリード架空")).imageUrl,null);
   assert.match((await lookup("ホンダ","フリード")).imageUrl,/\/10202030_\d+\.jpg$/);
   assert.equal((await lookup("トヨタ","フリード")).imageUrl,null);
+});
+
+test("catalog fuel displays only the selected specification and cycle", async () => {
+  const {render} = await import("../app/api/_lib/diagnosisEngine.js");
+  const car = code => diagnosisRows.find(v => v.code === code);
+  const options = [car("6AA-AZSH21"), car("6BA-JF5"), {...car("6BA-JF5"), seats: 8}];
+  const display = variant => render([{options}], [{id:0,variant,reason:"比較"}], {requiredSeats:2}).result.recommendations[0].catalogFuel;
+  assert.equal(display(0),"WLTC 18.2 km/L");
+  assert.match(display(1),/^JC08 [0-9.]+ km\/L$/);
+  assert.equal(display(2),"");
+});
+
+test("additional dimensions do not cross generations or related models", () => {
+  const values = (model, code) => comparison({model,code}).values;
+  assert.equal(values("セレナ","6AA-GC28").全幅,1695);
+  assert.equal(values("セレナ","6AA-GFC28").全幅,1715);
+  assert.equal(values("セレナ","DAA-HC27").全幅,undefined);
+  assert.equal(values("アルファード","6AA-AAHH40W").室内幅,1660);
+  assert.equal(values("ヤリス","5BA-KSP210").全長,3950);
+  assert.equal(values("ノート","6AA-E13").最小回転半径,4.9);
+  assert.equal(values("MAZDA2","5BA-DJLFS").室内高,1210);
+  assert.equal(values("デミオ","5BA-DJLFS").室内高,undefined);
+});
+
+test("catalogue spacing variations retain manufacturer and exact model", async () => {
+  const {GET}=await import("../app/api/vehicle-photo/route.js");
+  const result = await GET(new Request("https://test.invalid/?maker=マツダ&model=MAZDA2"));
+  assert.match((await result.json()).imageUrl,/\/10252032_202512\.jpg$/);
+});
+
+test("second-row layouts follow generation and capacity", () => {
+  const row = (model, code, seats) => comparison({model,code,seats}).values["2列目"];
+  assert.match(row("フリード","5BA-GT1",7),/ベンチ/);
+  assert.match(row("フリード","5BA-GT1",6),/独立/);
+  assert.match(row("ステップワゴン","6AA-RP8",7),/独立/);
+  assert.match(row("ステップワゴン","5BA-RP6",8),/ベンチ/);
+  assert.equal(row("ステップワゴン","DBA-RP1",7),undefined);
+});
+
+test("validate the comparison and the benefit before combining them", async t => {
+  const {result} = await simulate(t, 1, "opening");
+  assert.equal(result.recommendations[0].reason,"同じ人数でも運転の場面で選び方が変わります。毎日の使い方に合わせます。");
+  assert.doesNotMatch(result.recommendations[1].reason,/99人/);
+});
+
+test("manufacturer knowledge is scoped to model, generation, seats and drive", async () => {
+  const {vehicleKnowledge} = await import("../app/api/_lib/diagnosisEngine.js");
+  const rows = (await import("../data/vehicle-knowledge.json",{with:{type:"json"}})).default;
+  const matched = new Set(diagnosisRows.flatMap(vehicleKnowledge));
+  assert.equal(matched.size,rows.length);
+  for (const row of rows) {
+    assert.match(row.url,/^https:\/\//);
+    assert.ok(row.codes.every(code=>diagnosisRows.some(car=>car.code===code && vehicleKnowledge(car).includes(row))));
+  }
+  const notes = car => vehicleKnowledge(car).map(r=>r.note).join("");
+  const noah = diagnosisRows.find(c=>c.model==="ノア" && c.code==="6AA-ZWR90W" && c.seats===7);
+  assert.match(notes(noah),/停車中/);
+  for (const patch of [{seats:8},{model:"ヴォクシー"},{maker:"ホンダ"},{code:"DAA-ZWR80G"}])
+    assert.doesNotMatch(notes({...noah,...patch}),/停車中/);
+  const hustler = diagnosisRows.find(c=>c.model==="ハスラー" && c.drive==="A" && /MR52S/.test(c.code));
+  assert.match(notes(hustler),/スノーモード/);
+  assert.doesNotMatch(notes({...hustler,drive:"F"}),/スノーモード/);
+  assert.doesNotMatch(notes(diagnosisRows.find(c=>c.code==="6AA-MXWH60")),/回生ブースト/);
+});
+
+test("knowledge is shared across matching variants and sent without URLs or tools", async t => {
+  const {requests,result}=await simulate(t,1,"ok",{requiredSeats:7,desired:{typeKeys:["普通車 ミニバン"]}});
+  assert.equal(result.mode,"ai");
+  assert.equal(requests.length,1);
+  assert.equal(requests[0].tools,undefined);
+  const {insights,options,specs}=JSON.parse(requests[0].input);
+  const entry=insights.find(([id,,text])=>options[id][2]==="ノア" && text.includes("停車中"));
+  assert.ok(entry);
+  assert.ok(entry[1].every(i=>specs[options[entry[0]][3][i]][1]===7));
+  assert.ok(insights.every(([id,variants,note])=>variants.every(i=>options[id][3][i]!==undefined) && !note.includes("https://")));
+});
+
+test("engineering figures require the precise source row and drivetrain", async () => {
+  const {engineering}=await import("../app/api/_lib/diagnosisEngine.js");
+  const kei=diagnosisRows.find(c=>c.model==="Kei" && c.code==="CBA-HN22S");
+  assert.equal(engineering(kei)["車両重量kg"],760);
+  assert.equal(engineering({...kei,drive:"A"}),undefined);
+  const yaris=diagnosisRows.find(c=>c.model==="ヤリス" && c.code==="5BA-KSP210");
+  assert.equal(engineering(yaris)["最大トルクNm"],92);
+  assert.equal(engineering({...yaris,model:"ヤリスクロス"})?.["最大トルクNm"],undefined);
+  assert.equal(engineering({...yaris,code:"unknown"}),undefined);
+});
+
+test("multiple wishes and free text select evidence without ranking points", async () => {
+  const {consultation}=await import("../app/api/_lib/diagnosisEngine.js");
+  const a=consultation({otherRequest:"坂道での合流と保育園送迎",desired:{weightedPreferences:[{label:"荷室が広い"}]}});
+  assert.ok(a.mechanical && a.relevant("乗降グリップ") && a.relevant("荷室") && a.relevant("ターボ"));
+  assert.equal(consultation({otherRequest:"送迎"}).mechanical,false);
+});
+
+test("equivalent variants retain Corolla evidence without borrowing from another code",async()=>{
+  const {vehicleKnowledge}=await import("../app/api/_lib/diagnosisEngine.js");
+  const all=match({requiredSeats:1,otherRequest:"外車も検討"}).candidates;
+  for(const name of ["カローラスポーツ","カローラツーリング"])
+    assert.ok(all.find(c=>c.model===name).options.some(c=>vehicleKnowledge(c).length));
+});
+
+test("school run catalogue lookup does not require maker HTML",async()=>{
+  const {GET}=await import("../app/api/vehicle-photo/route.js");
+  for (const [maker,model,id] of [["スズキ","エブリイワゴン","10552011"],["ダイハツ","タント","10502014"]]) {
+    const {imageUrl}=await (await GET(new Request("https://test.invalid/?"+new URLSearchParams({maker,model})))).json();
+    assert.ok(imageUrl.includes("/"+id+"_"));
+  }
+});
+
+test("all manufacturer power ratings resolve only on documented vehicles", async () => {
+  const {ratings}= (await import("../data/comparison.json",{with:{type:"json"}})).default;
+  const {engineering}=await import("../app/api/_lib/diagnosisEngine.js");
+  for (const entry of ratings) for (const code of entry.codes) {
+    const row=diagnosisRows.find(c=>c.maker===entry.maker&&c.model===entry.model&&c.code===code);
+    assert.ok(row);
+    assert.equal(engineering(row)["最高出力kW"],entry.values["最高出力kW"]);
+    assert.ok(entry.values["最大トルクNm"]>0);
+    assert.match(entry.url,/^https:\/\//);
+    assert.equal(engineering({...row,maker:"不一致"})?.["最高出力kW"],undefined);
+  }
+});
+
+test("broad selection sends no vehicle points or unrelated power specs",async t=>{
+  const {requests,result}=await simulate(t,1,"ok",{requiredSeats:4,otherRequest:"保育園の送迎",desired:{weightedPreferences:[{label:"室内が広い",weight:85}]}});
+  const payload=JSON.parse(requests.at(-1).input);
+  assert.equal(result.mode,"ai");
+  assert.ok(payload.insights.every(x=>!x[2].startsWith("engine ")));
+  assert.deepEqual(payload.answers.desired.weightedPreferences,[{label:"室内が広い"}]);
+  assert.ok(payload.guide.some(t=>t.includes("最後列")));
+  assert.ok(payload.guide.some(t=>t.includes("介助")));
+});
+
+test("cross-model claims, repeated openings and seat directions are isolated", async t=>{
+  const {result}=await simulate(t,1,"crossModel");
+  assert.equal(result.mode,"ai");
+  assert.equal(result.recommendations.length,5);
+  assert.match(result.recommendations[0].reason,/同じ条件/);
+  for(const car of result.recommendations.slice(1))
+    assert.doesNotMatch(car.reason,/同じ条件|5ナンバー|車種区分|荷室側/);
+});
+
+test("passing evidence and variant-specific design notes stay separate", async () => {
+  const {consultation,vehicleKnowledge}=await import("../app/api/_lib/diagnosisEngine.js");
+  assert.equal(consultation({otherRequest:"高速合流での加速"}).merging,true);
+  assert.equal(consultation({otherRequest:"高速合流と発進の両方"}).merging,false);
+  const notes = code => diagnosisRows.filter(c=>c.code.endsWith("-"+code)).flatMap(vehicleKnowledge).map(r=>r.note).join("");
+  assert.match(notes("ZC33S"),/直噴ターボ/);
+  assert.doesNotMatch(notes("ZC32S"),/直噴ターボ/);
+  assert.match(notes("LA850S"),/床下/);
+  assert.doesNotMatch(notes("LA150S"),/床下/);
+});
+
+test("compressed ranking preserves all answers, variant facts and selected knowledge", async () => {
+  const capture = async (answers, config) => {
+    let input;
+    await assert.rejects(recommend(answers, match(answers), config, {calls:0}, async (_, body) => {
+      input = JSON.parse(body.input);
+      throw new Error("CAPTURED");
+    }), /^Error: CAPTURED$/);
+    return input;
+  };
+  for (const otherRequest of ["", "送迎 荷物 室内 燃費 走り 安全 雪道 旅行 駐車 デザイン 予算"]) {
+    const answers = {requiredSeats:4, otherRequest};
+    const config = {...settings({}), calls:1};
+    const raw = await capture(answers, {...config, inputCap:500000});
+    const {makerNames, powerNames, ...packed} = await capture(answers, config);
+    assert.ok(makerNames?.length && powerNames?.length);
+    for (const row of packed.options) row[1] = makerNames[row[1]];
+    for (const row of packed.specs) row[3] = powerNames[row[3]];
+    assert.ok(raw.insights.length > 0);
+    assert.deepEqual(packed, raw);
+  }
 });

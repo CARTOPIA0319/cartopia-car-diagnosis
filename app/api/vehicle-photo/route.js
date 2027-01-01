@@ -41,8 +41,10 @@ export async function GET(request) {
     // Exact model URLs captured from the same maker indexes. The catalogue
     // HTML can time out from Vercel even while the image CDN is reachable.
     const entries = catalogIndex[maker];
-    if (entries && Object.hasOwn(entries, model)) {
-      return Response.json({imageUrl: "https://catalogphoto.goo-net.com/catalog/photo/m/" + entries[model]},
+    const matches = entries && Object.keys(entries).filter(name =>
+      name.normalize("NFKC").replace(/\s/g, "") === model.normalize("NFKC").replace(/\s/g, ""));
+    if (matches?.length === 1) {
+      return Response.json({imageUrl: "https://catalogphoto.goo-net.com/catalog/photo/m/" + entries[matches[0]]},
         {headers: {"Cache-Control":"public, max-age=3600"}});
     }
     const image = catalogPhotoFor(await photos(catalogMakers[maker]), model);

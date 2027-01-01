@@ -1,7 +1,7 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   AGE_AND_EXTERIOR_REASON, SIMPLE_STYLE, FUEL_PREFERENCE, COMFORT_PREFERENCE, IMPRESSION_OPTIONS,
   migrateDiagnosisForm, ownedCarsComplete,
@@ -402,12 +402,39 @@ function customerModel(recommendation) {
 
 function VehiclePhoto({ maker, model }) {
   const [photo, setPhoto] = useState(null);
-  const [failed, setFailed] = useState(false);
+  const [best, setBest] = useState(null);
+  useEffect(() => {
+    if (!photo) return;
+    // Requests for a larger file can stall without firing onError. Keep
+    // each same-catalogue fallback alive and never downgrade a loaded image.
+    let width = 0;
+    const requests = [];
+    const load = (path) => {
+      const image = new Image();
+      requests.push(image);
+      image.referrerPolicy = "no-referrer";
+      image.onload = () => {
+        if (image.naturalWidth <= width) return;
+        width = image.naturalWidth;
+        setBest(image.src);
+      };
+      image.src = photo.replace("/catalog/photo/m/", path);
+    };
+    load("/carphoto/");
+    load("/catalog/photo/l/");
+    const medium = setTimeout(() => { if (!width) load("/catalog/photo/m/"); }, 900);
+    const small = setTimeout(() => { if (!width) load("/catalog/photo/s/"); }, 3000);
+    return () => {
+      clearTimeout(medium);
+      clearTimeout(small);
+      requests.forEach(image => { image.onload = null; });
+    };
+  }, [photo]);
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
     setPhoto(null);
-    setFailed(false);
+    setBest(null);
     fetch("/api/vehicle-photo?" + new URLSearchParams({ maker, model }), {
       signal: controller.signal,
     }).then(r => r.ok ? r.json() : null)
@@ -415,10 +442,10 @@ function VehiclePhoto({ maker, model }) {
       .catch(() => {});
     return () => { active = false; controller.abort(); };
   }, [maker, model]);
-  if (!photo || failed) return null;
+  if (!photo || !best) return null;
   return (
     <figure className="vehicle-photo">
-      <img src={photo} referrerPolicy="no-referrer" alt={maker + " " + model} loading="lazy" onError={() => setFailed(true)} />
+      <img key={best} src={best} referrerPolicy="no-referrer" alt={maker + " " + model} loading="eager" onError={() => setBest(null)} />
       <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
     </figure>
   );
@@ -443,6 +470,7 @@ function RecommendationCard({ recommendation }) {
         {recommendation.driveLabel ? <span>{recommendation.driveLabel}</span> : null}
         {recommendation.powerLabel ? <span>{recommendation.powerLabel}</span> : null}
       </div>
+      <p className="catalog-fuel"><strong>カタログ燃費</strong>　{recommendation.catalogFuel ? recommendation.catalogFuel + "（仕様例）" : "確認済みの値なし"}</p>
       <h4>おすすめの理由</h4>
       <AdviceText text={recommendation.reason} />
     </article>
@@ -577,7 +605,7 @@ export default function Home() {
 
       if (
         saved.revision === "candidate-catalog-v5" ||
-        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[2345]-)?[a-f0-9]{12}$/.test(saved.revision))
+        (saved.version === "perfect-diagnosis-v3" && /^mlit-(?:compare[23456]-)?[a-f0-9]{12}$/.test(saved.revision))
       ) {
         setDiagnosis(saved.diagnosis);
       } else {
@@ -2123,7 +2151,7 @@ export default function Home() {
         .advice-text p:last-child { margin-bottom: 0; }
         .advice-box > .advice-text, .result-intro > .advice-text { margin-top: 14px; }
         .vehicle-photo { margin: 8px 0 14px; }
-        .vehicle-photo img { display: block; width: 100%; max-height: 230px; object-fit: contain; aspect-ratio: 4/3; background: #fff; border-radius: 10px; }
+        .vehicle-photo img { display: block; margin: auto; max-width: 100%; height: auto; max-height: 230px; object-fit: contain; background: #fff; border-radius: 10px; }
         .vehicle-photo figcaption { color: rgba(255,255,255,.58); text-align: right; font-size: 10px; margin-top: 5px; }
         .recommendation-card h3 { overflow-wrap: anywhere; line-height: 1.5; }
         .shell > .info-strip { margin-bottom: 16px; }

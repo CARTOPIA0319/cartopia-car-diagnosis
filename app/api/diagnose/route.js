@@ -1,5 +1,6 @@
 import { logDiagnosis } from "../_lib/diagnosisLog.js";
 import { recommend, render, recordFailure } from "../_lib/diagnosisEngine.js";
+import knowledge from "../../../data/vehicle-knowledge.json" with { type: "json" };
 import comparison from "../../../data/comparison.json" with { type: "json" };
 import inventory from "../../../data/inventory.json" with { type: "json" };
 import { randomUUID, createHash } from "node:crypto";
@@ -9,9 +10,9 @@ import { settings, authenticate, reserve } from "../_lib/diagnosisBudget.js";
 export const runtime = "nodejs";
 export const maxDuration = 120;
 const revision =
-  "mlit-compare5-" +
+  "mlit-compare6-" +
   createHash("sha256")
-    .update(JSON.stringify([cars, comparison, inventory.updatedAt, settings({}).model]))
+    .update(JSON.stringify([cars, comparison, knowledge, inventory.updatedAt, settings({}).model]))
     .digest("hex")
     .slice(0, 12);
 const reply = (obj, status = 200) =>

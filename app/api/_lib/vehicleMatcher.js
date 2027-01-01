@@ -1,3 +1,18 @@
+import knowledge from "../../../data/vehicle-knowledge.json" with { type: "json" };
+
+const byModel = new Map();
+for (const entry of knowledge) {
+  const key = entry.maker + "|" + entry.model;
+  if (!byModel.has(key)) byModel.set(key, []);
+  byModel.get(key).push(entry);
+}
+
+export function vehicleKnowledge(car) {
+  const rows = byModel.get(car.maker + "|" + car.model) ?? [];
+  return rows.filter(row => row.codes.includes(car.code) &&
+    (!row.seats || row.seats === car.seats) && (!row.drive || row.drive === car.drive));
+}
+
 import inventory from "../../../data/inventory.json" with { type: "json" };
 import modelDoors from "../../../data/model-doors.json" with { type: "json" };
 import db from "../../../data/vehicle-specs.json" with { type: "json" };
@@ -1419,7 +1434,11 @@ export function match(input, profile = {}, rows = diagnosisRows, audit) {
         car.power,
         car.slide,
       ].join("|");
-      if (!variants.has(key)) variants.set(key, car);
+      const prior = variants.get(key);
+      // Collapse only equivalent rows. An explicit request always wins.
+      if (!prior || (compare(prior, car) === 0 && !vehicleKnowledge(prior).length &&
+          vehicleKnowledge(car).length && !request.includes(norm(prior.code.split("-")[1]))))
+        variants.set(key, car);
     }
     return { ...g[0], options: [...variants.values()] };
   }).sort(compare);
