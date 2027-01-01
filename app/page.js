@@ -402,26 +402,39 @@ function customerModel(recommendation) {
 
 function VehiclePhoto({ maker, model }) {
   const [photo, setPhoto] = useState(null);
-  const [large, setLarge] = useState(null);
-  const [size, setSize] = useState(0);
+  const [best, setBest] = useState(null);
   useEffect(() => {
     if (!photo) return;
-    // Load the gallery independently. A stalled original must not hide
-    // an available catalogue image or delay the diagnostic result.
-    const original = new Image();
-    original.referrerPolicy = "no-referrer";
-    original.onload = () => {
-      if (original.naturalWidth > 250) setLarge(original.src);
+    // Requests for a larger file can stall without firing onError. Keep
+    // each same-catalogue fallback alive and never downgrade a loaded image.
+    let width = 0;
+    const requests = [];
+    const load = (path) => {
+      const image = new Image();
+      requests.push(image);
+      image.referrerPolicy = "no-referrer";
+      image.onload = () => {
+        if (image.naturalWidth <= width) return;
+        width = image.naturalWidth;
+        setBest(image.src);
+      };
+      image.src = photo.replace("/catalog/photo/m/", path);
     };
-    original.src = photo.replace("/catalog/photo/m/", "/carphoto/");
-    return () => { original.onload = null; };
+    load("/carphoto/");
+    load("/catalog/photo/l/");
+    const medium = setTimeout(() => { if (!width) load("/catalog/photo/m/"); }, 900);
+    const small = setTimeout(() => { if (!width) load("/catalog/photo/s/"); }, 3000);
+    return () => {
+      clearTimeout(medium);
+      clearTimeout(small);
+      requests.forEach(image => { image.onload = null; });
+    };
   }, [photo]);
   useEffect(() => {
     let active = true;
     const controller = new AbortController();
     setPhoto(null);
-    setSize(0);
-    setLarge(null);
+    setBest(null);
     fetch("/api/vehicle-photo?" + new URLSearchParams({ maker, model }), {
       signal: controller.signal,
     }).then(r => r.ok ? r.json() : null)
@@ -429,21 +442,10 @@ function VehiclePhoto({ maker, model }) {
       .catch(() => {});
     return () => { active = false; controller.abort(); };
   }, [maker, model]);
-  // A stalled large catalogue request may never fire onError. Keep the
-  // independent gallery request alive while the smaller image takes over.
-  const photoRef = useRef(null);
-  useEffect(() => {
-    if (!photo || large || size !== 0) return;
-    const timer = setTimeout(() => {
-      if (!photoRef.current?.naturalWidth) setSize(1);
-    }, 5000);
-    return () => clearTimeout(timer);
-  }, [photo, large, size]);
-  if (!photo || (!large && size > 1)) return null;
-  const src = large || (size === 0 ? photo.replace("/catalog/photo/m/", "/catalog/photo/l/") : photo);
+  if (!photo || !best) return null;
   return (
     <figure className="vehicle-photo">
-      <img ref={photoRef} key={src} src={src} referrerPolicy="no-referrer" alt={maker + " " + model} loading="eager" onError={() => large ? setLarge(null) : setSize(size + 1)} />
+      <img key={best} src={best} referrerPolicy="no-referrer" alt={maker + " " + model} loading="eager" onError={() => setBest(null)} />
       <figcaption>画像：グーネット カタログ（代表画像・年式等は異なる場合があります）</figcaption>
     </figure>
   );

@@ -225,9 +225,13 @@ def mechanics(kg, disp, gear):
     facts = {}
     if kg.isdigit() and 350 <= int(kg) <= 4500:
         facts["車両重量kg"] = int(kg)
+    elif re.fullmatch(r"(?:\d{3,4}|\d,\d{3})~(?:\d{3,4}|\d,\d{3})", kg):
+        low, high = map(int, kg.replace(",", "").split("~"))
+        if 350 <= low < high <= 4500:
+            facts["車両重量範囲kg"] = f"{low}-{high}"
     if re.fullmatch(r"\d(?:[.]\d{1,3})?", disp) and 0.3 <= float(disp) <= 9:
         facts["排気量L"] = float(disp)
-    if re.fullmatch(r"(?:CVT(?:[(]E[)])?|[4-9]M?T|10AT|[3-9]AT|[5-9]DCT)", gear):
+    if re.fullmatch(r"(?:(?:CVT|(?:10|[3-9])AT(?:×2)?)(?:[(](?:E|LTC|E[・,/ ]LTC)[)])?|[4-9]M?T|[5-9]DCT)", gear):
         facts["変速機"] = gear
     return facts
 

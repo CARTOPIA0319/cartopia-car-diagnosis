@@ -233,7 +233,7 @@ async function simulate(t, mode, scenario = "ok", input = four) {
     if (scenario === "claim") picks[0].reason = "静粛性は最高です";
     if (scenario === "peerPower") {
       const find = (power) => data.options.find(([, , , ids]) =>
-        data.specs[ids[0]][3] === power);
+        (data.powerNames ? data.powerNames[data.specs[ids[0]][3]] : data.specs[ids[0]][3]) === power);
       const ev = find("EV"), plug = find("PHEV");
       const ordered = [ev, plug, ...data.options.filter((c) => c !== ev && c !== plug)];
       for (const [i, p] of picks.entries()) p.id = ordered[i][0];
@@ -1566,4 +1566,37 @@ test("cross-model claims, repeated openings and seat directions are isolated", a
   assert.match(result.recommendations[0].reason,/同じ条件/);
   for(const car of result.recommendations.slice(1))
     assert.doesNotMatch(car.reason,/同じ条件|5ナンバー|車種区分|荷室側/);
+});
+
+test("passing evidence and variant-specific design notes stay separate", async () => {
+  const {consultation,vehicleKnowledge}=await import("../app/api/_lib/diagnosisEngine.js");
+  assert.equal(consultation({otherRequest:"高速合流での加速"}).merging,true);
+  assert.equal(consultation({otherRequest:"高速合流と発進の両方"}).merging,false);
+  const notes = code => diagnosisRows.filter(c=>c.code.endsWith("-"+code)).flatMap(vehicleKnowledge).map(r=>r.note).join("");
+  assert.match(notes("ZC33S"),/直噴ターボ/);
+  assert.doesNotMatch(notes("ZC32S"),/直噴ターボ/);
+  assert.match(notes("LA850S"),/床下/);
+  assert.doesNotMatch(notes("LA150S"),/床下/);
+});
+
+test("compressed ranking preserves all answers, variant facts and selected knowledge", async () => {
+  const capture = async (answers, config) => {
+    let input;
+    await assert.rejects(recommend(answers, match(answers), config, {calls:0}, async (_, body) => {
+      input = JSON.parse(body.input);
+      throw new Error("CAPTURED");
+    }), /^Error: CAPTURED$/);
+    return input;
+  };
+  for (const otherRequest of ["", "送迎 荷物 室内 燃費 走り 安全 雪道 旅行 駐車 デザイン 予算"]) {
+    const answers = {requiredSeats:4, otherRequest};
+    const config = {...settings({}), calls:1};
+    const raw = await capture(answers, {...config, inputCap:500000});
+    const {makerNames, powerNames, ...packed} = await capture(answers, config);
+    assert.ok(makerNames?.length && powerNames?.length);
+    for (const row of packed.options) row[1] = makerNames[row[1]];
+    for (const row of packed.specs) row[3] = powerNames[row[3]];
+    assert.ok(raw.insights.length > 0);
+    assert.deepEqual(packed, raw);
+  }
 });
