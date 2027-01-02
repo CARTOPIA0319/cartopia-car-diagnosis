@@ -1607,7 +1607,7 @@ test("only the comparison preview separates advice; ranking survives an advice o
   assert.equal(settings({...env, VERCEL_GIT_COMMIT_REF:"other"}).calls,1);
   const answers = {...four, driverAges:["30〜39歳"], passengerAges:["0歳","2歳","5歳","10歳"]};
   let expected;
-  for (const mode of ["combined","parallel","failure","age","partial"]) {
+  for (const mode of ["combined","parallel","failure","age","partial","repeat"]) {
     const meter = {calls:0}, combined = mode === "combined";
     const started = [];
     const {result} = await recommend(answers, match(answers), settings(combined ? {} : env), meter, async (_,body) => {
@@ -1627,20 +1627,25 @@ test("only the comparison preview separates advice; ranking survives an advice o
         assert.equal(data.options,undefined);
         assert.deepEqual(data.timeline[2].passengers.map(p=>p.then),["10歳","12歳","15歳","20歳"]);
         if (mode==="failure") throw new Error("PROVIDER");
-        value = Object.fromEntries(Object.entries(futureAdvice).map(([key, text]) => {
-          assert.deepEqual(body.text.format.schema.properties[key].required, ["change", "choice"]);
-          return [key,{change:mode==="age" || (mode==="partial" && key==="in5") ? "13歳です。" : text.slice(0,3),choice:text.slice(3)}];
-        }));
+        assert.deepEqual(body.text.format.schema.required, ["trajectory","in3","in5","in10"]);
+        value = {trajectory:"表示しない要約", ...futureAdvice};
+        if (mode==="age") Object.keys(futureAdvice).forEach(k=>value[k]="13歳です。");
+        if (mode==="partial") value.in5="13歳です。";
+        if (mode==="repeat") {
+          value.in5 = value.in3 + "新車を選ぶ基準も変わります。";
+        }
       }
       return {status:"completed",usage:{input_tokens:100,output_tokens:300},
         output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}]};
     });
     assert.equal(meter.calls,combined ? 1 : 2);
-    assert.equal(meter.input,mode==="parallel" || mode==="age" || mode==="partial" ? 200 : 100);
+    assert.equal(meter.input,combined || mode==="failure" ? 100 : 200);
     assert.equal(!!meter.uncertain,mode==="failure");
     if (combined) expected=result;
     assert.deepEqual(result.recommendations,expected.recommendations);
-    if (mode==="partial") {
+    if (mode==="repeat") {
+      assert.equal(result.futureAdvice, "【3年後】\n"+futureAdvice.in3+"\n【5年後】\n購入する車を選ぶ基準も変わります。\n【10年後】\n"+futureAdvice.in10);
+    } else if (mode==="partial") {
       assert.deepEqual(meter.adviceIssues,{in5:"AGE"});
       assert.equal(result.futureAdvice, "【3年後】\n"+futureAdvice.in3+"\n【10年後】\n"+futureAdvice.in10);
     } else {
