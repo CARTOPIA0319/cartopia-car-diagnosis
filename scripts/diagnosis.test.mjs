@@ -1627,7 +1627,10 @@ test("only the comparison preview separates advice; ranking survives an advice o
         assert.equal(data.options,undefined);
         assert.deepEqual(data.timeline[2].passengers.map(p=>p.then),["10歳","12歳","15歳","20歳"]);
         if (mode==="failure") throw new Error("PROVIDER");
-        value = mode==="age" ? {...futureAdvice,in3:"13歳です。"} : futureAdvice;
+        value = Object.fromEntries(Object.entries(futureAdvice).map(([key, text]) => {
+          assert.deepEqual(body.text.format.schema.properties[key].required, ["change", "choice"]);
+          return [key,{change:mode==="age" ? "13歳です。" : text.slice(0,3),choice:text.slice(3)}];
+        }));
       }
       return {status:"completed",usage:{input_tokens:100,output_tokens:300},
         output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}]};
