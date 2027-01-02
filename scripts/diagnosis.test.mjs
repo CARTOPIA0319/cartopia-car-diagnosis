@@ -1600,3 +1600,43 @@ test("compressed ranking preserves all answers, variant facts and selected knowl
     assert.deepEqual(packed, raw);
   }
 });
+
+test("only the comparison preview separates advice; ranking survives an advice outage", async () => {
+  const env = {VERCEL_ENV:"preview", VERCEL_GIT_COMMIT_REF:"feat/life-advice"};
+  assert.equal(settings({...env, VERCEL_ENV:"production"}).calls,1);
+  assert.equal(settings({...env, VERCEL_GIT_COMMIT_REF:"other"}).calls,1);
+  const answers = {...four, driverAges:["30〜39歳"], passengerAges:["0歳","2歳","5歳","10歳"]};
+  let expected;
+  for (const mode of ["combined","parallel","failure","age"]) {
+    const meter = {calls:0}, combined = mode === "combined";
+    const started = [];
+    const {result} = await recommend(answers, match(answers), settings(combined ? {} : env), meter, async (_,body) => {
+      const data = JSON.parse(body.input), name = body.text.format.name;
+      started.push(name);
+      let value;
+      if (name === "ranking") {
+        await new Promise(resolve=>setImmediate(resolve));
+        assert.equal(started.length,combined ? 1 : 2);
+        assert.equal(!!body.text.format.schema.properties.futureAdvice,combined);
+        const picks = data.options.slice(0,5).map(([id],i)=>({
+          id,variant:0,score:95-i,decidingFactor:"",reason:"選ぶ理由"+i+"です。"
+        }));
+        value = combined ? {picks,futureAdvice} : {picks};
+      } else {
+        assert.equal(name,"lifestyle");
+        assert.equal(data.options,undefined);
+        assert.deepEqual(data.timeline[2].passengers.map(p=>p.then),["10歳","12歳","15歳","20歳"]);
+        if (mode==="failure") throw new Error("PROVIDER");
+        value = mode==="age" ? {...futureAdvice,in3:"13歳です。"} : futureAdvice;
+      }
+      return {status:"completed",usage:{input_tokens:100,output_tokens:300},
+        output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}]};
+    });
+    assert.equal(meter.calls,combined ? 1 : 2);
+    assert.equal(meter.input,mode==="parallel" || mode==="age" ? 200 : 100);
+    assert.equal(!!meter.uncertain,mode==="failure");
+    if (combined) expected=result;
+    assert.deepEqual(result.recommendations,expected.recommendations);
+    assert.equal(result.futureAdvice,mode==="failure" || mode==="age" ? "" : expected.futureAdvice);
+  }
+});

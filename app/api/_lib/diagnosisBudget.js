@@ -28,12 +28,16 @@ export function settings(env = process.env) {
     const n = Number(env[key]) * factor;
     return Number.isSafeInteger(n) && n > 0 ? n : 0;
   }
+  const separateAdvice = env.VERCEL_ENV === "preview" &&
+    env.VERCEL_GIT_COMMIT_REF === "feat/life-advice";
   return {
-    calls: 1, // Only the isolated trial can explicitly override this.
+    separateAdvice,
+    calls: separateAdvice ? 2 : 1,
     userDay: limit("DIAGNOSIS_USER_DAY"),
     month: limit("DIAGNOSIS_MONTH_USD", 1e9),
     day: limit("DIAGNOSIS_DAY_USD", 1e9),
     ...provider,
+    analysisCap: separateAdvice ? 8192 : provider.analysisCap,
   };
 }
 const hash = (x) => createHash("sha256").update(x).digest("hex");
