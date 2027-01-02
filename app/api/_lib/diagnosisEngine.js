@@ -971,12 +971,19 @@ export async function recommend(
     if (selection.status === "rejected") throw selection.reason;
     rankedResult = selection.value;
     if (advice.status === "fulfilled") {
-      const adviceText = Object.fromEntries(Object.entries(advice.value).map(
-        ([key, { change, choice }]) => [key, change.trim() && choice.trim()
-          ? change.trim() + choice.trim() : ""],
-      ));
-      if (Object.values(adviceText).every(t => t.trim() && !/[0-9０-９]+\s*(歳|才|代)|https?:|[<>@【】]|\d{8}/u.test(t)))
-        rankedResult.futureAdvice = adviceText;
+      const adviceText = {};
+      for (const [key, { change, choice }] of Object.entries(advice.value)) {
+        const text = change.trim() + choice.trim();
+        const issue = !change.trim() || !choice.trim() ? "EMPTY"
+          : /[0-9０-９]+\s*(歳|才|代)/u.test(text) ? "AGE"
+          : /https?:|[<>@【】]|\d{8}/u.test(text) ? "UNSAFE_TEXT" : null;
+        if (issue) (meter.adviceIssues ??= {})[key] = issue;
+        adviceText[key] = issue ? "" : text;
+      }
+      if (Object.values(adviceText).some(Boolean)) rankedResult.futureAdvice = adviceText;
+    } else {
+      recordFailure(secondary, advice.reason);
+      meter.adviceFailure = secondary.failure;
     }
     if (!rankedResult.futureAdvice) meter.adviceUnavailable = true;
   } else {

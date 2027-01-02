@@ -1607,7 +1607,7 @@ test("only the comparison preview separates advice; ranking survives an advice o
   assert.equal(settings({...env, VERCEL_GIT_COMMIT_REF:"other"}).calls,1);
   const answers = {...four, driverAges:["30〜39歳"], passengerAges:["0歳","2歳","5歳","10歳"]};
   let expected;
-  for (const mode of ["combined","parallel","failure","age"]) {
+  for (const mode of ["combined","parallel","failure","age","partial"]) {
     const meter = {calls:0}, combined = mode === "combined";
     const started = [];
     const {result} = await recommend(answers, match(answers), settings(combined ? {} : env), meter, async (_,body) => {
@@ -1629,17 +1629,23 @@ test("only the comparison preview separates advice; ranking survives an advice o
         if (mode==="failure") throw new Error("PROVIDER");
         value = Object.fromEntries(Object.entries(futureAdvice).map(([key, text]) => {
           assert.deepEqual(body.text.format.schema.properties[key].required, ["change", "choice"]);
-          return [key,{change:mode==="age" ? "13歳です。" : text.slice(0,3),choice:text.slice(3)}];
+          return [key,{change:mode==="age" || (mode==="partial" && key==="in5") ? "13歳です。" : text.slice(0,3),choice:text.slice(3)}];
         }));
       }
       return {status:"completed",usage:{input_tokens:100,output_tokens:300},
         output:[{type:"message",role:"assistant",content:[{type:"output_text",text:JSON.stringify(value)}]}]};
     });
     assert.equal(meter.calls,combined ? 1 : 2);
-    assert.equal(meter.input,mode==="parallel" || mode==="age" ? 200 : 100);
+    assert.equal(meter.input,mode==="parallel" || mode==="age" || mode==="partial" ? 200 : 100);
     assert.equal(!!meter.uncertain,mode==="failure");
     if (combined) expected=result;
     assert.deepEqual(result.recommendations,expected.recommendations);
-    assert.equal(result.futureAdvice,mode==="failure" || mode==="age" ? "" : expected.futureAdvice);
+    if (mode==="partial") {
+      assert.deepEqual(meter.adviceIssues,{in5:"AGE"});
+      assert.equal(result.futureAdvice, "【3年後】\n"+futureAdvice.in3+"\n【10年後】\n"+futureAdvice.in10);
+    } else {
+      assert.equal(result.futureAdvice,mode==="failure" || mode==="age" ? "" : expected.futureAdvice);
+    }
+    if (mode==="failure") assert.equal(meter.adviceFailure,"PROVIDER");
   }
 });
